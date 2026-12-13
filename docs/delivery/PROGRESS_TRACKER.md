@@ -145,4 +145,9 @@ All of the following are required:
 - PR #1 remains open and unmerged pending product-owner review. The CI check is passing on its latest head.
 
 
-**Final-head validation note:** The latest observed green run is `49127071010` for commit `b37729f8f1440cdd5d1a0ef4f39b14a496f5f1f7`. Two subsequent documentation-only commits updated this tracker and strategy; no run for the final PR head `67bed0f913af3baad279bc939e14aa65fa7dfbb0` was visible at the time of this note. Do not treat the final PR head as validated until GitHub reports a passing run for it.
+**Final-head validation:** GitHub Actions run `49127220695` completed successfully for final PR head `7de9342f047558f508990c6015c53e536e5f58f0`. All workflow steps passed.
+
+
+### 13 December 2026 — Final CI branch-head validation
+- GitHub Actions run `49127220695` completed successfully for PR #1 head commit `7de9342f047558f508990c6015c53e536e5f58f0`.
+- The positive and negative test evidence is now recorded. PR #1 remains open and unmerged for review.
