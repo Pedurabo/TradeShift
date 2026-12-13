@@ -315,4 +315,4 @@ Evidence:
 - Recorded D-047: evidence required for public/private access boundaries, membership gating, organisation-context isolation, D-043 enforcement, RFQ ownership/retry integrity and auditability.
 - Updated the J-01 walkthrough to replace stale open questions with the approved business outcomes and to clarify that saved lists are Should-have, not launch-critical MVP.
 - J-01 remains in progress. No technical implementation, detailed permission matrix, legal determination, service level, budget, paid provisioning or deployment is authorised by these decisions.
-- Week 1 is in its scheduled planning window beginning 14 December 2026; this approval alone does not complete the Week 1 deliverable, Month 1 or G1.
+- Week 1 begins 14 December 2026; this approval on 13 December is preparation and does not complete the Week 1 deliverable, Month 1 or G1.
