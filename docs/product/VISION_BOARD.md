@@ -166,3 +166,8 @@ Approved as D-062 on 14 December 2026. Initial controlled-pilot events require a
 ### W1-OD-015 — Tradeshift Live recording, consent and replay
 
 Approved as D-063 on 14 December 2026. Recording/replay are disabled by default. Any recording requires prior qualified privacy/legal approval and affirmative consent from all participants whose consent is required, clear notice, visible recording state, refusal/withdrawal support and an unrecorded alternative. Separately approved replay is restricted to authorised participants and purpose; no public links, automatic publication or unrestricted downloads. Storage, access, retention/deletion, participant rights and cross-border processing require review. Consent UX, data-flow, security, retention/deletion design and access tests remain prerequisites. No provider or implementation is selected; no recording is authorised by this policy decision.
+
+
+### W1-OD-016 — Purchase-order snapshots and trade milestones
+
+Approved as D-064 on 14 December 2026. PO snapshots are dated, attributable records linked to exact RFQ/quotation versions, preserving source, submitter authority/context and change history. Distinguish buyer-issued, supplier-acknowledged, amended, disputed and cancelled records. Milestones are reported, evidence submitted, reviewed, disputed or not confirmed, with source and reporting party; no external verification claim without defined evidence and authorised review. A PO snapshot does not prove payment, escrow, shipment, customs clearance, legal contract formation or fulfilment. Trade-operations examples, buyer/supplier research, legal/finance wording review, milestone evidence matrix, authority rules and synthetic tests remain prerequisites. No implementation or provider is selected.
