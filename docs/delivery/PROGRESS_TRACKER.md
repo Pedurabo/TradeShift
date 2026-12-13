@@ -1,0 +1,80 @@
+# Delivery Progress Tracker
+
+**Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
+**Planning window:** 14 December 2026 – 13 June 2027.  
+**Target:** controlled pilot readiness by 13 June 2027.  
+**Last reviewed:** 13 December 2026.
+
+## Governance rules
+
+1. Review the Vision Board and current Roadmap before each work session.
+2. Keep the approved product goal and roadmap sequence intact. Record proposed changes and obtain approval before adopting them.
+3. Update this tracker and the relevant project documentation as work progresses; keep `main` as the project record and verify each GitHub commit.
+4. A task is complete only when its acceptance evidence is recorded. A milestone or gate is complete only when every exit criterion is evidenced.
+5. Never mark a milestone complete because work has merely been planned, files created, or code written.
+6. No paid provider provisioning, production deployment, external commitments, or regulated payment custody without explicit approval.
+
+## Current project state
+
+- **Overall:** Planning baseline; implementation has not yet started.
+- **Current stage:** Pre-start handover into Month 1. The formal Month 1 window begins 14 December 2026.
+- **Development workflow:** Android Studio primary IDE; Kotlin and Jetpack Compose for the Android direction; PowerShell for local scripts and execution.
+- **Architecture decisions still open:** backend framework, persistence/data-access approach, hosting, and whether browser access is part of the six-month release alongside Android.
+- **Superseded direction:** Do not implement the earlier Next.js/React/TypeScript/Prisma proposal by default.
+- **Milestones completed:** None.
+- **Current gate:** G0/G1 not passed.
+
+## Month 1 — Validate, design and establish foundations
+**Dates:** 14 December 2026 – 13 January 2027  
+**Status:** Not started (formal window begins 14 December).
+
+| Work item | Status | Required evidence |
+|---|---|---|
+| Finalise PRD, journeys, role/permission matrix, data classification and threat model | Not started | Reviewed and approved documents |
+| Select 2–3 pilot product categories | Not started | Documented selection rationale and risk review |
+| Conduct buyer and supplier discovery; obtain anchor-participant expressions of interest | Not started | Interview notes and documented expressions of interest |
+| Re-cost budget, staffing/capacity and monthly cash flow | Not started | Costed and reviewed financial plan |
+| Assess identity, video, storage, notifications, payments, FX and hosting options | Not started | Provider comparison and due-diligence record; no provider presumed selected |
+| Review brand, marketplace, privacy, cross-border data, restricted goods, sanctions/export, import, payments and live-content legal risks | Not started | Legal risk register and professional-review actions |
+| Establish repository standards, CI, environments, coding conventions, issue templates and release evidence | Not started | Committed configuration and successful CI evidence |
+| Design organisation tenancy, RBAC, audit and core domain contracts | Not started | Reviewed architecture and security design |
+| Confirm six-month client-surface scope (Android and/or browser) | Blocked on product-owner decision | Recorded decision in `docs/DECISIONS.md` |
+
+### Gate G1 — Month 1 exit
+**Status:** Not passed.
+
+All of the following are required:
+- [ ] Signed-off MVP scope and explicit exclusions.
+- [ ] Costed plan and named delivery owners.
+- [ ] Buyer/supplier pilot evidence and selected categories.
+- [ ] Legal/provider risk register with owners and mitigations.
+- [ ] Architecture and security design approved.
+- [ ] No unresolved critical issue that makes pilot operation unlawful or unsafe.
+
+## Upcoming milestones
+
+| Stage | Planned dates | Status | Exit evidence |
+|---|---|---|---|
+| Month 2 — Secure platform and role-based workspaces (G2) | 14 Jan–13 Feb 2027 | Not started | Tenant isolation, permission segregation, audit and CI evidence |
+| Month 3 — Supplier verification, catalogue and discovery (G3) | 14 Feb–13 Mar 2027 | Not started | Reviewed supplier/listing workflow, privacy and moderation tests |
+| Month 4 — Buyer sourcing, RFQs, quotations and messaging (G4) | 14 Mar–13 Apr 2027 | Not started | End-to-end RFQ/quote journey, privacy, versioning and abuse controls |
+| Month 5 — Tradeshift Live, trade coordination and Business Hub (G5) | 14 Apr–13 May 2027 | Not started | Managed live-demo proof, consent, PO snapshots and operational playbooks |
+| Month 6 — Security, controlled pilot and launch decision (G6) | 14 May–13 Jun 2027 | Not started | Security, restore, support, legal and pilot acceptance evidence |
+
+## Session log
+
+### 13 December 2026 — Governance and development handover
+- Re-read the Vision Board, revised six-month Roadmap, Product Requirements and Decision Register.
+- Confirmed Android Studio / Kotlin / Jetpack Compose / PowerShell as the development workflow.
+- Confirmed that the old Next.js/Prisma implementation proposal is superseded and must not silently drive implementation.
+- Corrected the README so it no longer presents the superseded stack as a locked decision.
+- Recorded this tracker as the live milestone/status record.
+- No milestone marked complete; no implementation or external provisioning claimed.
+- Open decision: whether browser access is required in the six-month release alongside Android.
+
+## Change log
+
+| Date | Change | Evidence |
+|---|---|---|
+| 13 Dec 2026 | Initial progress tracker created; Month 1 correctly recorded as not started and G1 as not passed | This commit and Decision Register D-024–D-028 |
+| 13 Dec 2026 | README aligned with Android development direction and unresolved architecture decisions | README commit |
