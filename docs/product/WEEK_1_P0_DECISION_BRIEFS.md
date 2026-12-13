@@ -171,23 +171,13 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 ## W1-OD-008 — Staff role lifecycle and separation of duties
 
-**Question:** Who grants staff privileges, how are conflicts handled, and how is access removed?
+<badge>Approved as D-056 on 14 December 2026</badge>
 
-**Recommended default**
-- Require named, individually attributable, purpose-limited staff access. Every grant records business need, role, assignment scope, approver, effective date and review/expiry point.
-- Use assignment-scoped access; no shared accounts or standing access merely because someone is staff or a platform administrator.
-- Require explicit approval for every role grant; no self-approval. High-impact grants and defined high-impact actions require independent second-person approval.
-- Separate onboarding reviewer, moderator, support, platform administrator and auditor powers under D-046/D-049; multiple roles require documented need and conflict assessment.
-- Require conflict declaration, recusal/reassignment and restricted handling of conflict records.
-- Apply risk-based periodic recertification; temporary grants expire; role/scope changes require reassessment; no silent renewal.
-- Promptly suspend or revoke access when assignment/business need ends, employment/contract changes, approval expires, or compromise/misuse is suspected. Confirm removal across application, sessions, tokens, groups and connected tools.
-- Do not enable emergency/break-glass access without a separate decision and safeguards.
+**Decision:** Approve named, individually attributable, purpose-limited, assignment-scoped and time-bounded staff grants with documented purpose, role, scope, authorised non-self approver, effective date and review/expiry point. Separate onboarding review, listing moderation, customer/trade support, platform administration and audit. Multiple roles require documented need, explicit approval and conflict assessment. High-impact privileges and defined high-impact actions require independent second-person approval. Require conflict declarations, recusal/reassignment, risk-based recertification, reassessment for role/scope changes, no silent renewal, prompt suspension/revocation and verified removal across access paths. Reinstatement requires fresh approval. No emergency/break-glass access without a separate decision and safeguards.
 
-**Alternatives:** broad standing roles; role bundles with periodic review; named assignment-scoped, time-bounded grants (recommended); just-in-time access as a possible later control.
+**Evidence and prerequisites before operational use:** staff role/permission and role-combination matrix; accountable role-owner and approver matrix; joiner/mover/leaver procedures; risk-based review/expiry intervals and capacity; conflict/recusal procedures; HR/employment and privacy/security review; revocation evidence across application, identity, sessions, tokens, groups and connected tools; audit procedures; synthetic negative tests.
 
-**Evidence required:** staff role/combination matrix, approver and role-owner matrix, joiner/mover/leaver procedure, review intervals and capacity, conflict/recusal procedure, revocation evidence, training/confidentiality prerequisites, audit procedure and synthetic negative tests.
-
-**Blocks:** J-06 staff acceptance and safe support/review operations. See [W1-OD-008 staff role lifecycle review](WEEK_1_W1_OD_008_STAFF_ROLE_LIFECYCLE_REVIEW.md).
+**Boundary:** D-056 is product policy only. It appoints no staff, establishes no employment or statutory authority, grants no access, selects no identity provider or technical IAM design, and does not authorise implementation, paid provisioning or production deployment. See [W1-OD-008 staff role lifecycle review](WEEK_1_W1_OD_008_STAFF_ROLE_LIFECYCLE_REVIEW.md).
 
 ## W1-OD-009 â€” Staff access to sensitive content
 
