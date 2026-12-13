@@ -109,6 +109,21 @@ The product owner approved the following J-01 boundary:
 
 This is a product/business-rule decision. It does not define the minimum buyer-organisation profile, saved-list MVP priority, technical implementation, identity provider or detailed permission model.
 
+
+### Approved product-owner decisions — buyer organisation profile, creation and safeguards (13 December 2026)
+
+The product owner approved the following six J-01 resolutions:
+
+1. **Minimum buyer organisation profile (D-039):** Before RFQ creation, require organisation name, country of operation and organisation type. Collect additional details progressively. Do not impose universal documentary verification as a prerequisite through this decision.
+2. **Organisation creation (D-040):** Any registered user may create a buyer organisation, subject to duplicate detection and abuse controls. Creation is not proof of business verification or legal validation.
+3. **Saved lists (D-041):** Personal saved suppliers/products are Should-have, not launch-critical MVP. Saving, if delivered, requires an account under D-038.
+4. **Public supplier review disclosures (D-042):** Display review status, scope, category and last-reviewed date. Keep supporting evidence and internal reviewer notes private. Do not imply a quality or regulatory-compliance guarantee.
+5. **Suspension/unpublication (D-043):** Preserve existing RFQs and historical quotations; remove unpublished products from public discovery; prevent suspended suppliers from new participation and relevant new commercial actions; notify affected buyers; retain authorised historical access.
+6. **Abuse safeguards (D-044):** Require email verification before buyer-private activity and provide registration/RFQ abuse controls, duplicate organisation detection, reporting and staff review. Thresholds and technical mechanisms remain undecided.
+
+These decisions establish product/business rules only. They do not select technical or verification providers, define implementation or a detailed permission matrix, establish legal verification/compliance, set retention periods or service levels, approve a budget or authorise application implementation, paid provisioning or deployment. Legal and statutory questions remain subject to qualified specialist review.
+
+
 ### Exceptions and alternate paths to resolve
 - User declines registration after browsing.
 - User requests to join an existing buyer organisation and approval is pending or denied.
@@ -121,13 +136,12 @@ This is a product/business-rule decision. It does not define the minimum buyer-o
 ### Evidence and completion
 Evidence should show the public/private boundary, organisation membership decision, active-context selection and RFQ ownership. Journey completion for this flow means an authorised buyer has created or submitted an RFQ under the correct buyer organisation; it does not mean a supplier has accepted it or a trade has been agreed.
 
-### Open questions
-- What is the minimum buyer-organisation profile required before RFQ creation?
-- Is buyer organisation creation open to every registered user, or should eligibility/duplicate checks apply before creation?
-- Are saved lists in MVP or a Should-have item?
-- Which supplier review fields and dates are safe and meaningful to disclose publicly?
-- What happens to existing RFQs if a supplier is suspended or a listing is unpublished?
-- What anti-spam, duplicate-organisation and abuse controls are required at launch?
+### Remaining open questions
+- What detailed exception handling, state transitions and notification wording are required for pending/denied membership, wrong organisation context, supplier suspension, abandoned RFQ drafts and failed connectivity?
+- What operational ownership, escalation process and measurable acceptance evidence will demonstrate that the public/private boundary and approved buyer-organisation rules work as intended?
+- Which public supplier profile fields beyond the approved review disclosures are safe and useful to publish?
+
+The six previously listed J-01 product questions are resolved by D-039 through D-044. Remaining technical, privacy, security and legal design work is explicitly outside these business-rule approvals and must be addressed in the relevant Month 1/Week 2 work.
 
 ## 4. J-02 — Supplier onboarding and product publication
 
@@ -485,7 +499,7 @@ For each journey, record:
 
 | Journey | Review status | Amendments / decision reference |
 |---|---|---|
-| J-01 Visitor-to-buyer | In progress — buyer membership rule approved 13 Dec 2026; remaining walkthrough questions open | D-037 |
+| J-01 Visitor-to-buyer | In progress — D-037 to D-044 approved; remaining exception-path review and acceptance evidence outstanding | D-037–D-044 |
 | J-02 Supplier onboarding/publication | Awaiting detailed walkthrough | |
 | J-03 RFQ and quotation | Awaiting detailed walkthrough | |
 | J-04 Demonstration/trade coordination | Awaiting detailed walkthrough | |
