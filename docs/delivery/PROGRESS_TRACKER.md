@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (after PR #19 merged; GitHub `main` verified at `b82c603c7a761d07c12b99e898336cd5d883ac14`; local `main` synchronisation is not yet verified).
+**Last reviewed:** 13 December 2026 (after PR #20 merged; GitHub `main` verified at `b8b1aada24e9ee1c83809009dc0cf8474cf5fff7`; local `main` synchronisation is not yet verified).
 
 ## Governance rules
 
@@ -424,3 +424,11 @@ Evidence:
 - No application implementation, acceptance-test execution, provider selection/provisioning, customer service commitment, paid provisioning or production deployment is claimed.
 - Week 1 begins 14 December 2026. As this record is dated 13 December, Week 1 and Month 1 have not started and G1 has not passed.
 - Local `main` synchronisation after PR #19 is not confirmed; the preservation stash remains untouched.
+
+
+## Current-state reconciliation — 13 December 2026 (PR #20)
+
+- PR #20 updated this tracker to reflect the PR #19 merge and the six-journey review package. GitHub `main` is verified at `b8b1aada24e9ee1c83809009dc0cf8474cf5fff7`.
+- PR-head Repository validation check `151221344216` in run `49158428735` completed successfully. No separate post-merge push run for the PR #20 merge SHA was returned.
+- Corrected the J-02 walkthrough reference in `WEEK_1_REVIEW_PACKAGE.md`: the detailed J-02 walkthrough is section 2 of `WEEK_1_JOURNEY_WALKTHROUGHS.md`, not a separate standalone walkthrough file.
+- No change to journey scope, approval status or test-execution status.
