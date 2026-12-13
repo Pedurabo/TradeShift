@@ -226,6 +226,28 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 ---
 
+## W1-OD-010 — Audit event catalogue and evidence governance
+
+**Live review:** Prepared in [WEEK_1_W1_OD_010_AUDIT_EVENT_CATALOGUE_REVIEW.md](WEEK_1_W1_OD_010_AUDIT_EVENT_CATALOGUE_REVIEW.md). Product-owner decision pending.
+
+**Question:** Which events must be recorded, protected, reviewed and retained across membership, supplier review, moderation, RFQ/quotes, service approvals, privileged changes and restricted-data access?
+
+**Recommended default**
+- Adopt a central, append-only business audit event model, complemented by separately governed security telemetry and operational diagnostics.
+- Catalogue identity/membership/context changes; supplier evidence and review outcomes; listing moderation/publication; RFQ, invitations, quotation versions and buyer decisions; restricted-content access; Live event moderation/consent/replay access; service quote/project/deliverable approvals; staff privilege changes; audit-log access; retention/legal-hold changes; backup/restore and incident actions.
+- Capture event ID/schema version, event/action/outcome, actor and delegated role/context, tenant/organisation/participants, target object/version, case/workflow/correlation reference, trusted timestamps, source, reason/approval reference and bounded access/change scope.
+- Record metadata and stable source/version references, not full message bodies, documents, credentials, secrets or unnecessary personal data.
+- Make events append-only to ordinary application roles; corrections are new attributable events. Protect integrity, segregate write/read authority, log audit-log searches/exports and periodically verify integrity.
+- Keep business audit, security telemetry and diagnostic logs separate by purpose, access and retention. Auditor access remains read-only.
+- Assign review ownership, escalation, investigation, evidence preservation, cadence and alert thresholds.
+- Set retention, deletion and legal-hold rules only after qualified Uganda and relevant cross-border privacy/legal review.
+
+**Alternatives:** event-specific logs only; central business audit model; central audit plus separately governed security telemetry and diagnostics (recommended).
+
+**Evidence required:** cross-journey event catalogue, versioned schema, access/integrity design, privacy/legal retention review, audit access matrix, review/incident procedures, alert ownership and synthetic tamper/access/leakage/retention/restore tests.
+
+**Blocks:** evidence architecture, J-01/J-06 completion, incident review and G1 security design acceptance. See [W1-OD-010 review](WEEK_1_W1_OD_010_AUDIT_EVENT_CATALOGUE_REVIEW.md).
+
 ## Cross-P0 dependency chain
 
 1. W1-OD-001 establishes decision and specialist accountability.
