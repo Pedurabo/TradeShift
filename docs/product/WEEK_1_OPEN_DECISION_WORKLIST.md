@@ -1,0 +1,110 @@
+# Week 1 — Open decision worklist and dependency order
+
+**Status:** Proposed decision-preparation register; not an approval record.  
+**Prepared:** 13 December 2026.  
+**Applies to:** J-01 through J-06 and cross-journey foundations.  
+**Source baseline:** `docs/DECISIONS.md` D-001–D-047, `WEEK_1_REVIEW_PACKAGE.md`, and the six journey walkthroughs/specifications.
+
+## 1. How to use this register
+
+This worklist turns the open questions in the six journey drafts into reviewable decision items. IDs prefixed `W1-OD` are tracking identifiers only; they are not approved Decision Register IDs and do not amend D-001–D-047.
+
+**Proposed owner roles** are recommendations for assigning accountability, not claims that a person has been appointed. The product owner remains the decision authority for product direction. Legal, privacy, security, finance/tax and operational specialists advise within their competence; they do not silently make product decisions.
+
+For each item, record: decision, decision owner, consulted specialists, evidence considered, rationale, affected journeys, risks/cost/schedule impact, dependencies, effective date and follow-up. If deferred, record the blocked work and a review date. Do not turn a draft option or recommendation into a locked decision without explicit approval.
+
+### Priority meanings
+
+- **P0 — foundational:** blocks safe journey baselining, permission design, or meaningful acceptance-test execution.
+- **P1 — journey policy:** blocks a particular workflow or reliable pilot operating model.
+- **P2 — before pilot commitment:** must be resolved before customer-facing commitments, real data processing or controlled pilot entry.
+
+## 2. Decision worklist
+
+| ID | Priority | Decision required | Proposed accountable role | Consulted roles | Main dependency / blocked work |
+|---|---|---|---|---|---|
+| W1-OD-001 | P0 | Confirm the accountable owners for product decisions, operational policy, security, privacy, legal review and budget/capacity; define who can accept each journey. | Product owner | Delivery lead; relevant specialists | All Week 1 decisions and sign-off |
+| W1-OD-002 | P0 | Approve the organisation/role responsibility matrix across buyer, supplier and staff contexts, including who may request, approve, review, moderate, support, administer and audit. | Product owner | Security architect; operations lead; privacy/legal advisers | Tenant/RBAC design; J-01–J-06 |
+| W1-OD-003 | P0 | Define the minimum object ownership and isolation rules for organisations, RFQs, quotes, messages, supplier evidence, live events, service requests, projects, deliverables and support cases. | Product owner | Security architect; domain leads | Threat model, data contracts and isolation acceptance tests |
+| W1-OD-004 | P0 | Select the initial pilot product categories and state prohibited/restricted-category screening boundaries. | Product owner | Trade operations; legal/compliance adviser; buyer/supplier research lead | Supplier recruitment, verification evidence and catalogue scope |
+| W1-OD-005 | P0 | Approve the supplier onboarding evidence framework: required evidence by category, acceptable alternatives, validity/review dates, missing-evidence outcomes and review escalation. | Product owner | Onboarding lead; legal/compliance adviser; privacy adviser | J-02 acceptance expectations and supplier pilot readiness |
+| W1-OD-006 | P0 | Define supplier review outcomes and their exact public meaning, including pending, approved/verified-with-scope, rejected, suspended, expired and appeal/re-review states. | Product owner | Onboarding lead; moderator; legal/compliance adviser | Public trust language, D-042/D-043 and J-02 tests |
+| W1-OD-007 | P0 | Approve listing/product moderation rules: publication criteria, prohibited content, edit requests, unpublish/restore authority, reasons and appeal route. | Product owner | Moderator/operations lead; legal/compliance adviser | Public catalogue safety and J-02 |
+| W1-OD-008 | P0 | Define staff role assignment, approval, periodic review, expiry/revocation, conflict-of-interest and separation-of-duties rules. | Product owner | Operations lead; security adviser; HR/employment adviser where applicable | J-06 role and access tests; privileged operations |
+| W1-OD-009 | P0 | Define staff access to sensitive evidence, messages, quotations and trade documents: purpose, case linkage, approvals, logging and access removal. | Product owner | Security architect; privacy adviser; operations lead | Cross-journey data-access design and support workflows |
+| W1-OD-010 | P0 | Approve the audit event catalogue and accountability expectations for membership, supplier review, moderation, RFQ/quote decisions, service approvals, privileged changes and restricted-data access. | Product owner | Security architect; auditor/control adviser; operations lead | Evidence design, incident review and gate acceptance |
+| W1-OD-011 | P1 | Decide RFQ visibility model: invitation-only, controlled discovery pool or another explicitly bounded model; define supplier eligibility and confidentiality. | Product owner | Buyer/supplier research lead; trade operations; privacy/legal adviser | J-03 invitation, supplier access and privacy tests |
+| W1-OD-012 | P1 | Approve RFQ required fields, attachments, validity, edit/withdrawal, invitation lifecycle, supplier response and late/withdrawn quote rules. | Product owner | Buyer/supplier research lead; trade operations; privacy/security adviser | J-03 end-to-end test expectations |
+| W1-OD-013 | P1 | Decide quotation revision, clarification visibility, currency/unit handling, comparison method, scoring/ranking and no-award/split-award outcomes. | Product owner | Trade operations; finance adviser; buyer research lead | J-03 comparison and buyer decision |
+| W1-OD-014 | P1 | Define Tradeshift Live event types, proposal/approval authority, audience eligibility, moderation ownership, attendee conduct and incident handling. | Product owner | Live operations lead; security/privacy/legal advisers | J-04 operating playbook and acceptance tests |
+| W1-OD-015 | P1 | Decide recording/replay policy, including default-off position, consent capture, permitted access, retention and deletion. | Product owner | Privacy/legal adviser; security adviser; Live operations | J-04 and privacy/legal readiness; no provider choice implied |
+| W1-OD-016 | P1 | Define what a PO snapshot represents, who may create/confirm it, how it relates to quotations, and what milestone evidence is required. | Product owner | Trade operations; finance/legal adviser | J-04 trade coordination; avoid implying payment/contract guarantee |
+| W1-OD-017 | P1 | Approve the initial Business Hub managed-service catalogue, explicit exclusions, requester eligibility and service-capacity acceptance process. | Product owner | Business Hub/service delivery lead; finance adviser; customer research | J-05 scoping and service commitments |
+| W1-OD-018 | P1 | Approve quotation authority and fields for separately purchased services: price/currency/tax presentation, validity, revisions, acceptance authority, prerequisites and cancellation. | Product owner | Finance/tax adviser; legal adviser; service delivery lead | J-05 commercial workflow; subscription/service separation |
+| W1-OD-019 | P1 | Define service project initiation, scope-change approval, deliverable review/acceptance, disputes, pause/cancel and closure rules. | Product owner | Service delivery lead; customer-success lead; legal adviser | J-05 project and deliverable acceptance |
+| W1-OD-020 | P1 | Define staff queues, assignment/reassignment, case priorities, escalation ownership and support/moderation coverage. | Operations lead (proposed) | Product owner; onboarding/moderation/support leads | J-02/J-04/J-05/J-06 operational readiness |
+| W1-OD-021 | P1 | Define notification events, recipient eligibility, content minimisation, organisation-context checks, delivery failures and retry behaviour. | Product owner | Security/privacy adviser; operations lead | All journeys; avoid disclosure and duplicate actions |
+| W1-OD-022 | P1 | Define data classes, evidence/file categories, permitted collection, access, retention, deletion, legal hold and cross-border handling. | Product owner | Privacy/legal adviser; security architect; operations lead | Threat model, upload/storage design, provider due diligence |
+| W1-OD-023 | P1 | Define incident, privacy complaint, supplier/customer dispute, urgent escalation and evidence-preservation ownership. | Operations lead (proposed) | Product owner; security/privacy/legal advisers | J-06 escalation and pilot operating model |
+| W1-OD-024 | P2 | Approve pilot customer/supplier selection criteria, participation expectations, feedback process and expressions-of-interest evidence. | Product owner | Research/market lead; trade operations | G1 pilot evidence and controlled pilot planning |
+| W1-OD-025 | P2 | Re-cost the six-month scope, USD 5,500 initial planning baseline, staffing/capacity, professional fees, provider costs and contingency. | Product owner / budget owner | Finance adviser; delivery lead; technical evaluators | G1 affordability and resourcing |
+| W1-OD-026 | P2 | Approve provider evaluation criteria and due diligence for identity, video, storage, notifications, payments, FX and hosting; compare options without selecting/provisioning prematurely. | Product owner | Technical lead; security/privacy/legal/finance advisers | Month 1 provider assessment; architecture choices |
+| W1-OD-027 | P2 | Resolve company legal form, ownership, brand/trademark permissions, customer/supplier terms, tax and cross-border trade obligations. | Product owner | Qualified Ugandan lawyer/company secretary; tax and trade specialists | External commitments, public launch and pilot legal readiness |
+
+## 3. Recommended review order
+
+The sequence below is a dependency order, not a promise that every item will be decided in one meeting.
+
+1. **Accountability first:** W1-OD-001. Confirm decision and specialist owners.
+2. **Security and organisation boundaries:** W1-OD-002 through W1-OD-003, then W1-OD-008 through W1-OD-010. These establish who can act, on which organisation/object, for what purpose, and what evidence remains.
+3. **Pilot product boundary:** W1-OD-004, then W1-OD-005 through W1-OD-007. Category choice informs supplier evidence and moderation policy.
+4. **Commercial journeys:** W1-OD-011 through W1-OD-019. Resolve RFQ/quote integrity, live event boundaries and managed-service commercial authority.
+5. **Operational controls:** W1-OD-020 through W1-OD-023. Resolve queues, notifications, data lifecycle and escalation.
+6. **G1 readiness:** W1-OD-024 through W1-OD-027. Validate pilot demand, affordability, providers and legal readiness.
+
+## 4. What can proceed while decisions remain open
+
+- Continue requirements clarification, journey walkthrough corrections and threat/data-flow discovery.
+- Design candidate permission matrices and domain contracts as alternatives clearly labelled **proposed**, with no implementation until reviewed.
+- Prepare synthetic fixtures and acceptance-test execution plans; keep policy-dependent scenarios blocked.
+- Conduct buyer/supplier discovery and provider research without making commitments or provisioning paid services.
+- Draft budget scenarios and staffing/capacity estimates with assumptions visible.
+- Improve repository CI and documentation validation within the existing approved engineering workflow.
+
+## 5. What must remain blocked
+
+- Do not expose supplier evidence, customer commercial records or staff case data to broader audiences before access policy and controls are approved.
+- Do not issue real RFQs, quotations, service offers, supplier verification claims or customer commitments based only on draft walkthroughs.
+- Do not enable recording, paid integrations, payment collection, provider accounts or production services without separate approval.
+- Do not execute acceptance scenarios with real customer/supplier data or treat unresolved policy-dependent cases as pass.
+- Do not choose a backend, database, browser framework, identity provider, video provider or hosting provider by assumption.
+
+## 6. Decision record and status template
+
+Use one row per item and retain prior decisions rather than overwriting history:
+
+| Field | Required entry |
+|---|---|
+| Worklist ID / Decision Register ID | W1-OD identifier; add D-ID only after formal approval |
+| Status | Open / In review / Decided / Deferred / Rejected |
+| Decision | Exact approved outcome or explicit deferral |
+| Decision owner | Named accountable person confirmed by the project |
+| Contributors | Specialist roles/persons consulted |
+| Evidence and rationale | Research, interview, legal/security/financial evidence |
+| Impact | Journeys, scope, privacy, security, cost and schedule |
+| Dependencies | Prior decisions and blocked work |
+| Approval date | Actual date, never inferred |
+| Follow-up | Owner, action and review date |
+
+## 7. Week 1 exit evidence
+
+The worklist is useful only when decisions and follow-ups are recorded. Week 1 exit should include:
+- an explicit decision owner for every P0 item;
+- accepted/amended/deferred outcomes with rationale for the decisions actually reviewed;
+- a prioritised backlog linked to the six journeys and cross-cutting invariants;
+- named operational and specialist follow-up owners;
+- updated risks and dependencies;
+- acceptance-test cases mapped to decisions, with blocked cases clearly identified;
+- product-owner review outcome and evidence links.
+
+**No completion claim:** creating this worklist does not mean any listed decision has been made, any owner has been appointed, any acceptance test has passed, Week 1 is complete or G1 has passed.
