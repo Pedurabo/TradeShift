@@ -671,3 +671,13 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Prepared `docs/product/WEEK_1_W1_OD_010_AUDIT_EVENT_CATALOGUE_REVIEW.md` and linked it from the P0 decision brief and open decision worklist.
 - W1-OD-010 recommends a central append-only business audit event model, separately governed security telemetry and diagnostics, minimum event envelope, integrity protections, read-only auditor access, and privacy/legal review before retention rules are set. Product-owner decision remains pending.
 - Week 1 and Month 1 remain in progress; G1 has not passed. No implementation, paid provisioning, external commitment or production deployment is authorised.
+
+
+### 14 December 2026 — W1-OD-010 approved as D-058
+
+- Product owner approved the central append-only business audit event model, separate security telemetry and diagnostics, minimum versioned event envelope, integrity protections, segregated access, read-only auditor access, review ownership and incident escalation.
+- Audit scope spans identity/membership, supplier review, listing moderation, RFQs/quotations, restricted-content access, Live events, service projects, staff privileges, audit-log access, legal holds, backups/restores and incident actions.
+- Sensitive payloads, credentials and secrets must not be copied into audit logs. Retention and legal-hold periods require qualified Uganda and relevant cross-border privacy/legal review.
+- D-058 is product policy only. It selects no technology or retention duration and authorises no implementation, paid provisioning or production deployment. Event schema, security architecture, audit access matrix, legal/privacy review, named review ownership, procedures, alert thresholds and synthetic tests remain prerequisites.
+- PR #44 records this approval; current-head Repository CI and merge are still to be verified.
+- Week 1 and Month 1 remain in progress; G1 has not passed.
