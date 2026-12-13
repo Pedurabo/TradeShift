@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (after PR #20 merged; GitHub `main` verified at `b8b1aada24e9ee1c83809009dc0cf8474cf5fff7`; local `main` synchronisation is not yet verified).
+**Last reviewed:** 13 December 2026 (PR #21 merged; GitHub `main` verified at `b401add4c46a13418a6af3344040fdd7982e6523` before this decision-worklist update; local `main` synchronisation is not yet verified).
 
 ## Governance rules
 
@@ -432,3 +432,17 @@ Evidence:
 - PR-head Repository validation check `151221344216` in run `49158428735` completed successfully. No separate post-merge push run for the PR #20 merge SHA was returned.
 - Corrected the J-02 walkthrough reference in `WEEK_1_REVIEW_PACKAGE.md`: the detailed J-02 walkthrough is section 2 of `WEEK_1_JOURNEY_WALKTHROUGHS.md`, not a separate standalone walkthrough file.
 - No change to journey scope, approval status or test-execution status.
+
+
+## Current-state reconciliation — 13 December 2026 (Week 1 decision preparation)
+
+- PR #21 merged the J-02 reference correction and tracker reconciliation; GitHub `main` was verified at `b401add4c46a13418a6af3344040fdd7982e6523`.
+- Prepared `docs/product/WEEK_1_OPEN_DECISION_WORKLIST.md` with 27 prioritised open decision items, proposed accountable roles, specialist contributors, dependencies, review sequence and blocked-work boundaries. W1-OD identifiers are tracking references, not approved Decision Register IDs.
+- Linked the worklist from `WEEK_1_REVIEW_PACKAGE.md`.
+- Proposed roles are not named appointments. No new decision is approved by this worklist; formal outcomes must be entered in `docs/DECISIONS.md` through the repository review process.
+- P0 items focus on accountable decision ownership, organisation/role and object boundaries, pilot category, supplier evidence/review, moderation, staff governance, sensitive-data access and audit evidence.
+- P1 items cover RFQ/quotation, live-event and recording policy, PO/milestone semantics, managed-service commercial and delivery rules, operational queues, notifications, data lifecycle and incident escalation.
+- P2 items cover pilot participant evidence, budget/capacity re-costing, provider evaluation and legal/company/trade readiness.
+- This is decision preparation only. No acceptance tests were executed; no provider was selected or provisioned; no application implementation, customer commitment or deployment is claimed.
+- Week 1 starts 14 December 2026; Month 1 and G1 remain not started/not passed.
+- Local `main` synchronisation is not confirmed; the preservation stash remains untouched.
