@@ -1,6 +1,6 @@
-﻿# W1-OD-004 — Pilot product categories and restricted-category boundaries
+# W1-OD-004 — Pilot product categories and restricted-category boundaries
 
-**Status:** In review; initial destination market approved as D-051. Pilot category selection and the remaining category-boundary policy are not yet approved.
+**Status:** Partially decided under D-051 and D-052. Priority category candidates and interim category-boundary baselines are approved for validation and specialist review; no category is authorised for public listings or trading.
 **Date prepared:** 14 December 2026.
 **Decision owner:** Product owner.
 **Consulted roles:** Trade operations; legal/compliance adviser; buyer/supplier research lead; onboarding and moderation leads.
@@ -191,12 +191,23 @@ This review does not:
 
 ## 12. Approval record
 
-**Decision status:** Partially decided; W1-OD-004 remains open.
+**Decision status:** Partially decided under D-051 and D-052. W1-OD-004 remains open for evidence and specialist follow-up.
 
-**Product-owner outcome:** Uganda approved as the sole initial destination market under D-051 on 14 December 2026. Pilot product categories, enhanced-review treatment, prohibited-category baseline and remaining evidence/operational thresholds are not yet approved.
+**Product-owner outcome — 14 December 2026:**
+- Priority category for validation: non-electrical household and general-use goods.
+- Priority category for validation: packaging and ordinary business/office supplies.
+- Reserve candidate: basic textiles and apparel; not a current priority category.
+- The enhanced-review category approach is approved as an interim product-policy baseline, subject to qualified specialist review.
+- The proposed prohibited-category baseline is approved as an interim product-policy baseline, subject to qualified specialist review and refinement where required.
+- Uganda remains the sole initial destination market under D-051. China remains the priority initial supplier-recruitment corridor under D-014.
 
-**Formal Decision Register ID:** D-051 applies only to the initial destination market. No final category-selection decision ID has been assigned.
+**Formal Decision Register IDs:** D-051 records the initial destination market. D-052 records the category priorities for validation and interim category-boundary baseline.
 
-On explicit approval, the approved outcome must be recorded in `docs/DECISIONS.md`, the worklist, this review paper, the P0 brief and the progress tracker. Any conditions and outstanding specialist actions must remain visible.
+**Conditions before any category is opened:**
+1. Validate buyer demand and credible supplier availability.
+2. Complete category-specific product/evidence requirements and an operational-capacity assessment.
+3. Obtain and record qualified legal/trade review of relevant origin, destination, product and party restrictions.
+4. Record the reviewer, evidence considered, review scope, outcome and date.
+5. Obtain the required product-owner decision after the evidence and specialist review are available.
 
-**No completion claim:** preparing this paper does not mean categories have been selected, legal review is complete, supplier recruitment is authorised, Week 1 is complete or G1 has passed.
+**No completion or launch claim:** D-052 does not approve individual products or suppliers, public listings, real RFQs, quotations, transactions, customer commitments or category launch. It is not legal advice or a complete legal classification. Specialist reviews remain outstanding. W1-OD-004 remains open until its remaining evidence and follow-up requirements are resolved. Week 1 is not complete and G1 has not passed.
