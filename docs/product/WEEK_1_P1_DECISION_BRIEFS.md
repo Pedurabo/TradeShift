@@ -8,6 +8,8 @@ Recommendations below are proposed defaults to make review concrete. They must b
 
 ## W1-OD-011 — RFQ visibility and supplier access
 
+**Live review:** Prepared in [WEEK_1_W1_OD_011_RFQ_VISIBILITY_SUPPLIER_ACCESS_REVIEW.md](WEEK_1_W1_OD_011_RFQ_VISIBILITY_SUPPLIER_ACCESS_REVIEW.md). Product-owner decision pending.
+
 **Question:** Who can discover and respond to an RFQ?
 
 **Recommended default:** Use invitation-only RFQs for the first controlled pilot. A buyer chooses suppliers from the public catalogue and explicitly invites them; only invited, eligible supplier organisations can access the RFQ and submit a quotation. Keep public supplier discovery separate from private RFQ content. Do not launch an open discovery-pool RFQ until abuse, eligibility, confidentiality and moderation controls have been evidenced.
@@ -16,7 +18,7 @@ Recommendations below are proposed defaults to make review concrete. They must b
 
 **Rationale:** This reduces leakage of buyer commercial requirements and limits the initial operational surface while still supporting global supplier discovery.
 
-**Evidence/approval:** Buyer and supplier interviews; pilot supplier availability; threat/privacy review; approved invitation and expiry rules.
+**Evidence/approval:** Buyer and supplier interviews; pilot supplier availability; threat/privacy review; approved invitation and expiry rules. See the detailed W1-OD-011 review paper.
 
 **Blocks:** J-03 access rules, invitation flow and supplier privacy tests.
 
@@ -200,9 +202,10 @@ Recommendations below are proposed defaults to make review concrete. They must b
 
 | Worklist ID | Outcome | Decision owner | Specialist review | Date | Decision Register ID / evidence |
 |---|---|---|---|---|---|
-| W1-OD-011–013 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-011 | Approved as D-059 | Product owner | Buyer/supplier research; security and privacy review remain outstanding | 14 Dec 2026 | D-059; [approved RFQ visibility review](WEEK_1_W1_OD_011_RFQ_VISIBILITY_SUPPLIER_ACCESS_REVIEW.md) |
+| W1-OD-012–013 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-014–016 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-017–019 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-020–023 | Open | Not recorded | Not recorded | — | — |
 
-**Acceptance boundary:** recommendations only. They do not amend D-001–D-047, set commercial/legal terms, appoint operational owners, select providers, authorise implementation or establish test success.
+**Acceptance boundary:** recommendations only except W1-OD-011, approved as D-059 on 14 December 2026. D-059 is product policy only; it does not open a category, approve suppliers/RFQs/transactions, establish legal compliance, appoint operational owners, select providers, authorise implementation or establish test success.

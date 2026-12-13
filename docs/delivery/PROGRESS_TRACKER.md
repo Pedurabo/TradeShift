@@ -681,3 +681,21 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - D-058 is product policy only. It selects no technology or retention duration and authorises no implementation, paid provisioning or production deployment. Event schema, security architecture, audit access matrix, legal/privacy review, named review ownership, procedures, alert thresholds and synthetic tests remain prerequisites.
 - PR #44 records this approval; current-head Repository CI and merge are still to be verified.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — D-058 merged; W1-OD-011 review prepared
+
+- PR #44 recorded D-058 and merged to `main` at `be83144d35080b8b3ddb6d7ddf756dd455711795`; exact current PR-head Repository CI run `49171640549` completed successfully.
+- D-058 is now on `main`. It approves the central append-only business audit event model, separately governed security telemetry/diagnostics, minimum event envelope, integrity protections, segregated access, read-only auditor access and privacy/legal-reviewed retention safeguards. It authorises no implementation, paid provisioning or production deployment.
+- Prepared `docs/product/WEEK_1_W1_OD_011_RFQ_VISIBILITY_SUPPLIER_ACCESS_REVIEW.md` and linked it from the P1 decision brief and open decision worklist.
+- W1-OD-011 recommends buyer-directed invitation-only RFQs for the initial controlled pilot. Public supplier discovery remains separate from private RFQ content; only specifically invited, eligible supplier organisations may access their scoped RFQ. A controlled discovery pool is deferred pending separate approval and evidence.
+- W1-OD-011 awaits product-owner decision. Buyer/supplier interviews, supplier availability, eligibility matrix, field-level disclosure matrix, threat/privacy review, operational procedures and synthetic negative tests remain outstanding.
+- Week 1 and Month 1 remain in progress; G1 has not passed. No implementation, paid provisioning, external commitment or production deployment is authorised.
+
+### 14 December 2026 — W1-OD-011 approved as D-059
+
+- Product owner approved buyer-directed, invitation-only RFQs for the initial controlled pilot. D-059 is recorded in `docs/DECISIONS.md` and the W1-OD-011 review paper now records the approval.
+- Public supplier discovery remains separate from private RFQ content. Only specifically invited, eligible supplier organisations and their authorised representatives may access their scoped RFQ. Competing invitee identities, invitation/response status, quotations and private clarifications are not disclosed. No public/open RFQ pool or supplier self-enrolment in the pilot.
+- D-059 opens no category, approves no supplier/RFQ/transaction, makes no legal compliance determination and authorises no implementation, paid provisioning or production deployment.
+- Research, supplier availability, eligibility and field-level disclosure matrices, threat/privacy review, operational procedures and synthetic negative tests remain prerequisites. Exact invitation lifecycle and RFQ edit-after-issue rules remain open under W1-OD-012.
+- PR #45 approval record is being updated; exact-head Repository CI and merge remain pending. Week 1 and Month 1 remain in progress; G1 has not passed.
