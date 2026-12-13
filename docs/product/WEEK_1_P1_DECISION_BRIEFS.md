@@ -8,7 +8,7 @@ Recommendations below are proposed defaults to make review concrete. They must b
 
 ## W1-OD-011 — RFQ visibility and supplier access
 
-**Live review:** Prepared in [WEEK_1_W1_OD_011_RFQ_VISIBILITY_SUPPLIER_ACCESS_REVIEW.md](WEEK_1_W1_OD_011_RFQ_VISIBILITY_SUPPLIER_ACCESS_REVIEW.md). Product-owner decision pending.
+**Decision:** Approved as D-059 on 14 December 2026. See [approved review](WEEK_1_W1_OD_011_RFQ_VISIBILITY_SUPPLIER_ACCESS_REVIEW.md).
 
 **Question:** Who can discover and respond to an RFQ?
 
@@ -24,6 +24,8 @@ Recommendations below are proposed defaults to make review concrete. They must b
 
 ## W1-OD-012 — RFQ fields, attachments and lifecycle
 
+**Live review:** Prepared in [WEEK_1_W1_OD_012_RFQ_FIELDS_ATTACHMENTS_LIFECYCLE_REVIEW.md](WEEK_1_W1_OD_012_RFQ_FIELDS_ATTACHMENTS_LIFECYCLE_REVIEW.md). Product-owner decision pending.
+
 **Question:** What must an RFQ contain, and how can it change after issue?
 
 **Recommended default:** Collect only fields needed to identify the product/service requirement, quantity/unit, destination/country, requested dates, specifications, permitted attachments and response deadline. Require buyer review before issue. Treat the issued RFQ as a versioned record; material changes create a new version and notify invited suppliers. Keep drafts private. Define explicit close, withdraw and expiry actions; never silently alter an issued RFQ.
@@ -34,7 +36,7 @@ Recommendations below are proposed defaults to make review concrete. They must b
 
 **Evidence/approval:** Pilot-category field matrix; privacy/file review; buyer/supplier usability review; approved attachment limits and retention policy.
 
-**Blocks:** J-03 submission, revision, withdrawal, attachment and notification tests.
+**Blocks:** J-03 submission, revision, withdrawal, attachment and notification tests. See the detailed W1-OD-012 review paper for structured-core fields, attachment safeguards, immutable issued versions, deadline handling and late-response recommendations.
 
 ## W1-OD-013 — Quotation revisions, clarifications and comparison
 
@@ -203,7 +205,8 @@ Recommendations below are proposed defaults to make review concrete. They must b
 | Worklist ID | Outcome | Decision owner | Specialist review | Date | Decision Register ID / evidence |
 |---|---|---|---|---|---|
 | W1-OD-011 | Approved as D-059 | Product owner | Buyer/supplier research; security and privacy review remain outstanding | 14 Dec 2026 | D-059; [approved RFQ visibility review](WEEK_1_W1_OD_011_RFQ_VISIBILITY_SUPPLIER_ACCESS_REVIEW.md) |
-| W1-OD-012–013 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-012 | Open — review prepared | Pending | Pilot field matrix; buyer/supplier usability; file/security/privacy review | 14 Dec 2026 | [RFQ fields and lifecycle review](WEEK_1_W1_OD_012_RFQ_FIELDS_ATTACHMENTS_LIFECYCLE_REVIEW.md) |
+| W1-OD-013 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-014–016 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-017–019 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-020–023 | Open | Not recorded | Not recorded | — | — |
