@@ -51,7 +51,11 @@ For each item, record: decision, decision owner, consulted specialists, evidence
 | W1-OD-026 | P2 | Approve provider evaluation criteria and due diligence for identity, video, storage, notifications, payments, FX and hosting; compare options without selecting/provisioning prematurely. | Product owner | Technical lead; security/privacy/legal/finance advisers | Month 1 provider assessment; architecture choices |
 | W1-OD-027 | P2 | Resolve company legal form, ownership, brand/trademark permissions, customer/supplier terms, tax and cross-border trade obligations. | Product owner | Qualified Ugandan lawyer/company secretary; tax and trade specialists | External commitments, public launch and pilot legal readiness |
 
-## 3. Recommended review order
+## 3. P0 decision briefs
+
+Detailed option framing and proposed defaults for W1-OD-001 through W1-OD-010 are in [WEEK_1_P0_DECISION_BRIEFS.md](WEEK_1_P0_DECISION_BRIEFS.md). Recommendations are not approved decisions; record the actual outcome in `docs/DECISIONS.md` only after explicit review.
+
+## 4. Recommended review order
 
 The sequence below is a dependency order, not a promise that every item will be decided in one meeting.
 
@@ -62,7 +66,7 @@ The sequence below is a dependency order, not a promise that every item will be 
 5. **Operational controls:** W1-OD-020 through W1-OD-023. Resolve queues, notifications, data lifecycle and escalation.
 6. **G1 readiness:** W1-OD-024 through W1-OD-027. Validate pilot demand, affordability, providers and legal readiness.
 
-## 4. What can proceed while decisions remain open
+## 5. What can proceed while decisions remain open
 
 - Continue requirements clarification, journey walkthrough corrections and threat/data-flow discovery.
 - Design candidate permission matrices and domain contracts as alternatives clearly labelled **proposed**, with no implementation until reviewed.
@@ -71,7 +75,7 @@ The sequence below is a dependency order, not a promise that every item will be 
 - Draft budget scenarios and staffing/capacity estimates with assumptions visible.
 - Improve repository CI and documentation validation within the existing approved engineering workflow.
 
-## 5. What must remain blocked
+## 6. What must remain blocked
 
 - Do not expose supplier evidence, customer commercial records or staff case data to broader audiences before access policy and controls are approved.
 - Do not issue real RFQs, quotations, service offers, supplier verification claims or customer commitments based only on draft walkthroughs.
@@ -79,7 +83,7 @@ The sequence below is a dependency order, not a promise that every item will be 
 - Do not execute acceptance scenarios with real customer/supplier data or treat unresolved policy-dependent cases as pass.
 - Do not choose a backend, database, browser framework, identity provider, video provider or hosting provider by assumption.
 
-## 6. Decision record and status template
+## 7. Decision record and status template
 
 Use one row per item and retain prior decisions rather than overwriting history:
 
@@ -96,7 +100,7 @@ Use one row per item and retain prior decisions rather than overwriting history:
 | Approval date | Actual date, never inferred |
 | Follow-up | Owner, action and review date |
 
-## 7. Week 1 exit evidence
+## 8. Week 1 exit evidence
 
 The worklist is useful only when decisions and follow-ups are recorded. Week 1 exit should include:
 - an explicit decision owner for every P0 item;
