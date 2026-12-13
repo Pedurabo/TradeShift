@@ -1,6 +1,6 @@
 # W1-OD-013 — Quotation revisions, clarifications and comparison review
 
-**Status:** Recommendation for product-owner review; not an approved decision.  
+**Status:** Approved as D-061 by the product owner on 14 December 2026; operational prerequisites remain outstanding.  
 **Prepared:** 14 December 2026.  
 **Related decisions:** D-043, D-050, D-056, D-057, D-058, D-059 and D-060.  
 **Affected journeys:** J-03 buyer RFQ and supplier quotation; J-04 selected-quote reference and purchase-order snapshot.
@@ -107,8 +107,8 @@ A quote should distinguish supplier-stated information from platform-derived ari
 - Synthetic negative tests for quote immutability, RFQ-version linkage, late revision blocking, clarification audience isolation, withdrawn/expired quote handling, comparison integrity, award permissions and audit events.
 - Approved decision-authority and conflict-of-interest rules before real sourcing outcomes are recorded.
 
-## 10. Decision boundaries and requested outcome
+## 10. Approved decision and boundaries
 
 This recommendation does not open any category, approve any supplier, quotation, award, RFQ or transaction; establish legal compliance or a lawful basis; set retention periods; select an FX, identity, storage or other provider; or authorise implementation, paid provisioning or production deployment.
 
-**Product-owner decision requested:** approve, amend, reject or defer structured immutable supplier quotations, scoped private/common clarifications, supplier-stated validity/currency/unit handling, factual non-ranking comparison, explicit supplier withdrawal and explicit buyer selected/partial/no-award outcomes for the initial controlled pilot.
+**Decision D-061:** The product owner approved the recommendation on 14 December 2026 for the initial controlled pilot. Structured immutable submitted quotation versions, scoped private/common clarifications, supplier-stated validity/currency/unit handling, factual non-ranking comparison, explicit supplier withdrawal and explicit buyer selected/partial/no-award outcomes are the approved product-policy baseline. The research, finance, field-disclosure, qualified legal/privacy/security, decision-authority and synthetic-test prerequisites above remain mandatory before operational use. No FX provider or conversion policy, retention period or technical architecture is selected; no implementation, paid provisioning or production deployment is authorised.
