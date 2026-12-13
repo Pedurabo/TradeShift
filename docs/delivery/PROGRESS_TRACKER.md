@@ -512,3 +512,19 @@ Evidence:
 - Security and relevant operational/privacy/legal review remain required before technical permission design and implementation. Commercial submission/award thresholds, dual-approval controls, emergency access and detailed content-access rules remain open for separate decisions.
 - PR #28 merged the review paper; this follow-up records D-049 and reconciles the decision/worklist/tracker status.
 - Next decision review: W1-OD-003, object ownership and tenant isolation.
+
+### 14 December 2026 — W1-OD-003 review preparation
+- Prepared `WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md` with a proposed mixed ownership model: organisation-owned private business records by default, explicitly user-owned personal records, and separately assigned case/purpose-scoped staff access.
+- The review defines a proposed ownership catalogue for J-01–J-06, cross-tenant access invariants, alternatives, product-owner questions and required security/privacy/domain evidence.
+- Linked the review from the P0 decision brief and open decision worklist. W1-OD-003 is **in review**, not approved; no D-ID has been assigned.
+- Security, domain/operations and privacy/legal reviews remain pending/required. No technical schema, provider, implementation, customer-data processing or deployment is authorised by this paper.
+- Next action: product-owner disposition of the six questions, then specialist review and corresponding decision-record update only if explicitly approved.
+
+
+### 14 December 2026 — W1-OD-003 approved
+- Product owner approved the W1-OD-003 object ownership and tenant isolation recommendations as written; recorded as D-050 in `docs/DECISIONS.md`.
+- Approved policy establishes organisation ownership by default for private business records, explicit user ownership for personal records, explicit participant/field scopes for multi-party workflows, and separate case/task/purpose-scoped staff access.
+- The decision requires fail-closed organisation context and consistent object-level authorisation across direct IDs, search, attachments, exports, notifications, background jobs, integrations and audit interfaces. Historical access remains conditional on an explicit continuing purpose and separately approved lifecycle rules.
+- D-050 is product policy only. Security, domain/operations and privacy/legal review, data-flow/trust-boundary evidence and negative cross-tenant test planning remain required before technical design and implementation. No implementation, customer-data processing or deployment is authorised.
+- PR #30 contains the review and decision-record reconciliation; Repository CI run `49164297722` passed for the review branch before the decision-record follow-up changes. Revalidation is required for the updated PR head before merge.
+- Next decision review: W1-OD-004, pilot product categories and restricted-category boundaries.
