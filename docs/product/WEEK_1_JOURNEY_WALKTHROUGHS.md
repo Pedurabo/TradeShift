@@ -475,6 +475,10 @@ Evidence should show event approval, eligible access, moderator actions, provide
 - Which milestones are manually entered, by whom, and what evidence is required to mark them verified?
 - What exact meaning and approval process does a PO snapshot have?
 
+### J-04 detailed walkthrough
+
+The expanded working draft is maintained in [J04_DEMO_TRADE_COORDINATION_WALKTHROUGH.md](J04_DEMO_TRADE_COORDINATION_WALKTHROUGH.md). It details event proposal and approval, audience access, live-session moderation, the default-off recording position, J-03 sourcing linkage, PO snapshot references and trade coordination records. Provider selection, recording/consent policy and milestone verification remain unresolved.
+
 ## 7. J-05 — Business Hub service delivery
 
 **Outcome sought:** A customer organisation can request a Tradeshift-managed service, review a scoped quotation, approve or decline it, and track delivery through tasks, milestones and deliverables. This is distinct from the annual software subscription.
