@@ -408,6 +408,10 @@ Evidence should demonstrate RFQ ownership, invitation recipients, access denial 
 - What is the permitted staff support access and escalation process for commercial disputes?
 - Which quote data is retained after closure, and who can export it?
 
+### J-03 detailed walkthrough
+
+The expanded working draft is maintained in [J03_RFQ_QUOTATION_WALKTHROUGH.md](J03_RFQ_QUOTATION_WALKTHROUGH.md). It elaborates RFQ drafting/submission, supplier invitations, quote versioning, clarifications, comparison, sourcing outcomes, privacy boundaries, exception paths and open product-owner questions. It remains a draft and does not approve the unresolved invitation, field, quotation, revision, award or retention policies.
+
 ## 6. J-04 — Product demonstration and trade coordination
 
 **Outcome sought:** An approved supplier can host a moderated, product-linked demonstration; buyers can participate within an access policy and initiate follow-up sourcing. Parties may record subsequent trade coordination without implying that Tradeshift holds funds or guarantees fulfilment.
