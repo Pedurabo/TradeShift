@@ -498,3 +498,9 @@ Evidence:
 - Recorded as D-048 in the Decision Register and linked to the review paper.
 - No individual role holders, specialist engagements, spending authority or company appointments were created by this approval.
 - Next decision review: W1-OD-002, organisation roles and responsibility matrix.
+
+### 13 December 2026 — W1-OD-002 review preparation
+- Prepared `WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md` with proposed responsibilities for all ten approved baseline roles, action-level boundaries, context rules, separation-of-duty proposals and six product-owner questions.
+- Linked the review paper from the P0 decision brief and open decision worklist.
+- W1-OD-002 remains **in review**. The user approved proceeding with the review, not the substantive matrix; no D-ID is assigned and no permissions are approved by this preparation.
+- Security review and relevant operational/privacy review remain outstanding. No named staff appointments, implementation permissions, technical access-control design or acceptance-test execution are claimed.
