@@ -40,6 +40,8 @@ It is a review pack, not a blanket approval. Existing recorded approvals remain 
 
 ## 4. Open policy decision register for review
 
+The actionable, prioritised decision backlog—with proposed accountable roles, dependencies, review order and explicit blocked work—is maintained in [WEEK_1_OPEN_DECISION_WORKLIST.md](WEEK_1_OPEN_DECISION_WORKLIST.md). Its W1-OD identifiers are tracking references only, not approved Decision Register IDs.
+
 ### Product and commercial
 - Launch supplier categories, evidence requirements, eligibility and review outcomes (J-02).
 - RFQ visibility, required fields, invitation lifecycle, quote revisions/withdrawal, clarification visibility, comparison and award rules (J-03).
