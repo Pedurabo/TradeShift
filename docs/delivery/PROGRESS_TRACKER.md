@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (after PR #14 merged; GitHub `main` verified at `0172cb09468e83dd6edd0f6d75b26f4db3088077`; local `main` synchronisation is not yet verified).
+**Last reviewed:** 13 December 2026 (after PR #15 merged; GitHub `main` verified at `5688d8eb6a9899e9beddc5b921d9ef6cdd7c0a92`; local `main` synchronisation is not yet verified).
 
 ## Governance rules
 
@@ -361,3 +361,15 @@ Evidence:
 - No application implementation, supplier verification, acceptance-test execution, provider selection, paid provisioning or deployment is claimed.
 - Week 1 formally begins 14 December 2026. Week 1, Month 1 and G1 remain not started/not passed as of this preparation record.
 - Local `main` synchronisation after PR #14 is not confirmed; the preservation stash remains untouched.
+
+
+## Current-state reconciliation — 13 December 2026 (PR #15)
+
+- PR #15 merged the detailed J-03 buyer RFQ and supplier quotation walkthrough, linked it from the Week 1 journey index and reconciled this tracker. GitHub `main` was verified at merge commit `5688d8eb6a9899e9beddc5b921d9ef6cdd7c0a92`.
+- The PR-head Repository CI run `49157320328` completed successfully, including the repository validator and Markdown/workflow/secret-hygiene validation. No separate post-merge push run for the merge SHA was returned; post-merge CI is not claimed.
+- J-03 detailed walkthrough remains a working draft. RFQ visibility, field requirements, invitation behaviour, quote revision/withdrawal, clarification scope, comparison and award rules remain open for product-owner review.
+- Drafted `docs/product/J03_ACCEPTANCE_TEST_SPEC.md` with 30 scenarios covering RFQ privacy/ownership, invitations, supplier isolation, quote submission/version history, clarifications, comparison, sourcing decisions, D-043 preservation and auditability. Policy-dependent scenarios are explicitly blocked pending decisions. No J-03 tests were executed.
+- J-02 acceptance specification remains draft; its 25 scenarios have not been executed. J-02 supplier categories, evidence standards, reviewer policy and publication rules remain open.
+- No application implementation, supplier verification, test execution, provider selection, paid provisioning or deployment is claimed.
+- Week 1 formally begins 14 December 2026. Week 1, Month 1 and G1 remain not started/not passed as of this preparation record.
+- Local `main` synchronisation after PR #15 is not confirmed; the preservation stash remains untouched.
