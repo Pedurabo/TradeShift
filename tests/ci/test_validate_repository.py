@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -20,10 +21,11 @@ class MarkdownTargetTests(unittest.TestCase):
         )
 
     def test_detects_missing_local_link(self):
-        errors = validate_markdown_links(
-            ROOT,
-            [Path("tests/ci/fixtures/broken-link.md")],
-        )
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            document = root / "index.md"
+            document.write_text("[Missing](not-here.md)", encoding="utf-8")
+            errors = validate_markdown_links(root, [Path("index.md")])
         self.assertTrue(any("broken local link" in error for error in errors))
 
 
