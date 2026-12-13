@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (after PR #17 merged; GitHub `main` verified at `3ef088280a949261c215d84b0b9214ffca5e7922`; local `main` synchronisation is not yet verified).
+**Last reviewed:** 13 December 2026 (after PR #18 merged; GitHub `main` verified at `b42fc22feeb234154d8e4cbd8443107d516f4dd5`; local `main` synchronisation is not yet verified).
 
 ## Governance rules
 
@@ -397,3 +397,18 @@ Evidence:
 - No application implementation, supplier verification, provider selection/provisioning, live event, recording, paid provisioning or deployment is claimed.
 - Week 1 formally begins 14 December 2026. Week 1, Month 1 and G1 remain not started/not passed as of this preparation record.
 - Local `main` synchronisation after PR #17 is not confirmed; the preservation stash remains untouched.
+
+
+## Current-state reconciliation — 13 December 2026 (PR #18 and J-05/J-06 review preparation)
+
+- PR #18 merged `J04_ACCEPTANCE_TEST_SPEC.md` (32 draft scenarios) and tracker reconciliation. GitHub `main` was verified at merge commit `b42fc22feeb234154d8e4cbd8443107d516f4dd5`.
+- PR-head Repository validation check `151219366269` in run `49157814447` completed successfully. No separate post-merge push workflow run for the PR #18 merge SHA was returned; post-merge CI is not claimed.
+- Added detailed J-05 Business Hub managed-service walkthrough and a 28-scenario draft acceptance specification.
+- Added detailed J-06 staff review/moderation/support walkthrough and a 28-scenario draft acceptance specification.
+- Added `docs/product/WEEK_1_REVIEW_PACKAGE.md`, consolidating all six journeys, acceptance-specification counts, cross-journey invariants, open product/legal/security/commercial decisions, evidence requirements and Week 1 review agenda.
+- Updated `WEEK_1_JOURNEY_WALKTHROUGHS.md` to link J-05/J-06 drafts and correct journey review statuses, including the superseded PR #12 reference for J-02 (reconciled work merged through PR #13).
+- J-05/J-06 walkthroughs and acceptance specifications are drafts. No J-05/J-06 tests were executed. The consolidated package is ready for product-owner review but is not evidence that the review occurred.
+- Across J-01 through J-06, acceptance specifications contain 22, 25, 30, 32, 28 and 28 proposed scenarios respectively (165 total); none have been executed. Policy-dependent scenarios remain blocked pending recorded decisions.
+- No application implementation, provider selection/provisioning, customer service commitment, paid provisioning or production deployment is claimed.
+- Week 1 begins 14 December 2026. As this record is dated 13 December, Week 1 and Month 1 have not started and G1 has not passed.
+- Local `main` synchronisation after PR #18 is not confirmed; the preservation stash remains untouched.
