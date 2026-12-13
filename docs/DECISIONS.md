@@ -111,3 +111,10 @@ Month 1 (foundation and validation) is the next scheduled stage and begins 14 De
 |---|---|---|
 | D-036 | Week 1 baseline reconciliation | Use `docs/product/WEEK_1_SCOPE_AND_JOURNEYS.md` as the draft working baseline for Week 1 review of MVP scope, exclusions, user journeys, role boundaries and acceptance evidence. It is a review artefact, not final product-owner sign-off. No technology/provider selection, budget change, legal determination or milestone completion is implied. Record accepted changes and decisions through the normal repository pull-request process. |
 
+
+
+### J-01 buyer organisation membership — 13 December 2026
+
+| D-037 | Area | Decision |
+|---|---|---|
+| D-037 | Buyer organisation membership | A user who creates a buyer organisation becomes its initial Buyer owner/admin. A user joining an existing buyer organisation must be invited or have a join request approved by an existing authorised Buyer owner/admin. Registration alone does not grant membership. Buyer owner/admin users may invite, approve and remove members within their organisation. Membership invitations, approvals, creation and removals are auditable. This is a business-rule decision; it does not select an identity provider, account recovery/MFA design, technical implementation or final permission matrix. |
