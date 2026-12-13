@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (after PRs #1, #3 and #4 merged and local `main` synchronisation).
+**Last reviewed:** 13 December 2026 (after PRs #1, #3, #4 and #5 merged; local `main` synchronised; Week 1 baseline approved for review).
 
 ## Governance rules
 
@@ -58,7 +58,7 @@
 
 | Week | Dates | Focus | Principal deliverables | Status |
 |---|---|---|---|---|
-| 1 | 14–20 Dec 2026 | Governance, scope and journeys | Reconciled baseline, MVP scope/exclusions, user journeys, role/permission matrix, prioritised backlog | Planned |
+| 1 | 14–20 Dec 2026 | Governance, scope and journeys | Reconciled baseline, MVP scope/exclusions, user journeys, role/permission matrix, prioritised backlog | Baseline approved 13 Dec; execution starts 14 Dec |
 | 2 | 21–27 Dec 2026 | Security, data and domain architecture | Tenancy/RBAC design, data classification, threat model, domain boundaries and invariants | Planned |
 | 3 | 28 Dec–3 Jan 2027 | Technology/provider and market validation | Technology/provider comparison, pilot category rationale, buyer/supplier discovery evidence | Planned |
 | 4 | 4–10 Jan 2027 | Engineering, legal and commercial readiness | Engineering/CI update, component test matrix, legal/provider risk register, costed budget and staffing | Planned |
@@ -104,6 +104,14 @@ This section supersedes historical session-log statements below that PR #1 remai
 - Prepared a draft scope, journey catalogue and role matrix for Week 1 review in `docs/product/WEEK_1_SCOPE_AND_JOURNEYS.md`.
 - Identified stale current-status wording in this tracker and the original D-009 architecture row; proposed corrections are included in the governance baseline pull request.
 - This is pre-start preparation only. Week 1 begins 14 December 2026; deliverables remain subject to review and product-owner acceptance. No Month 1 task or gate is marked complete.
+
+## Week 1 baseline approval — 13 December 2026
+
+- Product owner approved the six principal user journeys (J-01 to J-06) and ten-role model in `docs/product/WEEK_1_SCOPE_AND_JOURNEYS.md` as the official Week 1 review baseline.
+- The four-division product scope, draft MVP capabilities, explicit exclusions and cross-cutting organisation/access principles are accepted as the starting point for Week 1 governance review.
+- Changes remain permitted during review; proposed amendments must be recorded with rationale and decision ownership.
+- This approval is a governance baseline only. It does not approve implementation, technology/provider choices, budget, legal positions, paid provisioning or production deployment.
+- Week 1 formally starts 14 December 2026. No Week 1 deliverable is marked complete by this approval; Month 1 remains not started and G1 remains not passed.
 
 ## Session log
 
