@@ -106,3 +106,31 @@ Keep the first implementation proportionate; do not create empty abstraction lay
 - Subscription entitlements are computed from subscription state and plan features.
 - File metadata and access policy live in the application; binary content lives in object storage.
 - Modules communicate through explicit interfaces or domain events, not direct access to another module's internal tables.
+
+
+## Global Trade domain boundaries
+
+| Module | Owns | Does not own |
+|---|---|---|
+| supplier-management | Supplier organisation profile, declared supplier type, onboarding status | Identity credentials or independent legal certification |
+| supplier-verification | Evidence submissions, reviewer decisions, check scope/date/expiry | Guarantee of product quality or transaction performance |
+| product-catalogue | Published product listings, specifications, MOQ, media and categories | Purchase settlement |
+| marketplace-discovery | Search, filters, follows and disclosed sponsored placement | Supplier verification decisions |
+| RFQ | Buyer requests, invitations, responses and deadlines | Binding legal advice or payment custody |
+| quotations | Supplier quote versions, terms, currency, validity and status | FX execution |
+| trade-messaging | Buyer/supplier threads, moderation and reports | External messaging provider credentials |
+| purchase-orders | Buyer-confirmed order records and amendments | Escrow or legal determination of contract formation |
+| trade-operations | Shipment milestones, document checklist and status history | Customs clearance or carrier system of record |
+| live-commerce | Events, stream metadata, chat moderation and replay references | Video transport infrastructure |
+| trade-support | Support cases, complaint intake and escalation | Arbitration or guaranteed dispute resolution |
+| logistics-directory | Provider profiles, referrals and contact details | Carrier performance guarantees |
+
+Cross-domain rules:
+- A user may hold buyer and supplier memberships through different organisations, but permissions are explicit and context-specific.
+- Public listing publication is a deliberate state transition with moderation checks.
+- RFQs and quotations are private to invited parties; no cross-tenant disclosure.
+- A quote is versioned; changes to price, MOQ, currency, Incoterms, lead time or validity create a new version or auditable amendment.
+- A purchase order references the accepted quote version and stores a snapshot of material commercial terms.
+- Verification status is time-bounded and scope-specific, not a universal trust guarantee.
+- Stream event and recording access follows supplier ownership, buyer access and consent rules.
+- Documents are access-controlled and retention rules are explicit.
