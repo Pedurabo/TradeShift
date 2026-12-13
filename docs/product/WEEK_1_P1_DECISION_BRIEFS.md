@@ -202,10 +202,10 @@ Recommendations below are proposed defaults to make review concrete. They must b
 
 | Worklist ID | Outcome | Decision owner | Specialist review | Date | Decision Register ID / evidence |
 |---|---|---|---|---|---|
-| W1-OD-011 | Open — review prepared | Pending | Buyer/supplier research; security and privacy review outstanding | 14 Dec 2026 | [RFQ visibility review](WEEK_1_W1_OD_011_RFQ_VISIBILITY_SUPPLIER_ACCESS_REVIEW.md) |
+| W1-OD-011 | Approved as D-059 | Product owner | Buyer/supplier research; security and privacy review remain outstanding | 14 Dec 2026 | D-059; [approved RFQ visibility review](WEEK_1_W1_OD_011_RFQ_VISIBILITY_SUPPLIER_ACCESS_REVIEW.md) |
 | W1-OD-012–013 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-014–016 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-017–019 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-020–023 | Open | Not recorded | Not recorded | — | — |
 
-**Acceptance boundary:** recommendations only. They do not amend D-001–D-047, set commercial/legal terms, appoint operational owners, select providers, authorise implementation or establish test success.
+**Acceptance boundary:** recommendations only except W1-OD-011, approved as D-059 on 14 December 2026. D-059 is product policy only; it does not open a category, approve suppliers/RFQs/transactions, establish legal compliance, appoint operational owners, select providers, authorise implementation or establish test success.
