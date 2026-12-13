@@ -49,6 +49,10 @@ All divisions belong to one application and codebase, with shared identity, orga
 - [Market problem and competitive gap analysis](docs/market/MARKET_PROBLEM_AND_COMPETITIVE_GAP_ANALYSIS.md)
 - [Global-to-Africa trade strategy](docs/market/GLOBAL_TRADE_MARKET_STRATEGY.md)
 
+### Engineering and DevOps
+- [Engineering standards](docs/engineering/ENGINEERING_STANDARDS.md)
+- [CI/CD strategy and implementation plan](docs/devops/CI_CD_STRATEGY.md)
+
 ### Delivery and governance
 - [Six-month delivery roadmap](docs/delivery/ROADMAP.md)
 - [Live delivery progress tracker](docs/delivery/PROGRESS_TRACKER.md)
