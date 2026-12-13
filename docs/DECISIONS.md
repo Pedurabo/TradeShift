@@ -33,3 +33,28 @@ Proposed company governance: three directors and one company secretary. This is 
 ## Change control
 
 Any change to a locked decision should be recorded here with date, rationale, impact and approval. Do not silently change commercial or architecture assumptions.
+
+
+## Global Trade and six-month MVP decisions — 13 December 2026
+
+| ID | Decision | Locked direction |
+|---|---|---|
+| D-012 | Strategic expansion | Add Global Trade as a core strategic division alongside Business Hub and Tradeshift Services |
+| D-013 | Market orientation | Africa-focused buyer experience; globally open supplier participation |
+| D-014 | Initial supplier corridor | Prioritise China for initial supplier recruitment, without excluding other countries |
+| D-015 | Trade product scope | Supplier directory, evidence-based verification states, product catalogue, RFQs, quotations, buyer-supplier messaging and basic trade records |
+| D-016 | Live commerce | Add Tradeshift Live for scheduled product/factory demonstrations tied to product listings |
+| D-017 | Streaming architecture | Use a managed video provider behind an adapter; no proprietary video infrastructure in the six-month MVP |
+| D-018 | Trade payments | No escrow, wallet, custody of buyer funds, payment guarantee or trade finance in the MVP |
+| D-019 | Logistics | Initial directory/referral and manually updated milestones; no guaranteed freight prices or customs automation |
+| D-020 | Trust | Supplier verification must state evidence scope/date and is not a guarantee of quality or fulfilment |
+| D-021 | Six-month target | Pilot-readiness target 13 June 2027, subject to formal stage gates |
+| D-022 | MVP launch | Curated, controlled pilot with selected categories and suppliers before broad public expansion |
+| D-023 | Budget review | Earlier USD 5,500 baseline must be re-costed; expanded trade/video/legal/security scope is not yet proven affordable |
+
+## Scope and approval guardrails
+- One unified application and codebase remains the architecture decision.
+- Buyer and supplier organisation contexts are distinct and server-authorised.
+- No paid external provider, production deployment, public supplier commitment or payment custody is authorised merely by this roadmap.
+- Category selection, supplier verification standards, legal terms, payment provider, streaming provider and final pricing require evidence and approval.
+- The 13 June 2027 date is a target for a controlled MVP pilot, not a promise of a fully mature cross-border marketplace.
