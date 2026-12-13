@@ -1,6 +1,6 @@
 # CI/CD Strategy and Implementation Plan
 
-**Status:** Repository-bootstrap CI implemented and verified on PR #1; main-branch protection configured and independently verified; full application CI remains incomplete  
+**Status:** Repository-bootstrap CI established and remotely verified on PR #1; full application CI/CD remains incomplete; PR integration pending  
 **Orchestration proposal:** GitHub Actions (Decision D-032)  
 **Scope:** Continuous integration first; controlled delivery design without production deployment  
 **Governing sources:** [Vision Board](../product/VISION_BOARD.md), [Roadmap](../delivery/ROADMAP.md), [Engineering Standards](../engineering/ENGINEERING_STANDARDS.md), [Decision Register](../DECISIONS.md)
@@ -9,7 +9,7 @@
 
 Establish a repeatable delivery system that detects defects early, enforces engineering quality, protects secrets and tenant data, and produces traceable release artifacts for the unified Tradeshift product.
 
-CI must be operational before application feature development resumes, in accordance with D-030 and D-031. The initial pipeline must not pretend that unselected technology stacks or nonexistent application components can already be built.
+The repository-bootstrap CI is the initial engineering foundation accepted for resuming application development under D-034. Extend CI alongside the approved Android, browser and backend architecture and real application scaffolds. Do not pretend that unselected technology stacks or nonexistent application components can already be built.
 
 ## 2. Delivery principles
 
@@ -121,7 +121,7 @@ Do not publish secrets, environment files, signing keys, private documents, raw 
 | Environment | Purpose | Current state | Activation condition |
 |---|---|---|---|
 | Local | Developer validation | Available | Follow documented toolchain setup |
-| CI | Automated isolated validation | Not implemented | Workflow committed and successful representative runs |
+| CI | Repository-bootstrap PR validation | Implemented on PR #1; merge to `main` pending | PR workflow run succeeds; PR #1 reviewed and explicitly approved for merge |
 | Staging | Pre-release integration | Not selected/configured | Provider and architecture approved; protected environment and test data defined |
 | Production | Live pilot service | Not authorised | Explicit approval plus G6/release-readiness evidence |
 
@@ -264,3 +264,16 @@ The repository-bootstrap workflow remains the only implemented CI workflow. Andr
 - Commit `ec9c890110ea97f3f65106d75ca5991c683bf378` was verified by GitHub Actions run `49133046034`; the run completed successfully against that exact commit.
 - PR #1 remains open and unmerged. Main-branch protection and the required `Repository validation` status check remain configured and verified.
 - This evidence covers repository-bootstrap CI only. Application component checks, dependency vulnerability scanning, comprehensive secret scanning, trusted build artifacts, SBOM/provenance, staging and production delivery remain incomplete or approval-gated.
+
+
+## 14. Current milestone boundary — 13 December 2026
+
+The repository-bootstrap CI milestone is recorded as **established**, not as a complete end-to-end CI/CD pipeline. The latest verified run is GitHub Actions run `49133552430` for PR #1 head commit `d0642d4705cc03520f25a669146f23512a64e0bd`. PR #1 remains open and unmerged; therefore the workflow's integration into `main` is still pending.
+
+Application development may proceed under Decision D-034. Add component-specific checks as the approved architecture and implementation become real:
+- Android: Gradle/Kotlin formatting, static analysis, unit tests, instrumentation tests where appropriate, and reproducible APK/AAB build checks.
+- Browser: the selected framework's formatting/lint, type checking, unit/E2E tests and production build.
+- Backend: selected framework's lint/static analysis, unit/integration tests, API contract checks and build.
+- Shared contracts and database: compatibility tests, migration validation against disposable test databases, and tenant/security tests.
+
+The following remain incomplete: full component CI, integrated end-to-end tests, trusted build artifact publication and provenance, SBOM/retention policy, staging deployment, production release automation and operational rollback. Production deployment remains disabled and unauthorised. This status supersedes earlier statements in this strategy that application development must remain frozen until a complete application CI/CD matrix exists.
