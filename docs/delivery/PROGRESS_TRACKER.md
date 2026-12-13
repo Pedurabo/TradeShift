@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (PR #21 merged; GitHub `main` verified at `b401add4c46a13418a6af3344040fdd7982e6523` before this decision-worklist update; local `main` synchronisation is not yet verified).
+**Last reviewed:** 13 December 2026 (PR #22 merged; GitHub `main` verified at `3a0391dff0c7822faf545a433eaee314e00d7d78` before this P0 decision-brief update; local `main` synchronisation is not yet verified).
 
 ## Governance rules
 
@@ -446,3 +446,15 @@ Evidence:
 - This is decision preparation only. No acceptance tests were executed; no provider was selected or provisioned; no application implementation, customer commitment or deployment is claimed.
 - Week 1 starts 14 December 2026; Month 1 and G1 remain not started/not passed.
 - Local `main` synchronisation is not confirmed; the preservation stash remains untouched.
+
+
+## Current-state reconciliation — 13 December 2026 (P0 decision briefs)
+
+- PR #22 merged the 27-item prioritised Week 1 open decision worklist. GitHub `main` was verified at `3a0391dff0c7822faf545a433eaee314e00d7d78`.
+- PR #22 PR-head Repository validation passed (run `49160624535`, job `151228405097`); separate post-merge push CI run `49160655767`, job `151228508785`, also completed successfully.
+- Prepared `WEEK_1_P0_DECISION_BRIEFS.md` for W1-OD-001 through W1-OD-010. Each brief contains a recommended default, alternatives, rationale, required evidence, dependencies and specialist-review notes.
+- The P0 recommendations are not decisions. No new D-ID is assigned and `docs/DECISIONS.md` is not amended by this preparation.
+- No named decision owner or specialist has been appointed by the worklist; role labels are proposed accountability suggestions only.
+- No acceptance tests were executed, no technical/provider selection or paid provisioning occurred, and no implementation, customer commitment or deployment is claimed.
+- Week 1 begins 14 December 2026; Month 1 remains not started and G1 has not passed.
+- Local `main` synchronisation remains unverified; the preservation stash remains untouched.
