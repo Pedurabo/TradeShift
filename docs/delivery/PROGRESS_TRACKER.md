@@ -292,3 +292,17 @@ Evidence:
 - The account/registration boundary question is closed. Minimum buyer-organisation profile requirements, saved-list MVP priority, eligibility/duplicate checks, public supplier review disclosures and remaining exception/abuse controls remain open.
 - J-01 remains in progress. No Week 1 deliverable or Month 1 gate is marked complete.
 - This is a business-rule decision only; no identity provider, technical implementation, detailed permission model, budget, legal position, application code or deployment is authorised.
+
+
+### 13 December 2026 — J-01 remaining product-owner resolutions approved
+
+- Product owner approved all six proposed J-01 resolutions J01-01 through J01-06.
+- Recorded D-039: minimum buyer organisation profile is organisation name, country of operation and organisation type before RFQ creation; additional details may be progressive; no universal documentary verification prerequisite is created.
+- Recorded D-040: any registered user may create a buyer organisation, subject to duplicate detection and abuse controls; creation is not verification or legal validation.
+- Recorded D-041: personal saved suppliers/products are Should-have, not launch-critical MVP; if provided, saving requires an account under D-038.
+- Recorded D-042: public supplier review disclosures may include review status, scope, category and last-reviewed date; evidence and internal reviewer notes remain private; disclosures are not guarantees.
+- Recorded D-043: preserve existing RFQs and historical quotations on supplier suspension/unpublication; remove unpublished products from public discovery; prevent suspended suppliers from new participation/relevant new commercial actions; notify affected buyers and retain authorised historical access.
+- Recorded D-044: require email verification before buyer-private activity and provide registration/RFQ abuse controls, duplicate organisation detection, reporting and staff review. Exact thresholds and technical mechanisms remain undecided.
+- Updated the J-01 walkthrough and decision register to reflect these approvals. Remaining J-01 work is limited to detailed exception paths, operational ownership and acceptance evidence; J-01 is not declared complete.
+- These are product/business-rule decisions only. No technical/verification provider, implementation, detailed permission matrix, legal verification/compliance, retention period, service level, budget, paid provisioning or deployment is approved. Legal/statutory matters remain subject to qualified specialist review.
+- Week 1 has not been marked complete; Month 1 remains not started and G1 remains not passed.
