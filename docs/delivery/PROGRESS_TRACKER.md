@@ -641,3 +641,13 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Role/permission and approver matrices, joiner/mover/leaver procedures, risk-based intervals and capacity, conflict procedures, HR/employment and privacy/security review, audit procedures, revocation evidence and synthetic acceptance tests remain prerequisites before operational use.
 - D-056 is being recorded through PR #42; merge and current-head CI status must be verified before treating the repository record as merged.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-008 approved and merged; W1-OD-009 review prepared
+
+- PR #42 recorded product-owner approval of W1-OD-008 as D-056 and merged to `main` at `749349bc2551a999aebe66bc8df9aa0f30b1c49e`; exact PR-head Repository CI run `49170836236` completed successfully.
+- D-056 is now recorded in the Decision Register and linked policy artefacts. The approval does not grant individual access, appoint staff or authorise implementation, paid provisioning or production deployment.
+- Prepared `docs/product/WEEK_1_W1_OD_009_STAFF_SENSITIVE_CONTENT_ACCESS_REVIEW.md` and linked it from the P0 decision brief and open decision worklist.
+- W1-OD-009 recommends case-linked, purpose-limited, least-privilege staff access; independent approval for defined sensitive classes and exports; strict tenant/party boundaries; auditable access; no impersonation or silent intervention; and access expiry on case closure or assignment end.
+- W1-OD-009 awaits product-owner decision. Data classification, record/field/attachment access matrix, qualified privacy/legal and security review, operating procedures, audit monitoring and synthetic negative tests remain prerequisites.
+- Week 1 and Month 1 remain in progress; G1 has not passed. No application implementation, paid provisioning, external commitment or production deployment is authorised.
