@@ -759,3 +759,13 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Use unique event identifiers, idempotent processing and deduplication so retries cannot create duplicate business actions or contradictory notices. Record delivery attempts, outcomes and failures; delivery does not prove reading, acceptance or action. Bounded retry, terminal-failure handling and reconciliation must be defined before implementation.
 - D-069 selects no provider, delivery-time guarantee or retention period and authorises no implementation, paid provisioning or production deployment. Event/recipient matrix, privacy/threat review, membership/revocation tests, failure/retry/deduplication tests, preference/security review and audit mapping remain prerequisites.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-022 approved as D-070
+
+- Product owner approved a classification-first data lifecycle framework with workflow-specific retention schedules.
+- Inventory information collected, generated, received, stored and shared. Initial classes: public; organisation-confidential; commercially sensitive; personal data; restricted evidence data. Collect/process only the minimum information needed for a declared approved workflow.
+- Record purpose, accountable owner, permitted roles, organisation/participant scope, processing/transfer constraints, retention trigger, archival/deletion rule, backup treatment and authorised legal-hold exception. Preserve least privilege and tenant/participant boundaries.
+- No fixed retention periods before qualified legal/privacy review. Treat deletion, archival, backup expiry/restoration and legal holds as distinct but related controls. Require explicit privacy, legal and security assessment and approval before cross-border processing/transfer.
+- Data inventory, data-flow/transfer map, privacy impact review, qualified retention advice, security architecture, provider due diligence and backup/deletion lifecycle analysis remain prerequisites. No lawful basis, statutory period, compliance determination, data residency, transfer approval, provider or implementation is authorised.
+- Week 1 and Month 1 remain in progress; G1 has not passed.
