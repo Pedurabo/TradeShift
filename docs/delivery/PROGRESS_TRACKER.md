@@ -107,7 +107,7 @@ All of the following are required:
 - Repository inspection found no .github directory or existing GitHub Actions workflow at the current main revision. The repository root currently contains README.md and docs/.
 - Android Studio 2026.2.3.6 and its bundled OpenJDK 25.0.4.1 were verified; Android SDK and ADB are present. Local Git trust was configured for the exact project directory; the local status showed an untracked .idea/ directory, which is local IDE metadata and must not be committed by default.
 - CI/CD design and implementation are now the active workstream. Application features, paid infrastructure and production deployment remain frozen.
-- No CI workflow has yet been implemented or run. No milestone or gate is marked complete.
+- At this earlier point in the 13 December work session, no CI workflow had yet been implemented or run. Subsequent entries record its implementation and execution. No milestone or gate was marked complete.
 
 
 ### 13 December 2026 — Engineering and CI/CD baseline documents created
@@ -115,7 +115,7 @@ All of the following are required:
 - Added `docs/engineering/ENGINEERING_STANDARDS.md` covering repository governance, branching, PR review, commit conventions, architecture boundaries, testing, security, data handling and release discipline.
 - Added `docs/devops/CI_CD_STRATEGY.md` defining PR validation, main-branch integration, artifact traceability, staged delivery controls and the implementation sequence.
 - Updated README documentation navigation and the active workstream table.
-- These documents are initial baselines for product-owner review; branch protection, required checks and CI workflows are not yet configured or operational.
+- At the time these baseline documents were created, branch protection and executable CI were still pending. Subsequent entries record workflow implementation, successful and negative test runs, and verified main-branch protection.
 - The first executable workflow must validate the repository as it exists today. Android/browser/backend build jobs remain pending approved architecture and actual application scaffolds.
 - No production deployment, paid provisioning, application feature implementation or milestone completion is claimed.
 
@@ -128,14 +128,14 @@ All of the following are required:
 - Added unit tests for Markdown target extraction, broken-link detection, action SHA pinning and rejection of the privileged `pull_request_target` trigger. The broken-link test uses a temporary directory so the intentionally invalid sample is not itself committed as a Markdown document.
 - PR #1 (https://github.com/Pedurabo/TradeShift/pull/1) triggered GitHub Actions run 49126882550 and passed all steps. After the evidence updates, the latest PR head commit also passed run 49127071010.
 - A separate temporary PR #2 introduced a deliberately broken local Markdown link. Run 49126951547 failed specifically at the repository-validation step while its unit tests passed; PR #2 was then closed unmerged. This demonstrates the validator's failure path. (https://github.com/Pedurabo/TradeShift/actions/runs/49126951547)
-- The implementation remains on the feature branch pending review/merge. Main branch protection is currently disabled; the GitHub connector could not read the branch-protection endpoint due permissions, but the public branch metadata reports `protected: false`. Repository rulesets query returned an empty list. No CI gate is enforced on main yet.
-- No CI capability or milestone is marked operational/complete until the workflow is merged and required checks are enforced.
+- Historical observation from the initial connector-based inspection, before branch protection was configured. Superseded on 13 December 2026: main-branch protection was enabled and independently verified through GitHub CLI. See the later CI security hardening and branch protection verification entry.
+- At that historical point, the workflow had not been merged. The later branch-protection verification is recorded below; PR integration remains pending.
 
 
 ### 13 December 2026 — Repository CI positive and negative execution evidence
 - PR #1: GitHub Actions run `49126882550` completed successfully. Checkout, Python runtime, validator unit tests, and tracked Markdown/workflow-security/secret-hygiene validation all passed.
 - PR #2: a separate temporary draft PR introduced a deliberately broken local Markdown link. Run `49126951547` completed with failure at the repository validation step; unit tests passed. The PR was closed without merging, so the invalid document was not introduced into `main`.
-- GitHub branch metadata for `main` reports `protected: false`; the repository rulesets endpoint returned an empty list. The branch-protection endpoint itself returned HTTP 403 to the connected integration, so full protection settings could not be read. Required CI checks are not yet enforced as merge controls.
+- Historical observation from the initial connector-based inspection. The later GitHub CLI verification supersedes this result: strict required status checks, the `Repository validation` context and administrator enforcement are enabled; force pushes and branch deletion are disabled.
 - The bootstrap pipeline has demonstrated both success and failure behaviour on pull requests. The main PR remains open and unmerged pending review. Application feature freeze remains in force; no milestone is complete.
 
 
@@ -151,3 +151,16 @@ All of the following are required:
 ### 13 December 2026 — Final CI branch-head validation
 - GitHub Actions run `49127220695` completed successfully for PR #1 head commit `7de9342f047558f508990c6015c53e536e5f58f0`.
 - The positive and negative test evidence is now recorded. PR #1 remains open and unmerged for review.
+
+### 13 December 2026 — CI security hardening and branch protection verification
+
+- Extended the repository validator to inspect permission mappings at workflow and job level and reject write permissions, including `id-token: write`.
+- Required an explicit top-level permissions mapping with `contents: read`.
+- Added detection for fine-grained GitHub personal access token patterns and additional high-confidence credential formats.
+- Added regression coverage for permission escalation, missing permissions, exposed workflow secrets, unpinned actions, repository path traversal and credential detection.
+- Local verification: 12 unit tests passed. Repository validation passed for 17 Markdown files, 1 workflow file and 20 tracked files.
+- `git diff --check` completed successfully. Windows line-ending conversion warnings were informational.
+- Main branch protection was independently verified through GitHub CLI: strict required status checks enabled; `Repository validation` required; administrator enforcement enabled; force pushes and branch deletion disabled.
+- PR #1 remains open and unmerged. The security-hardening changes and documentation reconciliation are pending commit, push and a fresh GitHub Actions run.
+- Markdown validation currently covers inline Markdown links; reference-style Markdown links and HTML links remain outside its implemented coverage.
+- No roadmap milestone or gate is marked complete. Application development remains frozen while the DevOps-first workstream continues.

@@ -174,9 +174,9 @@ The validator at `scripts/ci/validate_repository.py` uses only the Python standa
 Execution evidence:
 - Positive PR #1: run `49126882550` succeeded; all workflow steps passed.
 - Negative PR #2: run `49126951547` failed at the repository validation step after a deliberately broken local Markdown link was added; validator unit tests passed. The probe PR was closed unmerged.
-- Main currently reports `protected: false`, and the repository rulesets query returned no rulesets. Required checks are therefore not yet enforced for merges. The connected GitHub integration was denied access to the detailed branch-protection endpoint (HTTP 403); configure and verify this through repository Settings with an administrator account.
+- Historical observation from the initial connector-based inspection. Superseded on 13 December 2026: main-branch protection was applied through GitHub CLI and verified. Strict required status checks, the `Repository validation` context and administrator enforcement are enabled; force pushes and branch deletion are disabled.
 
-The bootstrap workflow is functioning on a PR, but it is not yet an enforced merge gate and does not constitute full application CI. PR #1 remains unmerged pending review. Do not enable production deployment or resume application feature development on the strength of this bootstrap pipeline alone.
+At the time of this historical observation, the bootstrap workflow was functioning on a PR but was not yet an enforced merge gate. Main-branch protection was subsequently enabled and verified. The bootstrap workflow still does not constitute full application CI. PR #1 remains unmerged pending review. Do not enable production deployment or resume application feature development on the strength of this bootstrap pipeline alone.
 
 
 The evidence-record update on PR #1 also passed a subsequent workflow execution: run `49127071010` completed successfully against head commit `b37729f8f1440cdd5d1a0ef4f39b14a496f5f1f7`. PR #1 remains open and unmerged pending product-owner review.
@@ -186,3 +186,14 @@ The evidence-record update on PR #1 also passed a subsequent workflow execution:
 
 
 The subsequent tracker evidence update is also on the PR branch; it is subject to the same pull-request workflow before merge.
+
+### 13 December 2026 — Verified repository protection and validator hardening
+
+- Main branch protection is enabled and verified through GitHub CLI.
+- Strict required status checks are enabled, with `Repository validation` as the required context.
+- Administrator enforcement is enabled. Force pushes and branch deletion are disabled.
+- The repository validator now rejects write permissions in top-level and job-level workflow permission mappings and requires top-level `contents: read`.
+- Fine-grained GitHub token detection and additional regression tests have been added.
+- Local evidence: 12 unit tests passed; repository validation passed against 17 Markdown files, 1 workflow and 20 tracked files.
+- The updated implementation remains on PR #1 pending commit, push, fresh remote CI verification and review.
+- Markdown link validation currently covers inline Markdown destinations, not reference-style Markdown or HTML links.
