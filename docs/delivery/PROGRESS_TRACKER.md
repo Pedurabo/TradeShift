@@ -143,3 +143,6 @@ All of the following are required:
 - Updated the PR branch tracker and CI/CD strategy with the positive and negative workflow execution evidence.
 - The documentation update triggered another PR workflow run, `49127071010`, which completed successfully against head commit `b37729f8f1440cdd5d1a0ef4f39b14a496f5f1f7`.
 - PR #1 remains open and unmerged pending product-owner review. The CI check is passing on its latest head.
+
+
+**Final-head validation note:** The latest observed green run is `49127071010` for commit `b37729f8f1440cdd5d1a0ef4f39b14a496f5f1f7`. Two subsequent documentation-only commits updated this tracker and strategy; no run for the final PR head `67bed0f913af3baad279bc939e14aa65fa7dfbb0` was visible at the time of this note. Do not treat the final PR head as validated until GitHub reports a passing run for it.
