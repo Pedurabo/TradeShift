@@ -1,178 +1,150 @@
 # Market Problem and Competitive Gap Analysis
 
-Status: strategic hypotheses for validation, 13 December 2026.
-Scope: Tradeshift Uganda's digital business-growth platform for SMEs and enterprise organisations in Uganda. This document is a market-research baseline, not proof that every competitor has failed or that every customer experiences every problem.
+Status: desk-research baseline, 13 December 2026.
+Scope: Tradeshift Uganda's digital business-growth platform for SMEs and enterprise organisations in Uganda.
 
 ## 1. Strategic thesis
 
-Businesses can obtain websites, creative work, advertising, social media management and software from multiple providers. The opportunity for Tradeshift is to make those activities work together as a measurable, accountable business-growth system.
+Businesses can obtain websites, creative work, advertising, social media management and software from multiple providers. Tradeshift's opportunity is to connect the work customers commission to their leads, customer relationships, approvals, deliverables, service history and business outcomes.
 
-**Positioning:** Tradeshift Uganda is a business-growth technology and services company that helps SMEs and enterprises attract customers, manage relationships, execute marketing, measure performance and scale through one integrated platform supported by a professional delivery team.
+**Positioning:** Tradeshift Uganda is a business-growth operations platform and managed-services partner that gives SMEs and enterprises one accountable place to plan growth, commission work, manage leads, coordinate delivery and understand outcomes.
 
-We should compete on connected workflows and customer outcomes, not merely on having a longer list of agency services.
+This is a more defensible position than claiming that competitors cannot provide integrated marketing, analytics, training or creative services. Public research shows several local competitors already offer these capabilities.
 
-## 2. Customer problems to investigate
+## 2. Evidence-backed Ugandan market problems
 
-The following are problem hypotheses. Validate their frequency, severity, current workarounds and willingness to pay before treating them as established market facts.
+### P-01 — Low business technology access and uneven digital readiness
 
-| ID | Problem hypothesis | Customer impact | Proposed Tradeshift response | Initial priority |
-|---|---|---|---|---|
-| P-01 | Marketing activity is not consistently connected to leads, sales or revenue | Owners cannot tell which activities generate commercial value | Campaign-to-lead tracking, conversion reporting and spend/performance views | P0 |
-| P-02 | Digital services and customer information are fragmented across providers and tools | Duplicated effort, inconsistent information and poor coordination | Unified organisation workspace, service catalogue, CRM and delivery workflows | P0 |
-| P-03 | SMEs find professional digital support difficult to budget for or access | Digital capability is delayed or purchased in disconnected pieces | Transparent entry subscription, scoped service packages and self-service tools | P0 |
-| P-04 | Businesses lack the time or skills to use digital tools effectively | Low adoption and weak execution | Guided onboarding, practical learning resources and optional managed services | P1 |
-| P-05 | Customers lack visibility into service progress, approvals and deliverables | Uncertainty, delays and disputes about scope or completion | Service requests, project milestones, approvals and delivery history | P0 |
-| P-06 | Enquiries from different channels are not followed up consistently | Lost leads and missed sales opportunities | Central CRM, lead assignment, reminders and interaction history | P0 |
-| P-07 | Online presence does not consistently guide visitors toward an enquiry or purchase | Weak conversion from digital presence | Websites, landing pages, catalogues and enquiry/conversion journeys | P1 |
-| P-08 | Business owners lack clear, actionable performance information | Decisions rely on incomplete reports or assumptions | Dashboards, lead-source analysis and understandable recommendations | P1 |
-| P-09 | Service scope, cost and delivery accountability are not always transparent | Customer confidence and provider accountability can suffer | Written scopes, quotations, timelines, approval records and reports | P0 |
-| P-10 | Tools and processes become inadequate as a business grows | More brands, teams and approvals become difficult to coordinate | Enterprise roles, departments, multi-brand workspaces and governance | P1 |
+The Ministry of Trade's State of Entrepreneurship in Uganda 2024 report states that 53% of surveyed MSMEs had no access to a smartphone or computer for business use. It identifies access to technology and stronger market linkages as areas requiring attention.
 
-Priority definitions: P0 = essential to a coherent first release; P1 = valuable follow-on capability after core workflows are validated.
+Source: [Ministry of Trade — State of Entrepreneurship in Uganda 2024](https://www.mtic.go.ug/launch-the-state-of-entrepreneurship-in-uganda-2024-report/).
 
-## 3. Competitive landscape and how to benchmark it
+**Product response:** mobile-first design, assisted onboarding, practical training and a service-supported path for less digitally mature businesses.
 
-The market includes several overlapping competitor groups:
+### P-02 — Digital marketing skills and execution gaps
 
-1. Digital marketing and advertising agencies.
-2. Branding, graphic design and creative studios.
-3. Website, e-commerce and software development firms.
-4. CRM, marketing automation and analytics software.
-5. Freelancers and informal service providers.
-6. In-house marketing teams and general-purpose digital platforms.
+A 2026 Makerere University study of SMEs in Nakawa Division reports underuse of social media marketing, website updating, SEO, customer engagement and content marketing. It identifies cost, skills, technology complexity and connectivity as challenges.
 
-Competitors may be strong in their chosen specialisms. Do not describe a named business as failing, unreliable, expensive or ineffective without current, verifiable evidence. The strategic question is whether customers can get the complete, connected outcome they need from their current combination of providers and tools.
+Source: [Makerere University — Nakawa SME digital marketing adoption](https://makir.mak.ac.ug/items/f5487dac-555f-49ec-a8c9-7ba51a045f12).
 
-### Competitor comparison framework
+**Product response:** guided workflows, templates, learning resources, digital readiness assessment and optional in-house execution.
 
-Evaluate named competitors and substitutes using the same criteria. Record evidence, date checked, source and confidence for every assessment.
+### P-03 — Customer acquisition and follow-up fragmentation
 
-| Criterion | What to investigate |
-|---|---|
-| Service breadth | Which services are actually offered, and which are delivered in-house? |
-| Workflow integration | Are campaigns, leads, projects, approvals and reporting connected? |
-| Outcome measurement | Can customers connect marketing activity to enquiries, conversions and revenue? |
-| SME accessibility | Are pricing, onboarding and packages clear and practical for smaller firms? |
-| Enterprise readiness | Are multiple teams, brands, roles, approvals and reporting supported? |
-| Customer transparency | Can customers see scope, status, milestones, deliverables and costs? |
-| Customer ownership | Can customers access and export their data, assets and account history? |
-| Support and training | What onboarding, education and ongoing support are available? |
-| Local relevance | Are local payment, channel, connectivity and business needs addressed? |
-| Evidence of results | Are case studies, references and outcome measures independently credible? |
+Ugandan SME studies describe use of multiple digital channels and constraints around skills, time and tools. WhatsApp is particularly prominent in the Mukono sample studied by UCU.
 
-A competitor matrix should use evidence-based labels such as Verified, Partially verified, Not found in reviewed public materials and Unknown. Absence of public information is not proof that a capability does not exist.
+Source: [UCU — digital marketing and SME growth in Mukono](https://scholar.ucu.ac.ug/items/29143eff-5092-4022-b978-88ee02880f28).
 
-## 4. Proposed differentiation
+**Product response:** capture lead source, contact, owner, status, follow-up and recorded outcome in one customer record, with channel integrations only where supported.
 
-Tradeshift should build around five connected advantages:
+### P-04 — Disconnected service commissioning and delivery
 
-1. **Integrated business-growth workspace:** one organisation account connecting marketing, CRM, creative requests, service delivery and reporting.
-2. **Measurable outcomes:** connect campaigns to leads and conversions, and make assumptions and attribution limitations visible.
-3. **Software plus accountable services:** customers can work independently or buy separately scoped services delivered initially by Tradeshift's own team.
-4. **SME-to-enterprise progression:** accessible entry-level workflows with more advanced permissions, departments, brands and approvals for larger customers.
-5. **Transparent delivery:** quotations, scope, milestones, approvals, deliverables and progress visible to customers.
+Public agency websites show a broad range of specialist services, but the reviewed public materials do not establish a common, customer-operated workspace spanning quotation, briefs, milestones, creative approvals, deliverables and ongoing CRM. This is a public-evidence gap, not proof that providers do not offer private portals or custom workflows.
 
-These are intended product advantages, not claims that competitors lack them. Validate the differentiation through research and pilots.
+**Product response:** a customer-owned service operations workspace with quotation, requests, milestones, approval history, final assets and delivery history.
 
-## 5. Customer discovery plan
+### P-05 — Reporting is available, but context across the whole customer journey is fragmented
 
-### Sample
+Local agencies already advertise analytics, ROI, enquiry tracking and reporting. Native platforms also provide their own insights. The opportunity is not to claim that reporting is absent; it is to connect campaign sources, enquiries, lead follow-up, service delivery and outcomes in a shared customer context.
 
-Conduct approximately 30 discovery interviews:
-- 20 SMEs across different sectors and levels of digital maturity.
-- 10 larger organisations with marketing, sales or procurement stakeholders.
+**Product response:** campaign-to-lead-to-outcome records, data provenance and clear reporting limitations.
 
-This is an initial qualitative sample, not a statistically representative survey of Uganda.
+### P-06 — SMEs need affordability and human support, not merely another subscription
 
-### Interview questions
+University research identifies cost and skills barriers. Public agency packages also show that human marketing services are priced separately and often monthly.
 
-Ask about actual recent behaviour rather than hypothetical enthusiasm:
+**Product response:** bounded software subscriptions, clear service prices, self-service where practical and separately scoped professional implementation.
 
-1. How does your business currently attract and convert new customers?
-2. Which marketing, website, creative or technology services have you paid for in the last year?
-3. Which providers and tools do you use, and how do they work together?
-4. How do you know whether your marketing expenditure is producing sales?
-5. What happens when a new enquiry arrives, and how is follow-up tracked?
-6. Where do delays, duplicated work or misunderstandings occur when working with providers?
-7. How do you approve creative work and confirm that agreed deliverables are complete?
-8. What reports do you receive, and which decisions do they help you make?
-9. What have you tried to solve these problems, and why was the solution insufficient?
-10. Which one problem would you pay to solve first, and what do you currently spend to address it?
+## 3. Competitive findings
 
-For enterprise interviews, additionally investigate multiple departments, brands, approval chains, access controls, reporting requirements and procurement processes.
+The detailed competitor profiles, advertised capabilities, public price comparisons, global software substitutes and source links are in [Uganda Competitive Landscape and Market Research](COMPETITOR_LANDSCAPE.md).
 
-### Evidence to record
+Key findings:
+- BLU Flamingo already promotes joined-up strategy and ROI-focused digital marketing.
+- Fireworks offers broad integrated advertising, digital, creative, media, branding and PR services.
+- Zeus advertises communication strategy, brand experience and data/analytics.
+- Kweli combines branding, web, SEO, paid media and physical production.
+- Axhela combines agency services with a dedicated digital marketing school.
+- Persmon publicly lists configurable channel packages, WhatsApp Business, enquiry tracking and reporting.
+- Other providers publish monthly service bundles that include content, social channels, websites and reporting.
+- Meta Business Suite, Google Business Profile, HubSpot, Zoho and Canva already provide powerful native capabilities in social management, local insights, CRM, marketing automation and creative workflows.
 
-For every interview, capture customer segment, role, current workflow, concrete example, frequency, business impact, current workaround, current spend (if volunteered), urgency, willingness-to-pay evidence and permission for follow-up. Do not record unnecessary personal or confidential business information.
+Therefore, "full-service marketing", "analytics", "training", "CRM" or "social media management" alone are not defensible differentiators.
 
-## 6. Pilot validation and success measures
+## 4. The opportunity to test
 
-Run a small pilot only after core workflows are usable. Establish a baseline before claiming improvement.
+The strongest public-evidence gaps are:
 
-| Hypothesis | Pilot measure |
-|---|---|
-| Connected campaigns improve visibility | Share of active campaigns with traceable source, spend and lead data |
-| Centralised CRM reduces lost follow-ups | Lead response and follow-up completion rates |
-| Transparent delivery improves customer confidence | On-time milestone rate, approval cycle time and customer-reported clarity |
-| Combined software and services are valuable | Activation, paid conversion, service attachment and renewal intent |
-| Reporting supports better decisions | Share of customers who can identify and act on a measurable insight |
-| SME pricing is viable | Conversion and retention by plan, alongside support and delivery costs |
+1. **Customer-owned service operations:** one workspace for purchased services, quotations, briefs, milestones, approvals, final assets and delivery history.
+2. **Continuous lead-to-delivery records:** connect campaign source, enquiry, lead owner, follow-up, opportunity, service delivered and recorded outcome.
+3. **Assisted SME adoption:** mobile-first onboarding, digital readiness guidance, practical learning and optional in-house execution.
+4. **Enterprise collaboration:** multiple brands and teams, roles, approvals, consolidated reporting and service accountability.
+5. **Vendor-neutral growth cockpit:** consolidate authorised data from native platforms and Tradeshift's own service records, without pretending to replace each specialist tool.
 
-Do not promise revenue increases or campaign ROI guarantees. Results depend on customer budgets, market conditions, execution and data quality.
+These are hypotheses based on public evidence. Absence of a feature from a public website is not proof that a competitor does not provide it privately or through custom work.
 
-## 7. MVP implications
+## 5. Recommended differentiators
 
-The first release should prioritise the connected workflow rather than attempt to reproduce every feature of large marketing platforms.
+- **Operational integration:** connect marketing, CRM, customer requests, projects, creative approvals and reporting.
+- **Transparent delivery:** make scope, quotations, milestones, responsibilities and deliverables visible.
+- **Local implementation:** combine software with practical onboarding and in-house professional services.
+- **SME-to-enterprise progression:** accessible workflows for smaller firms and governance for larger organisations.
+- **Outcome context:** connect marketing activity to recorded leads and business outcomes, with honest attribution limits.
 
-**MVP foundations**
-- Organisation workspaces, identity and permissions.
-- Customer and staff portals.
-- Service catalogue, quotations and service requests.
-- Project tasks, milestones, approvals and deliverables.
-- Basic CRM: contacts, leads, source, owner and follow-up.
-- Campaign records and a basic marketing calendar.
-- Basic reporting that connects campaign sources to recorded leads.
-- Audit history and customer-visible status.
+## 6. MVP implications
 
-**Follow-on capabilities**
-- Deeper channel integrations and attribution.
-- Advanced analytics and enterprise reporting.
-- AI-assisted recommendations grounded in authorised customer data.
-- Learning Academy and structured training.
-- More advanced website and commerce capabilities.
-- External provider marketplace, which remains deferred.
+### P0 — differentiated operational core
+- Organisation workspaces, identity and tenant-safe access.
+- Customer-facing service catalogue, quotations and purchase requests.
+- Service briefs, project milestones, task tracking and delivery status.
+- Creative asset review and approval.
+- CRM essentials: lead source, owner, status, follow-up and outcome.
+- Campaign records linked to leads and services.
+- Customer-visible reports and delivery history.
+- Mobile-first onboarding and explicit boundaries between subscription entitlements and separately paid services.
 
-Integrations with third-party channels must be scoped against their current APIs, permissions, costs and terms. Do not promise automated publishing, messaging or advertising actions until verified.
+### P1 — integrations and depth
+- Meta and Google connections after API feasibility and permissions are tested.
+- WhatsApp Business integration only through supported, approved channels and consent.
+- Website and landing-page lead capture.
+- Cross-channel analytics and transparent attribution.
+- Learning tied to customer activation and workflow use.
+- Enterprise departments, brands, approvals and consolidated reporting.
 
-## 8. Risks and safeguards
+### Defer
+- Rebuilding a full social publishing suite.
+- Building a general-purpose graphic design editor.
+- Building a full marketing automation engine before demand is proven.
+- Autonomous AI publishing or advertising spend.
+- Public provider marketplace, which remains deferred by decision.
 
-- **Unvalidated demand:** interview customers before finalising MVP scope or pricing.
-- **Overbroad product:** prioritise the core lead-to-delivery-to-outcome workflow.
-- **Unprovable competitor claims:** use documented evidence and dated comparisons.
-- **Attribution limitations:** disclose missing data and avoid presenting correlation as causation.
-- **Service margin risk:** scope professional work separately; subscriptions do not include unlimited agency delivery.
-- **Data protection:** implement tenant isolation, least privilege, consent and retention controls appropriate to applicable Ugandan law.
-- **Brand rights:** do not imply affiliation or endorsement by another Tradeshift entity without written authorisation.
+## 7. Pricing implications
 
-## 9. Decisions and next actions
+The existing USD 200/year Essential price remains a planning assumption, not validated market pricing. It must represent a bounded software entitlement, not a full agency-service bundle. Public Ugandan providers advertise monthly human-service packages across a wide price range. Tradeshift should price implementation, creative production, campaign management and media spend separately.
 
-This analysis does not change the locked decisions in `docs/DECISIONS.md`: one unified application, hybrid platform-and-services model, SME and enterprise customers, in-house initial delivery, annual subscriptions plus individual services, USD 200 minimum annual subscription, and deferred external providers.
+Before locking prices, model support and onboarding cost per account and compare the customer's total cost of separate tools and providers with Tradeshift's combined offer.
 
-Recommended next actions:
-1. Build a shortlist of local and international competitors and substitutes.
-2. Complete evidence-based competitor reviews using the framework in Section 3.
-3. Conduct the 30 customer interviews.
-4. Rank problem hypotheses by frequency, severity, willingness to pay and feasibility.
-5. Update product requirements and MVP acceptance criteria based on evidence.
-6. Record any resulting scope, pricing or architecture changes in the decision register.
+## 8. Research method and limitations
 
-## 10. Research references and evidence status
+This is desk research based on publicly accessible company pages, pricing pages, software documentation and Ugandan academic/government sources reviewed on 13 December 2026.
 
-The following sources informed the initial problem hypotheses. They are starting points for research, not proof of every claim in this document. Verify publication details, methodology, dates and relevance before using statistics or making external marketing claims.
+Evidence standards:
+- Public company pages verify advertised positioning and services, not actual delivery quality or client results.
+- Public prices are examples and must be reconfirmed before use in proposals.
+- Academic findings are limited by their sample, geography, date and methodology.
+- Competitor features not found in reviewed public material are marked unverified, not absent.
+- No customer interviews, private competitor demonstrations, mystery shopping, market-share analysis or independent audit of competitor results were conducted.
 
-- Makerere University research on digital marketing adoption and challenges among SMEs in Uganda: https://makir.mak.ac.ug/
-- Uganda Ministry of Trade, Industry and Cooperatives MSME policy and research publications: https://www.mtic.go.ug/
-- Uganda Communications Commission sector and communications market reports: https://www.ucc.co.ug/
-- Uganda Bureau of Statistics business and enterprise publications: https://www.ubos.org/
+Customer interviews and pilot measurement remain useful for validating willingness to pay and product-market fit, but they are not prerequisites for completing this desk-research baseline.
 
-No competitor has been conclusively assessed in this document. Named competitor comparisons must be added only after direct review of current public materials, product demonstrations or customer evidence.
+## 9. Decisions and next steps
+
+This analysis does not change locked decisions in [DECISIONS.md](../DECISIONS.md): one unified application, hybrid platform-and-services model, SMEs and enterprise, initial in-house delivery, annual subscriptions plus individual services, USD 200 minimum annual subscription and deferred external providers.
+
+Next steps:
+1. Convert the P0 opportunities into detailed user journeys and acceptance criteria.
+2. Define the exact USD 200 software entitlements and separately priced services.
+3. Design the customer service-operations and lead-to-outcome data model.
+4. Test integrations and data access against provider APIs before promising automation.
+5. Use customer discovery and a pilot to validate willingness to pay and adoption barriers.
+6. Record any approved changes to scope, pricing or architecture in the decision register.
