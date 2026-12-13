@@ -14,6 +14,22 @@
 5. Never mark a milestone complete because work has merely been planned, files created, or code written.
 6. No paid provider provisioning, production deployment, external commitments, or regulated payment custody without explicit approval.
 
+
+## Week 1 delivery acceleration — adopted workflow
+
+**Status:** Process improvement implemented in documentation; apply from W1-OD-019 onward. This changes planning and documentation throughput only; it does not relax decision authority, security review, CI, merge controls or gate evidence.
+
+- **Batch by workstream:** Prepare related decision briefs, evidence requests, review papers and tracker changes as a coherent work package. Use the execution plan in [WEEK_1_BATCH_EXECUTION_PLAN.md](WEEK_1_BATCH_EXECUTION_PLAN.md).
+- **Parallelise independent work:** Draft and research independent decisions concurrently; sequence work where an earlier decision is a prerequisite. Record dependencies rather than waiting serially without reason.
+- **Keep decisions atomic:** Every W1-OD item retains its own recommendation, explicit product-owner outcome, Decision Register ID, evidence requirements and status. A batch or shared PR never implies blanket approval.
+- **Use reusable templates:** Start from [DECISION_REVIEW_TEMPLATE.md](../product/templates/DECISION_REVIEW_TEMPLATE.md) for review papers and standard PR/evidence checklists in the workflow guide.
+- **Batch repository changes:** Group compatible documentation updates into one branch/PR per work package after the decisions included in that package have each been explicitly approved. Avoid mixing unrelated product decisions or application implementation.
+- **Automate only stable repetition:** Reuse templates and existing repository CI first. Add scripts only when a repeated task is deterministic, testable and has clear failure handling; no fragile text-replacement automation or direct writes to protected main.
+- **Quality gates remain mandatory:** Exact-head Repository CI must pass; verify PR head SHA and mergeability; squash-merge with expected head SHA; verify merged=true and record the merge SHA. Never bypass checks.
+- **Maintain traceability:** Keep drafted, awaiting approval, approved, merged, CI-verified and blocked states distinct. Capture evidence and owners for all remaining prerequisites.
+
+**Existing automation baseline:** .github/workflows/repository-ci.yml runs validator unit tests and validates tracked Markdown links, workflow security and secret hygiene. Extend this only when new automated checks have clear requirements and tests.
+
 ## Current project state
 
 - **Overall:** Application development is active. Repository-bootstrap CI is merged into main through PR #1; full application CI/CD remains incomplete and will expand alongside the Android, browser and backend foundations.
