@@ -75,5 +75,5 @@ D-009's earlier Next.js/React/TypeScript/Prisma implementation proposal is super
 
 ### Milestone status discipline
 
-The project is at the Month 1 foundation/validation stage in the approved roadmap. No roadmap milestone or exit gate is declared complete by this governance update. Record completion only after implementation or validation evidence satisfies the corresponding exit gate.
+Month 1 (foundation and validation) is the next scheduled stage and begins 14 December 2026. This governance update does not declare any roadmap milestone or exit gate complete. Record completion only after implementation or validation evidence satisfies the corresponding exit gate.
 
