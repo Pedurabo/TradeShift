@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 14 December 2026 — Week 1 execution; D-051/D-052 merged through PR #32/#33; W1-OD-005 review paper merged through PR #34 (PR-head Repository CI passed).
+**Last reviewed:** 14 December 2026 — Week 1 execution; D-051/D-052 merged through PR #32/#33; D-053 recorded through PR #37; W1-OD-006 review paper merged through PR #38 and approved as D-054.
 
 ## Governance rules
 
@@ -568,7 +568,7 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 ### 14 December 2026 — Roadmap and Vision Board reconciliation
 
 - Updated the Vision Board and operative Roadmap with the current Week 1 execution position and references to D-048 through D-052.
-- Recorded W1-OD-005 as a merged review artefact (PR #34), not an approved policy decision. Its product-owner and specialist reviews remain outstanding.
+- Recorded W1-OD-005 initially as a merged review artefact (PR #34); it was subsequently approved as D-053 on 14 December 2026. Specialist and operational follow-ups remain outstanding.
 - Explicitly retained Week 1 and Month 1 as in progress and G1 as pending/not passed. No monthly milestone or gate is marked complete because its full exit criteria have not been evidenced and accepted.
 - The completed items are discrete governance and product-policy decisions/deliverables, not completion of the Week 1 or Month 1 milestones.
 - PR #34 merged at `db6db08623d8fe407e26aaf570f77873d0e10560`; PR-head Repository CI run `49169157888` completed successfully. No separate post-merge push CI result is claimed.
@@ -588,5 +588,15 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Prepared `docs/product/WEEK_1_W1_OD_006_SUPPLIER_REVIEW_OUTCOMES_PUBLIC_MEANING_REVIEW.md` for product-owner review, grounded in D-020, D-042, D-043, D-049, D-050 and D-053 and the J-02 walkthrough.
 - Recommendation is a scoped multi-state supplier-review model with a restricted public projection; it distinguishes application workflow from public status, supplier review from listing moderation, and suspension from expiry or rejection.
 - The paper proposes neutral scope-limited public wording, privacy-preserving handling of rejected/withdrawn applications, correction/appeal/re-review safeguards, D-043 historical-record protections and explicit specialist/operational evidence requirements.
-- This is a recommendation only; no new status policy or D-ID is approved. Existing D-042/D-043 remain unchanged. W1-OD-006 awaits product-owner decision and specialist review.
+- This was a recommendation only at preparation time. The product owner subsequently approved the framework as D-054 on 14 December 2026; PR #38 merged the review paper, and this decision record captures the separate policy approval. Existing D-042/D-043 remain in force.
+- Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-006 approved (D-054)
+
+- Product owner approved the scoped multi-state supplier-review policy and public-disclosure safeguards, including explicit distinctions among pending, needs information, under review/referred, approved in stated scope, rejected, withdrawn, suspended, expired and appeal/correction/re-review.
+- Recorded D-054 in `docs/DECISIONS.md`; updated the approved review paper, P0 decision brief, open decision worklist and Vision Board.
+- PR #38 merged the W1-OD-006 review paper and supporting preparation artefacts. PR #38 head Repository CI run `49170019253` completed successfully; merge commit `43ddc63b252c75c144accf4370d473cae8654a10`.
+- Approval is product policy only. Qualified Uganda and relevant supplier/source-jurisdiction legal/trade review, privacy review, operational capacity and authority mapping, exact validity periods, appeal windows and service targets, expiry effects, supplier/buyer notifications, transition matrix and synthetic state/transition/access tests remain outstanding before operational use.
+- No supplier, product, category opening, listing, transaction, confidential public disclosure, implementation, paid provisioning or production deployment is authorised.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
