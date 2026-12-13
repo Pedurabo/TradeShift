@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (after PRs #1, #3, #4 and #5 merged; local `main` synchronised; Week 1 baseline approved for review).
+**Last reviewed:** 13 December 2026 (after PRs #1, #3, #4, #5, #6, #7 and #8 merged; local `main` synchronised through PR #8; PR #9 records the latest approved J-01 decisions and remains under review).
 
 ## Governance rules
 
