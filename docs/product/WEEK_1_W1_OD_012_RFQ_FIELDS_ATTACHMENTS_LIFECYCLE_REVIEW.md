@@ -1,6 +1,6 @@
 # W1-OD-012 — RFQ fields, attachments and lifecycle review
 
-**Status:** Recommendation for product-owner review; not an approved decision.  
+**Status:** Approved as D-060 by the product owner on 14 December 2026.  
 **Prepared:** 14 December 2026.  
 **Related decisions:** D-038, D-043, D-050, D-054, D-057, D-058 and D-059.  
 **Affected journey:** J-03 — Buyer RFQ and supplier quotation; dependencies J-01, J-02 and J-04.
@@ -113,4 +113,4 @@ W1-OD-013 should separately settle supplier quotation content, versioning, valid
 
 This recommendation does not open any category, approve any supplier, RFQ or transaction, establish legal compliance or a lawful basis, set file-size/type/retention limits, select providers or technical architecture, or authorise implementation, paid provisioning or production deployment.
 
-**Product-owner decision requested:** approve, amend, reject or defer the structured-core RFQ fields, attachment safeguards, immutable issued versions, consistent deadline changes, explicit close/withdrawal and default late-response handling for the initial controlled pilot.
+**Decision:** Approved as D-060 by the product owner on 14 December 2026. The structured-core RFQ fields with category-specific optional fields, private recipient-scoped attachments, immutable issued versions, material revision notices, consistent deadline extensions, explicit closure/withdrawal and default rejection of late responses govern the initial controlled pilot, subject to the prerequisites above. This does not set file limits or retention periods, open categories, approve suppliers/RFQs/transactions, select technical providers or authorise implementation, paid provisioning or production deployment.
