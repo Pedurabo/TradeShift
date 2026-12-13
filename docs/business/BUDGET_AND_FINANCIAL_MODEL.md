@@ -95,3 +95,24 @@ Calculate monthly fixed operating costs plus variable delivery costs. Compare th
 Avoid premature office costs, large outsourced development contracts, excessive SaaS tools, and complex marketplace/AI expenditure before demand is validated.
 
 Do not underfund security, tenant isolation, backups, recovery tests, privacy, QA, payment reconciliation, customer acquisition and customer support.
+
+
+## Global Trade and Tradeshift Live budget reassessment
+
+The existing USD 5,500 initial budget is a prior planning baseline for the narrower Business Hub/services concept. It must not be represented as a validated budget for the expanded six-month Global Trade MVP.
+
+Month 1 must produce a bottom-up costed plan covering:
+- development capacity and QA/security review;
+- identity, database, hosting, storage, backups and observability;
+- managed video/streaming fees, recording, bandwidth and moderation;
+- supplier verification checks and any independent inspection costs;
+- legal review, platform terms, privacy/cross-border data and trade-compliance advice;
+- payment-provider setup and transaction costs if an approved integration is included;
+- buyer/supplier acquisition, onboarding, support and content moderation;
+- contingency, foreign exchange and recurring operational costs.
+
+Obtain written provider quotations and model fixed, variable and per-event costs. Estimate streaming cost using expected concurrent viewers, average session duration, video quality, recording and egress. Keep video usage caps and event quotas configurable.
+
+If the validated budget cannot support all workstreams, prioritise the secure marketplace core (supplier onboarding, product listings, RFQ, quotations, messaging, moderation and audit). Use a limited managed-video pilot or defer Tradeshift Live rather than compromise tenancy, trust, legal review, security or restore testing.
+
+No budget amount, provider price, customer count or revenue forecast is approved by this note.
