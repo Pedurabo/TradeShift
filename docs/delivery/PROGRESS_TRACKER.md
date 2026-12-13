@@ -539,7 +539,7 @@ Evidence:
 | W1-OD-003 | Approved as D-050 | Ownership and tenant-isolation policy recorded and merged; specialist review and implementation evidence remain outstanding. |
 | W1-OD-004 | Partially decided — D-051 and D-052 | Uganda initial destination market recorded under D-051. D-052 approves two category priorities for validation, basic textiles/apparel as reserve, and interim enhanced-review/prohibited-category baselines. Buyer/supplier evidence, operational assessment and qualified specialist review remain outstanding; no category is open for listings or trading. |
 
-W1-OD-004 preparation does not authorise category opening, supplier recruitment commitments, listings, transactions or production changes. No formal Decision Register ID is assigned until explicit product-owner approval.
+W1-OD-004's partial decisions (D-051 and D-052) do not authorise category opening, supplier recruitment commitments, listings, transactions or production changes. The remaining evidence and specialist-review actions stay open; no category may be opened until the stated prerequisites and a further product-owner decision are recorded.
 
 ### 14 December 2026 — W1-OD-004 partially decided (D-052)
 
