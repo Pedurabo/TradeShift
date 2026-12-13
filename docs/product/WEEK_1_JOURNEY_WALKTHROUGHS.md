@@ -64,7 +64,7 @@ These are provisional classification prompts, not a final data-classification re
 ### Entry conditions
 - Public catalogue and supplier profiles are available for browsing.
 - The visitor has not been granted private buyer or supplier access merely by browsing.
-- The buyer-organisation membership rule is approved as recorded below; registration requirements and the minimum organisation profile remain open for detailed definition.
+- The buyer-organisation membership rule, registration boundary and minimum pre-RFQ organisation profile are approved as recorded below (D-037 through D-039). Email verification is required before buyer-private activity under D-044.
 
 ### Baseline flow
 1. Visitor opens public discovery and searches or browses published suppliers/products.
@@ -72,7 +72,7 @@ These are provisional classification prompts, not a final data-classification re
 3. Visitor chooses to register or sign in.
 4. User creates a buyer organisation or requests/accepts membership in an existing buyer organisation, subject to the approved membership process.
 5. User selects the active buyer organisation before starting organisation-scoped work.
-6. Buyer member saves a supplier/product or proceeds directly to an RFQ, subject to the approved MVP priority.
+6. Buyer proceeds directly to an RFQ; personal saved suppliers/products are Should-have and are not required for the launch-critical MVP (D-041).
 7. Buyer enters RFQ details and saves/submits the RFQ according to the RFQ lifecycle defined in J-03.
 8. The system confirms the RFQ's organisation owner and current status without exposing it publicly.
 
@@ -124,24 +124,55 @@ The product owner approved the following six J-01 resolutions:
 These decisions establish product/business rules only. They do not select technical or verification providers, define implementation or a detailed permission matrix, establish legal verification/compliance, set retention periods or service levels, approve a budget or authorise application implementation, paid provisioning or deployment. Legal and statutory questions remain subject to qualified specialist review.
 
 
-### Exceptions and alternate paths to resolve
-- User declines registration after browsing.
-- User requests to join an existing buyer organisation and approval is pending or denied.
-- User belongs to multiple buyer organisations and selects the wrong context.
-- Supplier profile or product becomes suspended/unpublished while a buyer is viewing it.
-- Search returns no suitable supplier.
-- User starts an RFQ but abandons it or loses connectivity before submission.
-- Duplicate or suspicious organisation creation is detected.
+### Approved exception outcomes — product-owner decision (13 December 2026)
 
-### Evidence and completion
-Evidence should show the public/private boundary, organisation membership decision, active-context selection and RFQ ownership. Journey completion for this flow means an authorised buyer has created or submitted an RFQ under the correct buyer organisation; it does not mean a supplier has accepted it or a trade has been agreed.
+The product owner approved the following J-01 exception outcomes, recorded as D-045:
 
-### Remaining open questions
-- What detailed exception handling, state transitions and notification wording are required for pending/denied membership, wrong organisation context, supplier suspension, abandoned RFQ drafts and failed connectivity?
-- What operational ownership, escalation process and measurable acceptance evidence will demonstrate that the public/private boundary and approved buyer-organisation rules work as intended?
-- Which public supplier profile fields beyond the approved review disclosures are safe and useful to publish?
+- **Registration declined:** The visitor remains limited to public discovery and receives no buyer-private access.
+- **Membership pending:** The request remains pending; no buyer-private access is granted before approval.
+- **Membership denied:** The user is informed of the outcome and may submit a new request or seek an invitation, subject to the organisation's applicable process.
+- **Wrong active organisation:** The user must switch to an organisation in which they hold valid membership. Records are never silently transferred or exposed across organisation contexts.
+- **Supplier suspension or product unpublication:** Apply D-043; preserve authorised historical records, restrict new participation/actions as applicable, remove unpublished products from public discovery and notify affected buyers.
+- **No suitable supplier:** The buyer may revise the search or retain work as a draft. Private supplier information is not exposed to address the search gap.
+- **Abandoned RFQ:** A saved draft remains private and is not an issued RFQ until explicitly submitted.
+- **Connectivity failure during submission:** Communicate an unambiguous submission outcome where possible. A retry must not create a duplicate RFQ, and the user must be able to establish whether submission succeeded.
+- **Duplicate or suspicious organisation:** Refer the signal for review. A duplicate signal alone is not proof of fraud and does not permit disclosure of another organisation's private details.
 
-The six previously listed J-01 product questions are resolved by D-039 through D-044. Remaining technical, privacy, security and legal design work is explicitly outside these business-rule approvals and must be addressed in the relevant Month 1/Week 2 work.
+These outcomes establish business expectations, not technical state machines, implementation details or notification copy.
+
+### Approved operational responsibility boundaries — product-owner decision (13 December 2026)
+
+Recorded as D-046:
+
+- Buyer owner/admin users manage invitations, membership approvals and removals within their organisation.
+- Onboarding reviewers own supplier application/review decisions within their assigned scope.
+- Moderators own public listing/content moderation.
+- Customer-success/trade-support staff handle customer support and escalation within authorised scope.
+- Platform administrators handle exceptional platform operations; this role does not itself confer routine commercial decision authority.
+- Auditors have authorised read-only access to relevant audit evidence.
+
+These are responsibility boundaries, not a detailed permission matrix, staffing commitment or service-level target.
+
+### Approved J-01 acceptance evidence — product-owner decision (13 December 2026)
+
+Recorded as D-047. Before J-01 can be declared complete, review/test evidence must demonstrate:
+
+1. Public visitors cannot access private buyer or supplier records.
+2. Registration alone, and pending or denied membership, do not grant access to an existing buyer organisation's private information.
+3. Multiple organisation contexts do not expose records across organisations.
+4. Supplier suspension and product unpublication outcomes follow D-043.
+5. RFQ draft, submission and retry handling preserve organisation ownership and avoid duplicate submissions.
+6. Consequential membership and RFQ actions are auditable.
+
+Evidence must be recorded before the journey is marked complete. J-01 remains in progress until the evidence exists and is reviewed.
+
+### Remaining J-01 design work
+
+- Define detailed technical state transitions, notification wording and operational procedures without changing the approved business outcomes.
+- Complete the detailed permission matrix, privacy/security design and acceptance-test specification in the relevant Month 1/Week 2 work.
+- Confirm which additional public supplier profile fields are safe and useful to publish.
+
+These remaining matters do not reopen the approved product decisions D-037 through D-047. Legal/statutory interpretation remains subject to qualified specialist review.
 
 ## 4. J-02 — Supplier onboarding and product publication
 
