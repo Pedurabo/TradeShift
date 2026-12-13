@@ -100,6 +100,14 @@ These are stretch targets, not promises. Supplier and buyer acquisition depends 
 - Do not claim incorporation, brand affiliation, supplier verification, payment integration or launch until evidence exists.
 - Record changes to scope, budget, schedule and decisions in the repository.
 
-## 9. Definition of success on 13 June 2027
+## 9. Current delivery position — 14 December 2026
+
+Week 1 is in progress. The following product-policy decisions are recorded in the Decision Register: D-048 (decision accountability), D-049 (role responsibilities), D-050 (object ownership and tenant-isolation policy), D-051 (Uganda as the sole initial destination market) and D-052 (priority categories for validation and interim restricted-category boundaries).
+
+W1-OD-005 has a prepared supplier onboarding evidence framework review, merged to `main` through PR #34. It is a review artefact, not an approved supplier evidence policy. Category-specific evidence, qualified legal/trade and privacy review, operational capacity and product-owner approval remain outstanding.
+
+No pilot category is open for public listings or trading. No supplier or product is approved. Week 1, Month 1 and G1 are not marked complete; G1 remains pending until its full exit criteria are evidenced and accepted.
+
+## 10. Definition of success on 13 June 2027
 
 A pilot-ready, secure and supportable platform—not a fully mature global marketplace. A real buyer can discover a reviewed supplier, inspect a product, watch or replay a demonstration, send an RFQ, receive and compare a quotation, communicate with the supplier and record a purchase decision. Tradeshift staff can support that journey, moderate the platform and audit important actions. Business Hub customers can also manage core services and growth workflows through the same account and organisation foundation.
