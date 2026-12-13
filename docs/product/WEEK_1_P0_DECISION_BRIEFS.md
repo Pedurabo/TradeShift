@@ -149,25 +149,25 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Blocks:** J-02 acceptance, public supplier claims and suspension/expiry/review testing. See [W1-OD-006 review paper](WEEK_1_W1_OD_006_SUPPLIER_REVIEW_OUTCOMES_PUBLIC_MEANING_REVIEW.md).
 
-## W1-OD-007 â€” Listing and product moderation
+## W1-OD-007 — Listing and product moderation
 
 **Question:** What can be published, edited, restricted, unpublished or restored, and by whom?
 
 **Recommended default**
-- Require an explicit moderation decision before a new supplier product becomes publicly discoverable.
-- Separate supplier verification from product/listing approval.
-- Define prohibited content and category restrictions, minimum listing fields, evidence links, reasons for edit/rejection and re-review path.
-- Moderation actions are attributable, reasoned and reversible only through a controlled new decision; preserve content and decision history.
-- High-impact or contested cases may require second-person review under an approved threshold.
-- Do not allow automated AI output to publish or make final moderation decisions without human approval.
+- Require mandatory pre-publication human moderation for every new listing during the initial controlled pilot; no listing is publicly discoverable until an authorised moderator approves the exact submitted version and category scope.
+- Keep supplier review and listing approval separate. D-054 supplier review completion does not approve any product.
+- Require minimum product identity, accurate attributes, category, images, unit/pack information, applicable origin/source claims and category-required evidence; distinguish supplier assertions from independently checked evidence.
+- Apply D-052 candidate/restricted/prohibited category boundaries. Candidate status is not category authorisation; heightened-risk categories require documented specialist clearance and approved category-specific evidence.
+- Record versioned, attributable outcomes for pending, correction requested, referred, approved, rejected, unpublished/suspended, withdrawn, appeal/re-review and restored states. Preserve decision history.
+- Material product, origin, source, specification, category, claim or evidence changes require a new pre-publication review. Apply D-043 supplier suspension effects and preserve authorised historical RFQs/quotations.
+- Separate moderator, onboarding reviewer, support and platform administrator authority; require conflict handling, proportionate second review and a supplier correction/appeal route.
+- AI may assist triage but must not make final approval, rejection, suspension, restoration or legal/compliance decisions.
 
-**Alternatives:** pre-publication review for every listing; risk-tiered review; limited supplier self-publication with post-publication moderation.
+**Alternatives:** pre-publication review for every listing (recommended for pilot); risk-tiered pre-publication review (possible later after evidence and approval); supplier self-publication with post-publication moderation (not recommended for initial pilot).
 
-**Why this default:** early pilot volume should be manageable, and public catalogue trust is a core marketplace control.
+**Evidence required:** category/legal and privacy review; category-specific evidence matrices; staffed moderation authority/capacity; supplier and buyer notices; version/state transition matrix; appeal and escalation procedure; audit/access controls; synthetic negative tests for restricted content, evidence failures, cross-tenant access, unauthorised publication, changes, conflicts, suspension and restoration.
 
-**Evidence required:** moderation policy, prohibited-content list, reviewer/moderator authority, appeal process, sample decisions and negative access tests.
-
-**Blocks:** public catalogue launch, J-02 publication tests and moderation operations.
+**Blocks:** public catalogue launch, J-02 publication tests and moderation operations. See [W1-OD-007 listing moderation review](WEEK_1_W1_OD_007_LISTING_MODERATION_POLICY_REVIEW.md).
 
 ## W1-OD-008 â€” Staff role lifecycle and separation of duties
 

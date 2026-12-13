@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 14 December 2026 — Week 1 execution; D-051/D-052 merged through PR #32/#33; D-053 recorded through PR #37; W1-OD-006 review paper merged through PR #38 and approved as D-054.
+**Last reviewed:** 14 December 2026 — Week 1 execution; D-051/D-052 merged through PR #32/#33; D-053 recorded through PR #37; W1-OD-006 review paper merged through PR #38; D-054 approval record merged through PR #39.
 
 ## Governance rules
 
@@ -599,4 +599,14 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - PR #38 merged the W1-OD-006 review paper and supporting preparation artefacts. PR #38 head Repository CI run `49170019253` completed successfully; merge commit `43ddc63b252c75c144accf4370d473cae8654a10`.
 - Approval is product policy only. Qualified Uganda and relevant supplier/source-jurisdiction legal/trade review, privacy review, operational capacity and authority mapping, exact validity periods, appeal windows and service targets, expiry effects, supplier/buyer notifications, transition matrix and synthetic state/transition/access tests remain outstanding before operational use.
 - No supplier, product, category opening, listing, transaction, confidential public disclosure, implementation, paid provisioning or production deployment is authorised.
+- Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-007 listing moderation review prepared
+
+- Prepared `docs/product/WEEK_1_W1_OD_007_LISTING_MODERATION_POLICY_REVIEW.md` and updated the P0 decision brief and open decision worklist.
+- Recommended mandatory pre-publication human moderation for every new listing during the initial controlled pilot; supplier review and listing approval remain separate decisions.
+- The paper sets out listing minimum information, D-052 category restrictions, versioned moderation outcomes, material-change re-review, D-043 suspension/history effects, role separation, appeals, privacy and AI-assistance boundaries.
+- This is a recommendation only. W1-OD-007 awaits product-owner decision; no category, supplier, product, listing or transaction is approved. Legal/trade and privacy review, category evidence matrices, operational capacity, state-transition procedures and synthetic tests remain required before operational use.
+- PR #39 recorded D-054 and merged at `e12186ee6fffe12c2201899ac33d851d7ede7dc9`; its PR-head Repository CI run `49170192771` completed successfully.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
