@@ -27,7 +27,7 @@ All divisions belong to one application and codebase, with shared identity, orga
 - USD 200 minimum annual subscription remains a planning assumption for a bounded Business Hub entry tier; supplier plans and marketplace fees require validation.
 - One unified product and repository, with explicit domain boundaries and tenant-aware access.
 - Android Studio is the approved primary IDE; Kotlin and Jetpack Compose are the approved Android direction; PowerShell is the local scripting and execution workflow.
-- Backend framework, persistence layer, hosting, and the exact Android/browser client scope remain Month 1 architecture decisions; do not assume the superseded Next.js/Prisma proposal.
+- Backend framework, persistence layer and hosting remain Month 1 architecture decisions. Android and browser-based public, buyer, supplier, staff and admin experiences are both required within the six-month release (Decision D-029); do not assume the superseded Next.js/Prisma proposal.
 - Primarily in-house implementation.
 - Six-month MVP target: 13 June 2027, subject to capacity, budget, provider availability and stage gates.
 - No production deployment, external provisioning, payment custody or supplier commitments without explicit approval.
