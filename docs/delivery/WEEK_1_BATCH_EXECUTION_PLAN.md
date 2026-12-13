@@ -6,6 +6,8 @@
 
 ## 1. Baseline
 
+Follow the [batch delivery workflow](../engineering/WEEK_1_BATCH_DELIVERY_WORKFLOW.md) and use the [decision review template](../product/templates/DECISION_REVIEW_TEMPLATE.md).
+
 W1-OD-001 through W1-OD-018 have product-owner outcomes recorded. D-064 and D-065 are merged; D-066 is merged through PR #52 at commit b412eb12e4c0c49486393e6add5c8ff107f83634. This does not mean the operational evidence prerequisites for those policies are complete.
 
 Nine Week 1 decision items remain: W1-OD-019 through W1-OD-027. Week 1 remains in progress and G1 remains pending.
