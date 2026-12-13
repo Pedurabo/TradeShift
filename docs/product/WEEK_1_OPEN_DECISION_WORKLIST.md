@@ -123,3 +123,8 @@ The worklist is useful only when decisions and follow-ups are recorded. Week 1 e
 
 **No completion claim:** creating this worklist does not mean any listed decision has been made, any owner has been appointed, any acceptance test has passed, Week 1 is complete or G1 has passed.
 
+
+
+### W1-OD-014 status update — 14 December 2026
+
+**Approved as D-062 by the product owner.** Initial controlled-pilot Tradeshift Live events require a supplier proposal linked to an eligible supplier profile and approved listing; designated event-owner approval of scope, schedule and audience; separation of supplier presenter and Tradeshift moderator; invited/eligible attendance; defined conduct, reporting, removal and escalation procedures; and clear non-endorsement wording. Recording/replay remain off by default under separate W1-OD-015 review. Event operating procedures, audience eligibility, moderation capacity, privacy/security review and synthetic lifecycle tests remain prerequisites. No provider, staffing appointment, service commitment, recording, implementation or deployment is authorised.
