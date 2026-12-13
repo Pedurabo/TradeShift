@@ -142,3 +142,8 @@ A change is done only when:
 - Staging/production environment design and release approvers.
 
 These open items must be resolved and evidenced before claiming the full engineering foundation is operational.
+
+
+## 14. AI-assisted engineering and machine learning
+
+Use the versioned [AI-Assisted Engineering, Batch Delivery and MLOps Playbook](AI_ASSISTED_ENGINEERING_AND_MLOPS.md) as the governing method for batch orchestration, AI integration, ML selection, evaluation and MLOps. AI may assist research, drafting, coding and analysis, but deterministic policy, server-side authorisation and human approval remain authoritative for consequential actions. Version prompts, models, datasets, tools and evaluation sets; regression-test model changes; protect tenant data; and provide monitoring, fallback and rollback. Do not introduce an ML model without a measurable use case, suitable data, a baseline, validation and an accountable owner. K-means is one possible clustering method, not a universal solution or an authority mechanism.

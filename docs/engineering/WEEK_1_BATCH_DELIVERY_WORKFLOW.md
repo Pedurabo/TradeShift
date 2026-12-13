@@ -63,7 +63,7 @@ Do not collapse these states. In particular, approved is not merged, a green che
 
 ## 6. Reuse and automation
 
-Use the [decision review template](../product/templates/DECISION_REVIEW_TEMPLATE.md) for consistent decision papers. Keep common PR descriptions, evidence checklists and status vocabulary reusable.
+Use the [decision review template](../product/templates/DECISION_REVIEW_TEMPLATE.md) for consistent decision papers. Keep common PR descriptions, evidence checklists and status vocabulary reusable. Apply the [AI-assisted engineering and MLOps playbook](AI_ASSISTED_ENGINEERING_AND_MLOPS.md) for dependency-aware batch scheduling, deterministic automation, testing and AI/ML guardrails.
 
 Automation should be incremental:
 
