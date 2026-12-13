@@ -172,7 +172,7 @@ Evidence must be recorded before the journey is marked complete. J-01 remains in
 - Complete the detailed permission matrix, privacy/security design and acceptance-test specification in the relevant Month 1/Week 2 work.
 - Confirm which additional public supplier profile fields are safe and useful to publish.
 
-These remaining matters do not reopen the approved product decisions D-037 through D-047. Legal/statutory interpretation remains subject to qualified specialist review.
+The draft acceptance-test specification is maintained in `docs/product/J01_ACCEPTANCE_TEST_SPEC.md`; it defines scenarios but has not been executed. These remaining matters do not reopen the approved product decisions D-037 through D-047. Legal/statutory interpretation remains subject to qualified specialist review.
 
 ## 4. J-02 — Supplier onboarding and product publication
 

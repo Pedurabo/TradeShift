@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (after PRs #1, #3, #4, #5, #6, #7, #8 and #9 merged; local `main` synchronised through PR #9 merge commit `1c32c2eb539a6d217a44517c4f59e9390e2d1207`).
+**Last reviewed:** 13 December 2026 (after PRs #1, #3, #4, #5, #6, #7, #8, #9 and #10 merged; local `main` synchronised through PR #10 merge commit `42d3c543ee240dc20da6d0824ae296603f1374e5`).
 
 ## Governance rules
 
@@ -316,3 +316,13 @@ Evidence:
 - Updated the J-01 walkthrough to replace stale open questions with the approved business outcomes and to clarify that saved lists are Should-have, not launch-critical MVP.
 - J-01 remains in progress. No technical implementation, detailed permission matrix, legal determination, service level, budget, paid provisioning or deployment is authorised by these decisions.
 - Week 1 begins 14 December 2026; this approval on 13 December is preparation and does not complete the Week 1 deliverable, Month 1 or G1.
+
+
+### 13 December 2026 — J-01 acceptance-test specification drafted
+
+- Prepared `docs/product/J01_ACCEPTANCE_TEST_SPEC.md` as a reviewable test-design artefact derived from approved decisions D-037 through D-047.
+- Defined 22 acceptance scenarios covering public/private boundaries, registration and email verification, organisation membership/context isolation, duplicate safeguards, supplier suspension/unpublication, RFQ draft/submission/retry behaviour, auditability and role boundaries.
+- Added synthetic fixture guidance, cross-cutting checks, execution-record template, traceability and proposed J-01 completion criteria.
+- Status: draft specification only. No scenarios have been executed; no application implementation, test environment or production data was used or authorised.
+- J-01 remains in progress pending architecture/security/permission design, approved non-production test environment, execution evidence, defect resolution and explicit product-owner acceptance.
+- PR #10 merged; local `main` synchronised through merge commit `42d3c543ee240dc20da6d0824ae296603f1374e5`. Post-merge CI status is tracked separately and is not assumed from PR-head CI.
