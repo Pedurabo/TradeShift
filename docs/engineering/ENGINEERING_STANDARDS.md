@@ -1,6 +1,6 @@
 # Engineering Standards
 
-**Status:** Initial engineering baseline for product-owner review  
+**Status:** Engineering baseline; implementation details remain subject to approved architecture decisions  
 **Applies to:** All Android, browser, backend, shared-domain, infrastructure and documentation changes in this repository  
 **Governing sources:** [Vision Board](../product/VISION_BOARD.md), [Roadmap](../delivery/ROADMAP.md), [Decision Register](../DECISIONS.md)
 
@@ -8,7 +8,7 @@
 
 These standards establish consistent, reviewable and secure engineering practices for the unified Tradeshift product. They do not select an undecided application framework, backend, database, hosting provider or paid service. Where a standard depends on those choices, the corresponding implementation detail remains open until the Month 1 architecture decision is approved.
 
-The application feature freeze in Decision D-030 remains in force. This document is an engineering-governance deliverable, not authorisation to begin product feature development.
+Decision D-034 superseded the application feature freeze in D-030. Application development may proceed within approved product scope; add component-specific CI as approved architecture and real application scaffolds are delivered. This document does not approve an unselected framework, database, hosting provider, paid service or production release.
 
 ## 2. Repository and source-of-truth rules
 

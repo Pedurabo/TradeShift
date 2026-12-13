@@ -1,3 +1,5 @@
+> **Architecture status — 13 December 2026:** This file contains an earlier implementation proposal, not an approved technology selection. Its Next.js/React/TypeScript/Prisma/Vercel recommendations must not be treated as defaults. D-025 establishes Android Studio, Kotlin/Jetpack Compose and PowerShell as the current development direction; backend framework, browser framework, database/data-access layer, hosting and identity provider remain open for Month 1 evaluation. The browser experience remains mandatory. Review and replace this proposal through an approved architecture decision before scaffolding or dependency selection.
+
 # Implementation Blueprint
 
 ## Architecture decision
