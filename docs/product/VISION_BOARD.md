@@ -156,3 +156,8 @@ Approved as D-060 by the product owner on 14 December 2026. The initial controll
 ### W1-OD-013 — Quotation revisions, clarifications and comparison
 
 Approved as D-061 by the product owner on 14 December 2026. The initial controlled pilot uses immutable submitted quotation versions tied to exact RFQ versions; supplier-private drafts; scoped private/common clarifications; supplier-stated currency, units and validity; factual side-by-side comparison without automated ranking/scoring; explicit supplier withdrawal; and explicit buyer selected, partial, no-award, cancelled or pending outcomes. Buyer/supplier research, finance review, disclosure matrix, legal/privacy/security review, decision-authority rules and synthetic tests remain outstanding. No FX provider or conversion policy, retention duration or technical implementation selected.
+
+
+### W1-OD-014 — Tradeshift Live event governance
+
+Approved as D-062 on 14 December 2026. Initial controlled-pilot events require an eligible supplier profile and approved listing, designated event-owner approval, separate presenter/moderator responsibilities, invited or eligible attendance, defined conduct and escalation procedures, and non-endorsement wording. Recording/replay remain off by default pending separate W1-OD-015 approval and privacy/legal review. Event playbook, audience rules, moderation capacity, security/privacy review and synthetic tests remain prerequisites. No video provider, implementation or deployment is authorised.
