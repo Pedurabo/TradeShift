@@ -179,25 +179,30 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Boundary:** D-056 is product policy only. It appoints no staff, establishes no employment or statutory authority, grants no access, selects no identity provider or technical IAM design, and does not authorise implementation, paid provisioning or production deployment. See [W1-OD-008 staff role lifecycle review](WEEK_1_W1_OD_008_STAFF_ROLE_LIFECYCLE_REVIEW.md).
 
-## W1-OD-009 â€” Staff access to sensitive content
+## W1-OD-009 — Staff access to sensitive content
 
-**Question:** When may support or operational staff inspect private messages, quotations, supplier evidence or trade documents?
+**Live review:** Prepared in [WEEK_1_W1_OD_009_STAFF_SENSITIVE_CONTENT_ACCESS_REVIEW.md](WEEK_1_W1_OD_009_STAFF_SENSITIVE_CONTENT_ACCESS_REVIEW.md). Product-owner decision pending.
+
+**Question:** When may support or operational staff inspect private messages, quotations, supplier evidence, customer records and trade documents?
 
 **Recommended default**
-- Require a legitimate, recorded case or assigned review purpose.
-- Limit access to the minimum records and time needed for the task.
-- Require additional approval for especially sensitive evidence or cross-party content where the approved matrix says so.
-- Log access, denied attempts, downloads/exports and changes; ensure notifications do not expose content to unintended recipients.
-- Remove access when the case closes or assignment ends, subject to an approved retention/audit requirement.
-- Do not permit staff impersonation or silent alteration of customer/supplier decisions.
+- Require a recorded case/task, legitimate operational purpose, named requester and explicitly bounded record/field/attachment scope before access.
+- Apply least privilege and time-bounded access; a case assignment does not authorise every related record or bypass tenant/party boundaries.
+- Require independent non-self approval for defined sensitive classes, cross-party content, bulk access and downloads/exports.
+- Preserve separation between onboarding review, moderation, support, platform administration and audit under D-046/D-056; technical administrator status alone grants no routine content access.
+- Prohibit staff impersonation, silent alteration of customer content/decisions and unrecorded commercial intervention.
+- Audit successful/denied access, purpose, case, requester, approver, target, scope, viewing/download/export and expiry/revocation without copying sensitive content into logs.
+- Minimise notifications and prevent disclosure of private content in previews or to unintended recipients.
+- End access on case closure, assignment end, eligibility change or expiry, whichever comes first; extensions require fresh approval.
+- Do not enable emergency/break-glass content access without a separate decision.
 
-**Alternatives:** support-wide read access; case-scoped access; case-scoped access with additional approval for defined sensitive classes.
+**Alternatives:** support-wide read access; case-linked least-privilege access; case-linked access with independent approval for defined sensitive classes (recommended).
 
-**Why this default:** support needs enough context to help, but broad access creates confidentiality and insider-risk exposure.
+**Why this default:** it allows staff to resolve legitimate operational issues without creating broad insider access or bypassing D-050 ownership, tenant and participant scopes.
 
-**Evidence required:** sensitive-data class list, case-purpose rules, approval thresholds, access logs and negative tests for unrelated records.
+**Evidence required:** data-classification and record/field/attachment matrix; case-purpose and approver rules; qualified privacy/legal review; security architecture and audit review; staff procedures; monitoring ownership; and synthetic negative tests for wrong tenant/party, unrelated cases, expired grants, unauthorised attachments, exports, impersonation, notification leakage and access after closure.
 
-**Blocks:** support operations, staff permission design and privacy/security acceptance.
+**Blocks:** staff permission design, support operations, sensitive-data handling and privacy/security acceptance. See [W1-OD-009 review](WEEK_1_W1_OD_009_STAFF_SENSITIVE_CONTENT_ACCESS_REVIEW.md).
 
 ## W1-OD-010 â€” Audit event catalogue and evidence governance
 
