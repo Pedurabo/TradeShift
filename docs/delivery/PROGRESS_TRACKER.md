@@ -602,11 +602,22 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Week 1 and Month 1 remain in progress; G1 has not passed.
 
 
-### 14 December 2026 — W1-OD-007 listing moderation review prepared
+### 14 December 2026 — W1-OD-007 listing moderation review prepared and approved
 
 - Prepared `docs/product/WEEK_1_W1_OD_007_LISTING_MODERATION_POLICY_REVIEW.md` and updated the P0 decision brief and open decision worklist.
 - Recommended mandatory pre-publication human moderation for every new listing during the initial controlled pilot; supplier review and listing approval remain separate decisions.
 - The paper sets out listing minimum information, D-052 category restrictions, versioned moderation outcomes, material-change re-review, D-043 suspension/history effects, role separation, appeals, privacy and AI-assistance boundaries.
-- This is a recommendation only. W1-OD-007 awaits product-owner decision; no category, supplier, product, listing or transaction is approved. Legal/trade and privacy review, category evidence matrices, operational capacity, state-transition procedures and synthetic tests remain required before operational use.
+- The product owner approved the recommendation as D-055 on 14 December 2026: mandatory pre-publication human moderation for every new listing during the initial controlled pilot, separate from supplier review. No category, supplier, product, listing or transaction is thereby approved. Qualified legal/trade and privacy review, category evidence matrices, moderation capacity/authority, notices, state-transition procedures, audit/access controls and synthetic tests remain required before operational use.
 - PR #39 recorded D-054 and merged at `e12186ee6fffe12c2201899ac33d851d7ede7dc9`; its PR-head Repository CI run `49170192771` completed successfully.
+- Week 1 and Month 1 remain in progress; G1 has not passed.
+ 
+
+### 14 December 2026 — W1-OD-007 approved (D-055)
+
+- PR #40 merged after its current-head Repository CI run `49170387576` completed successfully.
+- Merge commit: `cb960db3ad00f900e8756157a085d8d232cc954a`.
+- Product owner approved mandatory pre-publication human moderation for every new listing during the initial controlled pilot. Supplier review and listing approval remain separate; material listing changes require re-review; decisions are versioned and attributable; AI remains assistive only.
+- D-055 recorded in `docs/DECISIONS.md`; approved review paper, P0 decision brief, open decision worklist, Vision Board and Progress Tracker updated.
+- Specialist legal/trade and privacy review, category evidence matrices, moderation capacity and authority, supplier/buyer notices, state-transition procedures, audit/access controls and synthetic acceptance tests remain prerequisites before operational use.
+- No category opening, supplier/product/listing/transaction approval, legal determination, implementation, paid provisioning or production deployment is authorised.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
