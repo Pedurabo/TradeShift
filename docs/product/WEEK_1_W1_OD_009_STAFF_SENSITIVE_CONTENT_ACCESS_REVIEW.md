@@ -1,6 +1,6 @@
 # W1-OD-009 — Staff access to sensitive content policy review
 
-**Status:** Recommendation for product-owner review; not an approved decision.  
+**Status:** Approved as D-057 by the product owner on 14 December 2026.  
 **Prepared:** 14 December 2026.  
 **Related decisions:** D-043, D-046, D-049, D-050, D-053, D-054, D-055 and D-056.  
 **Affected journeys:** J-02 supplier onboarding and review; J-03 RFQ and quotations; J-04 Tradeshift Live and trade coordination; J-05 Business Hub services and projects; J-06 staff support and operations.
@@ -56,5 +56,5 @@ Adopt **case-linked, purpose-limited, least-privilege staff access**. Staff must
 
 This is a product-policy recommendation only. It does not grant staff access, appoint staff, establish a lawful basis for processing, determine statutory retention periods, approve a technical access-control implementation, select an identity provider, authorise external disclosure, approve paid provisioning or permit production deployment. D-043, D-046, D-049, D-050, D-053, D-054, D-055 and D-056 remain in force.
 
-**Product-owner decision requested:** approve, amend, reject or defer the recommended case-linked, purpose-limited, least-privilege model and its safeguards.
+**Decision:** Approved as D-057 on 14 December 2026. The policy does not itself grant staff access or authorise implementation; all operational and technical prerequisites in section 4 remain outstanding.
 
