@@ -102,7 +102,7 @@ These are stretch targets, not promises. Supplier and buyer acquisition depends 
 
 ## 9. Current delivery position — 14 December 2026
 
-Week 1 is in progress. The following product-policy decisions are recorded in the Decision Register: D-048 (decision accountability), D-049 (role responsibilities), D-050 (object ownership and tenant-isolation policy), D-051 (Uganda as the sole initial destination market), D-052 (priority categories for validation and interim restricted-category boundaries) and D-053 (supplier onboarding evidence framework).
+Week 1 is in progress. The following product-policy decisions are recorded in the Decision Register: D-048 (decision accountability), D-049 (role responsibilities), D-050 (object ownership and tenant-isolation policy), D-051 (Uganda as the sole initial destination market), D-052 (priority categories for validation and interim restricted-category boundaries) and D-053 (supplier onboarding evidence framework) and D-054 (supplier review outcomes and public meaning).
 
 W1-OD-005 is approved as D-053: a risk- and category-based supplier evidence framework with a small common baseline and explicit verification, exception, re-review and privacy safeguards. Approval establishes product policy only. Category-specific evidence matrices, qualified legal/trade and privacy review, reviewer procedures, access/audit controls and synthetic test evidence remain outstanding before operational use.
 
@@ -115,4 +115,4 @@ A pilot-ready, secure and supportable platform—not a fully mature global marke
 
 ### W1-OD-006 — supplier review outcomes
 
-A review paper is prepared for product-owner decision. It recommends scoped multi-state supplier-review outcomes, a limited public status projection consistent with D-042, private handling of rejection/withdrawal details, clear distinctions between suspension and expiry, correction/appeal/re-review safeguards, and separation from listing moderation. The paper does not amend D-042/D-043 and is not approved policy. Specialist legal/privacy review and operational evidence remain outstanding.
+W1-OD-006 is approved as D-054: a scoped multi-state supplier-review policy with a restricted public status projection consistent with D-042, private handling of rejection/withdrawal details, distinctions between suspension and expiry, correction/appeal/re-review safeguards, and separation from listing moderation. D-043 historical-record protections continue to apply. Qualified legal/trade and privacy review, operational capacity, validity/appeal parameters, expiry effects, notification procedures and synthetic transition tests remain outstanding before operational use. No supplier, product, category, listing or transaction is approved.
