@@ -243,3 +243,13 @@ Remote verification:
 - PR #1 remains open and unmerged; no merge was performed.
 - Main branch protection was independently verified: strict required status checks, `Repository validation`, and administrator enforcement enabled; force pushes and branch deletion disabled.
 - This verifies the repository-bootstrap validation workflow only. It does not complete full application CI/CD, operational readiness, Month 1 or G1. Application feature development remains frozen.
+
+## Application build/test matrix design — 13 December 2026
+
+The component-level build and test requirements are defined in `BUILD_TEST_MATRIX.md`.
+
+The matrix covers Android, browser, backend, shared domain/contracts, database changes and repository governance. It preserves the approved single-product scope: Android and browser experiences are both in the six-month plan.
+
+Implementation remains gated on actual project scaffolds and approved framework/toolchain decisions. The backend framework and persistence approach remain Month 1 decisions. No framework-specific commands, application build jobs, paid infrastructure, deployment jobs or release credentials are introduced by this design.
+
+The repository-bootstrap workflow remains the only implemented CI workflow. Android, browser, backend, shared-contract and database jobs remain pending. Full application CI/CD, operational readiness, Month 1 and G1 are not complete. Application feature development remains frozen during this CI/CD design task.

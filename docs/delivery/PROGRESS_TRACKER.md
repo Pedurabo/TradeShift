@@ -193,3 +193,14 @@ Evidence:
 - Commit `42e242b6ab0431be5daba688b42a8e441ef18bb3` was pushed to `ci/repository-bootstrap` and verified as PR #1 head. GitHub Actions run `49131173091` completed successfully against that exact commit.
 - The workflow permission and Markdown checks remain lightweight pattern-based checks, not full YAML or Markdown parsers. Secret detection is a limited pattern scan, not comprehensive secret scanning.
 - Required PR check `Repository CI/Repository validation` passed. PR #1 remains open and unmerged. No roadmap milestone or gate is marked complete. Application feature development remains frozen.
+
+## 13 December 2026 — Application build/test matrix design
+
+- Added `docs/devops/BUILD_TEST_MATRIX.md` defining the planned Android, browser, backend, shared-domain/contracts, database and repository validation matrix.
+- Reviewed the authoritative Vision Board and delivery roadmap on `main` before defining the matrix.
+- Preserved the six-month Android and browser product scope; neither experience is deferred.
+- Preserved the modular-monolith direction and left backend framework and persistence choices for Month 1 approval.
+- Documented execution, least-privilege, test isolation, migration safety, artifact and release-control requirements.
+- No application scaffold, framework, dependency, build job, deployment workflow or production infrastructure was introduced.
+- Existing repository-bootstrap CI remains the only implemented workflow. Application component jobs remain pending real scaffolds and approved toolchains.
+- This is a design/documentation deliverable only. It does not complete full application CI/CD, operational readiness, Month 1 or G1. No roadmap gate is marked complete.
