@@ -1,3 +1,5 @@
+> **Architecture status — 13 December 2026:** This document is a historical conceptual sketch only. PostgreSQL and Prisma are not approved implementation selections. Do not generate a schema, install dependencies, create migrations or provision a database from this sketch. Evaluate database, persistence and migration options during Month 1 and approve them through a recorded decision. Preserve domain invariants below where they remain consistent with approved requirements.
+
 # Initial Database Design
 
 Status: conceptual foundation for review. Not a production-ready migration or complete schema.

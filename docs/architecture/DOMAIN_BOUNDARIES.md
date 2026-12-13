@@ -1,3 +1,5 @@
+> **Architecture status — 13 December 2026:** Domain boundaries and business invariants below are conceptual inputs for Month 1 review. The suggested repository tree and Prisma-specific infrastructure examples are not an approved implementation structure. Retain domain separation principles, but choose concrete project layout and adapters only after backend/browser architecture decisions are approved.
+
 # Domain Boundaries and Repository Structure
 
 ## Domain ownership

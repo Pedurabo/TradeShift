@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026.
+**Last reviewed:** 13 December 2026 (post-PR #1 merge and weekly-plan update).
 
 ## Governance rules
 
@@ -16,7 +16,7 @@
 
 ## Current project state
 
-- **Overall:** Application development is active. Repository-bootstrap CI is established on PR #1; full application CI/CD remains incomplete and will expand alongside the Android, browser and backend foundations.
+- **Overall:** Application development is active. Repository-bootstrap CI is merged into main through PR #1; full application CI/CD remains incomplete and will expand alongside the Android, browser and backend foundations.
 - **Current stage:** Pre-start handover into Month 1. The formal Month 1 window begins 14 December 2026.
 - **Development workflow:** Android Studio primary IDE; Kotlin and Jetpack Compose for the Android direction; PowerShell for local scripts and execution.
 - **Architecture decisions still open:** backend framework, persistence/data-access approach and hosting. The six-month release includes Android and the browser-based public, buyer, supplier, staff and admin experiences required by the roadmap (Decision D-029).
@@ -30,10 +30,10 @@
 | Work item | Status | Required evidence |
 |---|---|---|
 | Application development freeze | Superseded by D-034 | Product-owner direction recorded 13 Dec 2026 |
-| Inspect existing GitHub Actions configuration | Complete | Current main root inspection found no .github directory/workflows |
+| Inspect existing GitHub Actions configuration | Complete | Initial inspection preceded workflow implementation; .github/workflows/repository-ci.yml is now integrated into main |
 | Define engineering standards and branch/PR policy | Standards documented; branch protection verified | `docs/engineering/ENGINEERING_STANDARDS.md`; main branch protection independently verified through GitHub CLI |
 | Define CI/CD architecture, quality gates and release controls | Draft documented; review pending | `docs/devops/CI_CD_STRATEGY.md`; no provider or production deployment selected |
-| Implement repository-bootstrap pull-request CI | Established on PR #1; successful remote run verified; merge pending | GitHub Actions run 49133552430 completed successfully for PR #1 head commit `d0642d4705cc03520f25a669146f23512a64e0bd`; PR #1 remains open and unmerged |
+| Implement repository-bootstrap pull-request CI | Merged and integrated into main | PR #1 merged; merge commit `c49adcbf4f3f081be77d081725004fb7a128add6`; exact PR-head CI run `49135929324` succeeded; local review recorded 22 passing unit tests and repository validation |
 | Implement Android, browser and backend build/test matrix | Blocked pending architecture and application scaffolds | Approved stack decisions and real component build/test commands |
 | Configure and verify GitHub branch protection/required checks | Configured and independently verified | Strict required checks; `Repository validation`; administrator enforcement; force pushes and branch deletion disabled |
 | Define artifact, staging and production approval controls | Strategy documented; implementation not started | Approved release strategy; protected environments and no production deployment |
@@ -53,6 +53,18 @@
 | Establish repository standards, CI, environments, coding conventions, issue templates and release evidence | Not started | Committed configuration and successful CI evidence |
 | Design organisation tenancy, RBAC, audit and core domain contracts | Not started | Reviewed architecture and security design |
 | Confirm six-month client-surface scope | Complete | Decision D-029 confirms Android plus browser experiences required by the roadmap |
+
+### Month 1 weekly execution plan
+
+| Week | Dates | Focus | Principal deliverables | Status |
+|---|---|---|---|---|
+| 1 | 14–20 Dec 2026 | Governance, scope and journeys | Reconciled baseline, MVP scope/exclusions, user journeys, role/permission matrix, prioritised backlog | Planned |
+| 2 | 21–27 Dec 2026 | Security, data and domain architecture | Tenancy/RBAC design, data classification, threat model, domain boundaries and invariants | Planned |
+| 3 | 28 Dec–3 Jan 2027 | Technology/provider and market validation | Technology/provider comparison, pilot category rationale, buyer/supplier discovery evidence | Planned |
+| 4 | 4–10 Jan 2027 | Engineering, legal and commercial readiness | Engineering/CI update, component test matrix, legal/provider risk register, costed budget and staffing | Planned |
+| G1 close | 11–13 Jan 2027 | Formal acceptance | G1 evidence pack and product-owner gate decision | Not passed |
+
+Weekly status rule: planned work is not complete work. Update each row only when deliverables and acceptance evidence are recorded. Detailed task lists and acceptance criteria are in ROADMAP.md.
 
 ### Gate G1 — Month 1 exit
 **Status:** Not passed.
@@ -74,6 +86,15 @@ All of the following are required:
 | Month 4 — Buyer sourcing, RFQs, quotations and messaging (G4) | 14 Mar–13 Apr 2027 | Not started | End-to-end RFQ/quote journey, privacy, versioning and abuse controls |
 | Month 5 — Tradeshift Live, trade coordination and Business Hub (G5) | 14 Apr–13 May 2027 | Not started | Managed live-demo proof, consent, PO snapshots and operational playbooks |
 | Month 6 — Security, controlled pilot and launch decision (G6) | 14 May–13 Jun 2027 | Not started | Security, restore, support, legal and pilot acceptance evidence |
+
+## Current-state correction — 13 December 2026
+
+This section supersedes historical session-log statements below that PR #1 remains unmerged or that application development remains frozen.
+
+- PR #1 was merged into main after explicit product-owner approval. Merge commit: c49adcbf4f3f081be77d081725004fb7a128add6.
+- Exact PR-head run 49135929324 passed for 71ae18c8b73ea37a8e0bf730520ad3a09e6e0fd5. Local review: 22 unit tests, repository validation and git diff check passed; actionlint was unavailable and skipped.
+- D-034 supersedes the D-030 application freeze. Application development may proceed within approved scope; component CI is added as approved scaffolds are delivered.
+- Month 1 remains not started; G1 remains not passed. The weekly plan is a schedule, not completion evidence.
 
 ## Session log
 
@@ -225,3 +246,13 @@ Evidence:
 - Status boundary: repository-bootstrap CI is established; full application CI/CD is not complete. Android, browser, backend, database/shared-contract checks, trusted artifacts and delivery stages remain to be implemented as the real product foundations are built.
 - Application development is now the active workstream. First priority is Month 1 architecture and security design for identity, organisation tenancy, RBAC and audit, while preserving Android and browser client scope.
 - No production deployment, paid provider provisioning or production credentials authorised.
+
+
+### 13 December 2026 — PR #1 merged and weekly roadmap established
+
+- PR #1 was merged into main after explicit product-owner approval.
+- Merge commit: c49adcbf4f3f081be77d081725004fb7a128add6.
+- Exact PR-head CI run 49135929324 succeeded. Local review verified 22 unit tests, repository validation and git diff check. actionlint was unavailable and was not counted as passed.
+- Replaced the competing legacy roadmap with one operative six-month plan containing weekly work packages, dates, deliverables and G1–G6 acceptance criteria.
+- Month 1 remains not started; G1 remains not passed. Weekly scheduling is not evidence of completed work.
+- No application code, dependency stack, database, hosting provider, paid service or production deployment was selected or changed.

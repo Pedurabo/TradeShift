@@ -1,6 +1,6 @@
 # CI/CD Strategy and Implementation Plan
 
-**Status:** Repository-bootstrap CI established and remotely verified on PR #1; full application CI/CD remains incomplete; PR integration pending  
+**Status (current as of 13 December 2026):** Repository-bootstrap CI merged into main via PR #1; full application CI/CD remains incomplete.  
 **Orchestration proposal:** GitHub Actions (Decision D-032)  
 **Scope:** Continuous integration first; controlled delivery design without production deployment  
 **Governing sources:** [Vision Board](../product/VISION_BOARD.md), [Roadmap](../delivery/ROADMAP.md), [Engineering Standards](../engineering/ENGINEERING_STANDARDS.md), [Decision Register](../DECISIONS.md)
@@ -277,3 +277,17 @@ Application development may proceed under Decision D-034. Add component-specific
 - Shared contracts and database: compatibility tests, migration validation against disposable test databases, and tenant/security tests.
 
 The following remain incomplete: full component CI, integrated end-to-end tests, trusted build artifact publication and provenance, SBOM/retention policy, staging deployment, production release automation and operational rollback. Production deployment remains disabled and unauthorised. This status supersedes earlier statements in this strategy that application development must remain frozen until a complete application CI/CD matrix exists.
+
+
+## Current-state correction — 13 December 2026
+
+This section supersedes earlier historical status statements that PR #1 is open/unmerged, integration into main is pending, or the D-030 application-development freeze remains active.
+
+- PR #1 (ci/repository-bootstrap) was merged into main after explicit product-owner approval.
+- Merge commit: c49adcbf4f3f081be77d081725004fb7a128add6.
+- Exact PR-head CI run 49135929324 succeeded for commit 71ae18c8b73ea37a8e0bf730520ad3a09e6e0fd5.
+- Required check Repository validation is configured on protected main.
+- D-034 supersedes the D-030 application freeze. Application development may proceed while component CI is added alongside real approved scaffolds.
+- Android, browser, backend, shared-contract and database CI jobs are not yet implemented. Artifact publication, SBOM/provenance, staging and production release automation remain incomplete.
+- Production deployment remains disabled and unauthorised. No paid infrastructure or production credentials are approved by this status update.
+- Earlier PR-pending/freeze statements are retained only as historical session records; they are not current status.

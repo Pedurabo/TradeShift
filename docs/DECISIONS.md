@@ -95,4 +95,11 @@ Month 1 (foundation and validation) is the next scheduled stage and begins 14 De
 
 ### Development resumption and CI foundation boundary — 13 December 2026
 
-| D-034 | Resume application development; stage CI/CD alongside implementation | The product owner accepts the repository-bootstrap CI as an initial engineering foundation sufficient to resume application development. This supersedes the application-development freeze in D-030. The repository-bootstrap CI is established on PR #1 and has a successful GitHub Actions run; PR #1 remains open and unmerged pending explicit approval. This is not a declaration that full CI/CD is complete. Add and enforce Android, browser, backend, shared-contract and database checks as their approved architecture and real application scaffolds are delivered. Keep artifact publication, staging and production delivery separately gated; production remains unauthorised without explicit approval. |
+| D-034 | Resume application development; stage CI/CD alongside implementation | The product owner accepts the repository-bootstrap CI as an initial engineering foundation sufficient to resume application development. This supersedes the application-development freeze in D-030. At the time D-034 was recorded, repository-bootstrap CI was established on PR #1 and awaiting explicit merge approval; PR #1 was subsequently merged into main on 13 December 2026 (merge commit c49adcbf4f3f081be77d081725004fb7a128add6). This is not a declaration that full CI/CD is complete. Add and enforce Android, browser, backend, shared-contract and database checks as their approved architecture and real application scaffolds are delivered. Keep artifact publication, staging and production delivery separately gated; production remains unauthorised without explicit approval. |
+
+
+### Weekly delivery planning — 13 December 2026
+
+| ID | Area | Decision |
+|---|---|---|
+| D-035 | Weekly roadmap and delivery cadence | Break the six-month plan into explicit weekly work packages with dates, deliverables, dependencies, acceptance criteria and month-end gates G1–G6. Use Monday planning, midweek demonstration/security review and Friday evidence/risk review. Weekly dates are planning windows, not completion claims. A task or gate is complete only when acceptance evidence is recorded. This operationalises existing scope and does not approve a technology selection, budget change or release. |
