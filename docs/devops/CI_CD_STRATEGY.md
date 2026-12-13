@@ -182,4 +182,7 @@ The bootstrap workflow is functioning on a PR, but it is not yet an enforced mer
 The evidence-record update on PR #1 also passed a subsequent workflow execution: run `49127071010` completed successfully against head commit `b37729f8f1440cdd5d1a0ef4f39b14a496f5f1f7`. PR #1 remains open and unmerged pending product-owner review.
 
 
-**Validation boundary:** Run `49127071010` passed for commit `b37729f8f1440cdd5d1a0ef4f39b14a496f5f1f7`. Later documentation-only commits updated the tracker and this strategy document; the final PR head must receive a fresh successful workflow run before merge.
+**Validation boundary:** Run `49127220695` completed successfully for final PR head `7de9342f047558f508990c6015c53e536e5f58f0`. All workflow steps passed.
+
+
+The subsequent tracker evidence update is also on the PR branch; it is subject to the same pull-request workflow before merge.
