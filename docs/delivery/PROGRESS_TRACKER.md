@@ -538,6 +538,7 @@ Evidence:
 | W1-OD-002 | Approved as D-049 | Responsibility matrix decision recorded and merged; specialist follow-up remains tracked. |
 | W1-OD-003 | Approved as D-050 | Ownership and tenant-isolation policy recorded and merged; specialist review and implementation evidence remain outstanding. |
 | W1-OD-004 | Partially decided — D-051 and D-052 | Uganda initial destination market recorded under D-051. D-052 approves two category priorities for validation, basic textiles/apparel as reserve, and interim enhanced-review/prohibited-category baselines. Buyer/supplier evidence, operational assessment and qualified specialist review remain outstanding; no category is open for listings or trading. |
+| W1-OD-005 | Approved as D-053 | Product owner approved the risk- and category-based supplier evidence framework with a small common baseline and safeguards for verification claims, controlled alternatives, missing/conflicting evidence, re-review and privacy. Category-specific matrices, qualified legal/trade and privacy review, reviewer procedures, access/audit controls and synthetic test evidence remain outstanding before operational use. No supplier/product/category/listing/transaction is approved. |
 
 W1-OD-004's partial decisions (D-051 and D-052) do not authorise category opening, supplier recruitment commitments, listings, transactions or production changes. The remaining evidence and specialist-review actions stay open; no category may be opened until the stated prerequisites and a further product-owner decision are recorded.
 
@@ -558,7 +559,7 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 
 - Prepared `WEEK_1_W1_OD_005_SUPPLIER_ONBOARDING_EVIDENCE_REVIEW.md` with a proposed risk- and category-based evidence framework and a small common supplier baseline. PR #34 merged the review paper and its worklist/P0-brief links into `main`; PR-head Repository CI run `49169157888` completed successfully.
 - The paper covers evidence purpose/applicability, identity and scope matching, source verification, validity, limitations, controlled alternatives, missing/conflicting evidence, re-review triggers, privacy/access controls and required specialist evidence.
-- Linked the review from the P0 decision brief and updated the open decision worklist. W1-OD-005 is **prepared for product-owner review**, not approved; no D-ID is assigned. The merge records the review artefact only, not approval of its recommendations.
+- Linked the review from the P0 decision brief and updated the open decision worklist. W1-OD-005 was subsequently approved by the product owner as D-053 on 14 December 2026; the earlier PR #34 merge records the review artefact, while this decision record captures the separate policy approval.
 - D-052 priority categories remain validation candidates only. No supplier evidence checklist, supplier approval, category opening, listing, trade activity or legal/compliance determination is authorised.
 - Qualified legal/trade and privacy review, category-specific evidence matrix, reviewer procedure and synthetic test cases remain outstanding. W1-OD-006 public supplier-review outcomes and W1-OD-007 listing moderation remain separate decisions.
 - Week 1 and Month 1 remain in progress; G1 has not passed. No application implementation, paid provisioning, external commitment or production deployment is claimed.
@@ -571,3 +572,12 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Explicitly retained Week 1 and Month 1 as in progress and G1 as pending/not passed. No monthly milestone or gate is marked complete because its full exit criteria have not been evidenced and accepted.
 - The completed items are discrete governance and product-policy decisions/deliverables, not completion of the Week 1 or Month 1 milestones.
 - PR #34 merged at `db6db08623d8fe407e26aaf570f77873d0e10560`; PR-head Repository CI run `49169157888` completed successfully. No separate post-merge push CI result is claimed.
+
+
+### 14 December 2026 — W1-OD-005 approved (D-053)
+
+- Product owner explicitly approved the risk- and category-based supplier evidence framework with a small common supplier baseline, as written, including safeguards for proportionate requirements, accurate verification claims, controlled alternatives/exceptions, explicit handling of evidence gaps/conflicts, re-review triggers and privacy by default.
+- Recorded as D-053 in `docs/DECISIONS.md`; updated the W1-OD-005 review paper, P0 decision brief, open decision worklist and Vision Board to distinguish approved framework policy from the earlier merged review draft.
+- Approval is product policy only. It does not approve a supplier, product, category opening, listing, transaction, public badge, technical implementation, paid provisioning or production deployment.
+- Before operational use, complete category-specific evidence matrices; qualified Uganda and relevant supplier/source-jurisdiction legal/trade review; privacy review; reviewer procedures; access/audit controls; and synthetic test cases. W1-OD-006 public supplier-review outcomes and W1-OD-007 listing moderation remain separate decisions.
+- Week 1 and Month 1 remain in progress; G1 has not passed.
