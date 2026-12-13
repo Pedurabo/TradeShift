@@ -681,3 +681,13 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - D-058 is product policy only. It selects no technology or retention duration and authorises no implementation, paid provisioning or production deployment. Event schema, security architecture, audit access matrix, legal/privacy review, named review ownership, procedures, alert thresholds and synthetic tests remain prerequisites.
 - PR #44 records this approval; current-head Repository CI and merge are still to be verified.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — D-058 merged; W1-OD-011 review prepared
+
+- PR #44 recorded D-058 and merged to `main` at `be83144d35080b8b3ddb6d7ddf756dd455711795`; exact current PR-head Repository CI run `49171640549` completed successfully.
+- D-058 is now on `main`. It approves the central append-only business audit event model, separately governed security telemetry/diagnostics, minimum event envelope, integrity protections, segregated access, read-only auditor access and privacy/legal-reviewed retention safeguards. It authorises no implementation, paid provisioning or production deployment.
+- Prepared `docs/product/WEEK_1_W1_OD_011_RFQ_VISIBILITY_SUPPLIER_ACCESS_REVIEW.md` and linked it from the P1 decision brief and open decision worklist.
+- W1-OD-011 recommends buyer-directed invitation-only RFQs for the initial controlled pilot. Public supplier discovery remains separate from private RFQ content; only specifically invited, eligible supplier organisations may access their scoped RFQ. A controlled discovery pool is deferred pending separate approval and evidence.
+- W1-OD-011 awaits product-owner decision. Buyer/supplier interviews, supplier availability, eligibility matrix, field-level disclosure matrix, threat/privacy review, operational procedures and synthetic negative tests remain outstanding.
+- Week 1 and Month 1 remain in progress; G1 has not passed. No implementation, paid provisioning, external commitment or production deployment is authorised.
