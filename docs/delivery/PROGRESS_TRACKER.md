@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (after PRs #1, #3, #4, #5, #6, #7 and #8 merged; local `main` synchronised through PR #8; PR #9 records the latest approved J-01 decisions and remains under review).
+**Last reviewed:** 13 December 2026 (after PRs #1, #3, #4, #5, #6, #7, #8 and #9 merged; local `main` synchronised through PR #9 merge commit `1c32c2eb539a6d217a44517c4f59e9390e2d1207`).
 
 ## Governance rules
 
@@ -306,3 +306,13 @@ Evidence:
 - Updated the J-01 walkthrough and decision register to reflect these approvals. Remaining J-01 work is limited to detailed exception paths, operational ownership and acceptance evidence; J-01 is not declared complete.
 - These are product/business-rule decisions only. No technical/verification provider, implementation, detailed permission matrix, legal verification/compliance, retention period, service level, budget, paid provisioning or deployment is approved. Legal/statutory matters remain subject to qualified specialist review.
 - Week 1 has not been marked complete; Month 1 remains not started and G1 remains not passed.
+
+### 13 December 2026 — J-01 exception handling and acceptance decisions approved
+
+- Product owner approved the proposed J-01 exception outcomes, operational responsibility boundaries and acceptance evidence.
+- Recorded D-045: pending/denied membership, wrong organisation context, supplier suspension/unpublication, no suitable supplier, abandoned RFQ drafts, failed submission/connectivity and duplicate/suspicious organisation outcomes.
+- Recorded D-046: operational responsibility boundaries for Buyer owner/admin, onboarding reviewer, moderator, customer-success/trade-support, platform administrator and auditor roles.
+- Recorded D-047: evidence required for public/private access boundaries, membership gating, organisation-context isolation, D-043 enforcement, RFQ ownership/retry integrity and auditability.
+- Updated the J-01 walkthrough to replace stale open questions with the approved business outcomes and to clarify that saved lists are Should-have, not launch-critical MVP.
+- J-01 remains in progress. No technical implementation, detailed permission matrix, legal determination, service level, budget, paid provisioning or deployment is authorised by these decisions.
+- Week 1 is in its scheduled planning window beginning 14 December 2026; this approval alone does not complete the Week 1 deliverable, Month 1 or G1.
