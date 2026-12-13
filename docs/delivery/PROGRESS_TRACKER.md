@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** Week 1 working session (PR #25 merged; GitHub `main` verified at `10f7441613a03681aeff46b2ef63e84455a2ad3d` before W1-OD-001 review preparation; local `main` synchronisation is not yet verified).
+**Last reviewed:** Week 1 working session (PR #26 merged; GitHub `main` verified at `d0d4df653ea20418ed6886a2cd0894f2d393eb73` before formal approval of W1-OD-001; local `main` synchronisation is not yet verified).
 
 ## Governance rules
 
@@ -488,7 +488,13 @@ Evidence:
 
 - Week 1 status corrected to **in progress** following the product owner's direction to begin the Week 1 work now.
 - Began W1-OD-001, decision accountability and approval ownership. A dedicated review paper proposes a single product-owner approval authority, delivery coordination, functional/operational owners, specialist advisers and technical recommendation/assurance boundaries.
-- W1-OD-001 is **under review** only. No governance model has been approved by this review preparation; no named functional or specialist appointments or delegated spending authority are recorded.
-- No new D-ID has been added to `docs/DECISIONS.md`. The product owner must explicitly approve, amend or defer the proposed model before the decision is locked.
+- W1-OD-001 was **approved as written by the product owner** on 13 December 2026 and recorded as D-048 in `docs/DECISIONS.md`.
+- Approval confirms the governance model, not named appointments. Functional/specialist role holders, availability, delegated authority and any spending limits remain to be assigned or confirmed; no company/board appointments or professional delegations are inferred.
 - Week 1 documents are being reviewed and accepted as work progresses. Acceptance tests have not been executed merely by preparing their specifications.
 - Month 1 foundation work is in progress; G1 remains pending/not passed until its exit evidence is complete and approval is recorded.
+
+### 13 December 2026 — W1-OD-001 approved
+- Product owner explicitly approved the accountability and approval-ownership model as written.
+- Recorded as D-048 in the Decision Register and linked to the review paper.
+- No individual role holders, specialist engagements, spending authority or company appointments were created by this approval.
+- Next decision review: W1-OD-002, organisation roles and responsibility matrix.
