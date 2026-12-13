@@ -679,7 +679,7 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Audit scope spans identity/membership, supplier review, listing moderation, RFQs/quotations, restricted-content access, Live events, service projects, staff privileges, audit-log access, legal holds, backups/restores and incident actions.
 - Sensitive payloads, credentials and secrets must not be copied into audit logs. Retention and legal-hold periods require qualified Uganda and relevant cross-border privacy/legal review.
 - D-058 is product policy only. It selects no technology or retention duration and authorises no implementation, paid provisioning or production deployment. Event schema, security architecture, audit access matrix, legal/privacy review, named review ownership, procedures, alert thresholds and synthetic tests remain prerequisites.
-- PR #44 records this approval; current-head Repository CI and merge are still to be verified.
+- PR #44 merged D-058 to main at `be83144d35080b8b3ddb6d7ddf756dd455711795`; exact-head Repository CI run `49171640549` passed.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
 
 
@@ -698,4 +698,15 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Public supplier discovery remains separate from private RFQ content. Only specifically invited, eligible supplier organisations and their authorised representatives may access their scoped RFQ. Competing invitee identities, invitation/response status, quotations and private clarifications are not disclosed. No public/open RFQ pool or supplier self-enrolment in the pilot.
 - D-059 opens no category, approves no supplier/RFQ/transaction, makes no legal compliance determination and authorises no implementation, paid provisioning or production deployment.
 - Research, supplier availability, eligibility and field-level disclosure matrices, threat/privacy review, operational procedures and synthetic negative tests remain prerequisites. Exact invitation lifecycle and RFQ edit-after-issue rules remain open under W1-OD-012.
-- PR #45 approval record is being updated; exact-head Repository CI and merge remain pending. Week 1 and Month 1 remain in progress; G1 has not passed.
+- PR #45 recorded D-059 and merged to main at `54d90edab3aff84cbdc2809e74e15cdc34fc0fea`; exact-head Repository CI run `49172052301` passed. Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-012 approved as D-060
+
+- Prepared `docs/product/WEEK_1_W1_OD_012_RFQ_FIELDS_ATTACHMENTS_LIFECYCLE_REVIEW.md` and linked it from the P1 decision brief and open decision worklist.
+- Recommendation: structured core RFQ fields with category-specific optional fields; private recipient-scoped attachments; immutable issued versions; material changes through new versions and consistent invitee notification; explicit timezone-aware deadlines/extensions; explicit close/withdrawal; no silent or default late-response acceptance.
+- Product owner approved the recommendation as D-060. Structured-core RFQ fields with category-specific optional fields, private recipient-scoped attachments, immutable issued versions, material revision notices, consistent deadline extensions, explicit closure/withdrawal and no silent/default late-response acceptance govern the initial controlled pilot.
+- Pilot-category field matrix, buyer/supplier usability, file-handling requirements, field-level disclosure, security/privacy/legal review and synthetic lifecycle tests remain outstanding. No file limits, retention duration, provider or technical architecture selected.
+- D-059 is merged to main through PR #45; exact-head Repository CI run `49172052301` passed. Week 1 and Month 1 remain in progress; G1 has not passed.
+
+- D-060 is product policy only; it opens no category, approves no supplier/RFQ/transaction, establishes no lawful basis or legal compliance, and authorises no implementation, paid provisioning or production deployment.
