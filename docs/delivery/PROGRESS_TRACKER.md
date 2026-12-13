@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (after PR #15 merged; GitHub `main` verified at `5688d8eb6a9899e9beddc5b921d9ef6cdd7c0a92`; local `main` synchronisation is not yet verified).
+**Last reviewed:** 13 December 2026 (after PR #16 merged; GitHub `main` verified at `c1fb9a24cb449487b6db132ffe4a9e4642fdaf56`; local `main` synchronisation is not yet verified).
 
 ## Governance rules
 
@@ -373,3 +373,15 @@ Evidence:
 - No application implementation, supplier verification, test execution, provider selection, paid provisioning or deployment is claimed.
 - Week 1 formally begins 14 December 2026. Week 1, Month 1 and G1 remain not started/not passed as of this preparation record.
 - Local `main` synchronisation after PR #15 is not confirmed; the preservation stash remains untouched.
+
+
+## Current-state reconciliation — 13 December 2026 (PR #16)
+
+- PR #16 merged the J-03 acceptance-test specification and tracker reconciliation. GitHub `main` was verified at merge commit `c1fb9a24cb449487b6db132ffe4a9e4642fdaf56`.
+- The PR-head Repository validation check `151218283521` completed successfully in workflow run `49157480076`. No separate post-merge push workflow run for the merge SHA was returned; post-merge CI is not claimed.
+- `docs/product/J03_ACCEPTANCE_TEST_SPEC.md` contains 30 draft scenarios. Policy-dependent scenarios remain blocked pending decisions; no J-03 tests were executed.
+- Drafted `docs/product/J04_DEMO_TRADE_COORDINATION_WALKTHROUGH.md` covering event proposal/approval, audience access, managed live-session moderation, default-off recording, J-03 sourcing linkage, PO snapshot references, trade documents and milestones.
+- Linked the detailed J-04 walkthrough from `docs/product/WEEK_1_JOURNEY_WALKTHROUGHS.md`. J-04 remains a draft; provider selection, recording/consent, moderation and trade-record policies remain open.
+- J-02 and J-03 acceptance specifications remain unexecuted drafts. No application implementation, supplier verification, provider selection, paid provisioning or deployment is claimed.
+- Week 1 formally begins 14 December 2026. Week 1, Month 1 and G1 remain not started/not passed as of this preparation record.
+- Local `main` synchronisation after PR #16 is not confirmed; the preservation stash remains untouched.
