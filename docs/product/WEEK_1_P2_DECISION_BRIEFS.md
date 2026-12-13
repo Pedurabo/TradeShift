@@ -84,9 +84,14 @@
 
 | Worklist ID | Outcome | Decision owner | Specialist review | Date | Decision Register ID / evidence |
 |---|---|---|---|---|---|
-| W1-OD-024 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-024 | Approved — framework only | Product owner | Research/market lead; trade operations; W1-OD-004 category-risk prerequisites | 14 December 2026 | D-072; PR #60 pending merge |
 | W1-OD-025 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-026 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-027 | Open | Not recorded | Not recorded | — | — |
 
 **Acceptance boundary:** this document defines evidence and evaluation approaches only. It does not select pilot participants/categories, approve a budget, choose/provision providers, incorporate a company, grant brand permission, establish legal compliance or authorise external commitments.
+
+
+## W1-OD-024 approval record — D-072
+
+Approved 14 December 2026. Adopt a small, deliberately varied controlled-pilot cohort selected through documented evidence and predefined success hypotheses. Buyer criteria: genuine sourcing need aligned to proposed categories, authority to participate, willingness to test RFQ/quotation workflows and provide structured feedback. Supplier criteria: category fit, onboarding-evidence readiness, ability to respond to realistic RFQs and provide structured quotations, and willingness to participate in moderated demonstrations where relevant. Prefer a small number of related categories and stage expansion after an evidence checkpoint. Record expressions of interest separately from binding commitments; participation is not verification, endorsement or a guarantee. Define consent, withdrawal, research-note and confidential-information handling. Establish measurable hypotheses before recruitment covering demand, supplier availability/readiness, RFQ/quotation completion, usability/feedback, operational workload, security and support. Category and cohort selection remain blocked until W1-OD-004 category-risk requirements and initial buyer/supplier discovery evidence are documented. Required evidence includes interviews, demand/pipeline, eligibility/risk assessment, expressions of interest, sample workflows, consent/feedback plan and success hypotheses. This is framework approval only: no category, participant, supplier onboarding, commercial commitment or pilot launch is approved; no implementation, paid provisioning or production deployment is authorised.
