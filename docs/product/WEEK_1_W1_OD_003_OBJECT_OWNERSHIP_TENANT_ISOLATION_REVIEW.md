@@ -104,15 +104,15 @@ Before technical design or implementation:
 
 ## 8. Explicit non-decisions and implementation boundary
 
-This review does not define database tables, row-level security, token/session claims, API middleware, encryption, storage architecture, provider choices, retention periods, legal bases, staff appointments or technical permission syntax. It does not authorise implementation, customer-data processing, external commitments or deployment. Those require separate technical and specialist review under the approved governance model.
+This review does not define database tables, row-level security, token/session claims, API middleware, encryption, storage architecture, provider choices, retention periods, legal bases, staff appointments or technical permission syntax. It does not authorise implementation, customer-data processing, external commitments or deployment. Those require separate technical and specialist review under the approved governance model. The product owner approved the proposed policy as written on 14 December 2026; D-050 records that product decision.
 
 ## 9. Review record
 
 | Review | Status |
 |---|---|
-| Product-owner decision | Pending |
+| Product-owner decision | Approved as written, 14 December 2026; D-050 |
 | Security specialist review | Pending |
 | Domain/operations review | Pending |
 | Privacy/legal review | Required for personal data, evidence and lifecycle rules |
-| Decision Register ID | Not assigned; assign only after explicit approval |
+| Decision Register ID | D-050 |
 | Implementation authority | Not granted |
