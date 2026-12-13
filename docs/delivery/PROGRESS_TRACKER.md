@@ -710,3 +710,10 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - D-059 is merged to main through PR #45; exact-head Repository CI run `49172052301` passed. Week 1 and Month 1 remain in progress; G1 has not passed.
 
 - D-060 is product policy only; it opens no category, approves no supplier/RFQ/transaction, establishes no lawful basis or legal compliance, and authorises no implementation, paid provisioning or production deployment.
+
+### 14 December 2026 — W1-OD-013 review prepared
+
+- Prepared `docs/product/WEEK_1_W1_OD_013_QUOTATION_INTEGRITY_COMPARISON_REVIEW.md` and linked it from the P1 decision brief and open decision worklist.
+- Recommendation: immutable submitted quotation versions tied to exact RFQ versions; supplier-private drafts; explicitly scoped private/common clarifications; supplier-stated currency, units and validity; factual side-by-side comparison without automated ranking/scoring; and explicit selected, partial, no-award or cancelled buyer outcomes.
+- Product-owner decision pending. Buyer/supplier samples and usability, finance review, field-level disclosure, legal/privacy/security review, decision-authority rules and synthetic negative tests remain outstanding. No FX provider or conversion policy, retention duration, technical provider or implementation authorised.
+- PR #46 merged D-060 to main at `69f62212440299ed17bd962080115d91943b1521`; exact PR-head Repository CI run `49172479118` and post-merge main run `49172547758` passed. Week 1 and Month 1 remain in progress; G1 has not passed.
