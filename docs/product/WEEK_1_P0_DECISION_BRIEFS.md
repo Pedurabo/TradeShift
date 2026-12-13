@@ -251,11 +251,11 @@ These items can be reviewed in parallel where appropriate, but downstream permis
 | W1-OD-003 | Open | Not recorded | Not recorded | â€” | â€” |
 | W1-OD-004 | Open | Not recorded | Not recorded | â€” | â€” |
 | W1-OD-005 | Approved (D-053) | Product owner approved framework and safeguards | Qualified legal/trade and privacy review outstanding; category matrices and operational controls still required | 14 Dec 2026 | [Approved supplier evidence framework](WEEK_1_W1_OD_005_SUPPLIER_ONBOARDING_EVIDENCE_REVIEW.md) |
-| W1-OD-006 | Open | Not recorded | Not recorded | â€” | â€” |
+| W1-OD-006 | Approved (D-054) | Product owner approved scoped multi-state supplier-review outcomes and limited public-disclosure safeguards | Legal/trade and privacy review, operational capacity, validity/appeal parameters, expiry effects and synthetic transition tests remain outstanding | 14 Dec 2026 | [Approved supplier review outcomes policy](WEEK_1_W1_OD_006_SUPPLIER_REVIEW_OUTCOMES_PUBLIC_MEANING_REVIEW.md) |
 | W1-OD-007 | Open | Not recorded | Not recorded | â€” | â€” |
 | W1-OD-008 | Open | Not recorded | Not recorded | â€” | â€” |
 | W1-OD-009 | Open | Not recorded | Not recorded | â€” | â€” |
 | W1-OD-010 | Open | Not recorded | Not recorded | â€” | â€” |
 
-**Acceptance boundary:** these recommendations are review aids only. W1-OD-001, W1-OD-002 and W1-OD-005 have been approved as D-048, D-049 and D-053 respectively. Other items remain open. Approval of D-053 establishes the supplier evidence framework only; it does not complete specialist review, approve category-specific requirements, establish legal compliance, approve suppliers/products or categories, authorise technical implementation or demonstrate acceptance-test success.
+**Acceptance boundary:** these recommendations are review aids only. W1-OD-001, W1-OD-002, W1-OD-005 and W1-OD-006 have been approved as D-048, D-049, D-053 and D-054 respectively. Other items remain open. Approval of D-053 establishes the supplier evidence framework only; approval of D-054 establishes supplier review outcomes and public-disclosure safeguards only. Neither completes specialist review, operational readiness or acceptance testing, approves suppliers/products or categories, establishes legal compliance or authorises technical implementation.
 
