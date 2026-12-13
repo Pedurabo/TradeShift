@@ -769,3 +769,13 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - No fixed retention periods before qualified legal/privacy review. Treat deletion, archival, backup expiry/restoration and legal holds as distinct but related controls. Require explicit privacy, legal and security assessment and approval before cross-border processing/transfer.
 - Data inventory, data-flow/transfer map, privacy impact review, qualified retention advice, security architecture, provider due diligence and backup/deletion lifecycle analysis remain prerequisites. No lawful basis, statutory period, compliance determination, data residency, transfer approval, provider or implementation is authorised.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-023 approved as D-071
+
+- Product owner approved central incident and complaint intake with distinct specialist handling and escalation paths.
+- Maintain separate categories for security incidents, privacy complaints/personal-data concerns, buyer/supplier disputes, onboarding/listing moderation appeals, service-delivery complaints and platform availability/operational incidents. Provide a consistent reporting route, case reference and triage; route only to authorised specialist functions.
+- Define severity using impact, urgency, affected organisations, data sensitivity, ongoing exposure and business disruption. Every case needs an accountable owner, status, next action and escalation path. High-severity and unassigned cases must be visible to designated operational leadership.
+- Preserve relevant evidence and attributable audit history under restricted access and safeguards against ordinary alteration/deletion. Security investigation does not grant unrestricted content access; apply D-056/D-057/D-058. Preserve parties' submissions separately; operational staff do not determine legal liability or silently alter commercial records.
+- No public response/resolution promises or regulatory notification periods before qualified legal advice and capacity validation. Taxonomy, severity/escalation matrix, accountable roles/coverage, evidence procedures, specialist review, synthetic exercises and audit mapping remain prerequisites. No staff appointments, SLA, statutory deadline, legal duty, tooling/provider, implementation, paid provisioning or deployment authorised.
+- W1-OD-023 P1 product-owner decision is approved; Week 1 and Month 1 remain in progress and G1 has not passed. P1 decision approvals do not substitute for evidence, specialist reviews or gate acceptance.
