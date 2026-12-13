@@ -504,3 +504,11 @@ Evidence:
 - Linked the review paper from the P0 decision brief and open decision worklist.
 - W1-OD-002 remains **in review**. The user approved proceeding with the review, not the substantive matrix; no D-ID is assigned and no permissions are approved by this preparation.
 - Security review and relevant operational/privacy review remain outstanding. No named staff appointments, implementation permissions, technical access-control design or acceptance-test execution are claimed.
+
+
+### 13 December 2026 — W1-OD-002 approved
+- Product owner explicitly approved the ten-role responsibility matrix as written; recorded as D-049 in `docs/DECISIONS.md`.
+- Approval establishes product-level responsibility/context boundaries and separation-of-duty principles. It does not appoint individuals, grant technical permissions, establish legal delegations or authorise implementation.
+- Security and relevant operational/privacy/legal review remain required before technical permission design and implementation. Commercial submission/award thresholds, dual-approval controls, emergency access and detailed content-access rules remain open for separate decisions.
+- PR #28 merged the review paper; this follow-up records D-049 and reconciles the decision/worklist/tracker status.
+- Next decision review: W1-OD-003, object ownership and tenant isolation.
