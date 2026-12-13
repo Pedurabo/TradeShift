@@ -121,3 +121,8 @@ W1-OD-006 is approved as D-054: a scoped multi-state supplier-review policy with
 ### W1-OD-007 — listing and product moderation
 
 Approved as D-055 on 14 December 2026: mandatory pre-publication human moderation for every new listing during the initial controlled pilot, separate from supplier review; D-052 category and restricted-content boundaries; versioned, attributable moderation outcomes; re-review of material listing changes; D-043 suspension and historical-record protections; supplier correction/appeal routes; role separation; privacy controls; and AI as assistive triage only. This policy does not open a category or approve a supplier, product, listing or transaction. Qualified legal/trade and privacy review, category evidence matrices, moderation capacity and authority, supplier/buyer notices, state-transition procedures, audit/access controls and synthetic tests remain prerequisites before operational use.
+
+
+### W1-OD-008 — staff role lifecycle and separation of duties
+
+A review paper is prepared for product-owner decision. It recommends named, individually attributable, purpose-limited and assignment-scoped staff grants with explicit approval, time bounds and review dates; separation of onboarding review, listing moderation, support, platform administration and audit; conflict declarations and recusal; risk-based recertification; prompt revocation across all access paths; and no emergency/break-glass access by default. This is not approved policy and grants no person access. Role/permission and approver matrices, HR/employment and privacy/security review, operating procedures, revocation evidence and synthetic tests remain outstanding.
