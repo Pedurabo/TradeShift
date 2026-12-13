@@ -96,3 +96,13 @@ Track these measures for the remaining Week 1 items:
 - unresolved dependencies and blocked time.
 
 Do not optimise for raw decision count at the expense of quality. At Week 1 close, review whether batching reduced cycle time and rework while preserving complete approval and CI evidence.
+
+## Definition of Ready and Definition of Done
+
+**Ready for review** requires: a precise decision question; bounded scope; affected journey; options and recommendation; known dependencies; evidence sources and gaps; relevant specialist reviews; acceptance/negative-test implications; and the exact product-owner approval question.
+
+**Done for a decision** requires: an explicit recorded owner outcome; assigned decision ID where approved; Decision Register/worklist/brief/Vision Board consistency; named owners for remaining evidence; a PR containing the approved record; successful exact-head CI; verified merge and SHA; and tracker update. Operational prerequisites may remain open and must not be marked complete merely because the policy decision is merged.
+
+## Work-in-progress control
+
+Parallelise research and drafting, not conflicting writes. Keep a single authoritative branch per package and avoid concurrent edits to the same shared files. Finish or deliberately split a package before opening another PR that edits the same Decision Register/worklist/brief files. This reduces merge conflicts and stale-head CI reruns without serialising independent research.
