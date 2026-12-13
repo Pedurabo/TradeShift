@@ -33,7 +33,7 @@
 | Inspect existing GitHub Actions configuration | Complete | Current main root inspection found no .github directory/workflows |
 | Define engineering standards and branch/PR policy | Standards documented; branch protection verified | `docs/engineering/ENGINEERING_STANDARDS.md`; main branch protection independently verified through GitHub CLI |
 | Define CI/CD architecture, quality gates and release controls | Draft documented; review pending | `docs/devops/CI_CD_STRATEGY.md`; no provider or production deployment selected |
-| Implement repository-bootstrap pull-request CI | Implemented; local and remote validation passed; PR review/merge pending | 22 unit tests passed; repository validation passed; GitHub Actions run 49131173091 succeeded against commit 42e242b6ab0431be5daba688b42a8e441ef18bb3 |
+| Implement repository-bootstrap pull-request CI | Implemented; local and remote validation passed; PR review/merge pending | 22 unit tests passed; repository validation passed; checkout v7.0.1 pinned to full SHA; GitHub Actions run 49133046034 succeeded against commit ec9c890110ea97f3f65106d75ca5991c683bf378 |
 | Implement Android, browser and backend build/test matrix | Blocked pending architecture and application scaffolds | Approved stack decisions and real component build/test commands |
 | Configure and verify GitHub branch protection/required checks | Configured and independently verified | Strict required checks; `Repository validation`; administrator enforcement; force pushes and branch deletion disabled |
 | Define artifact, staging and production approval controls | Strategy documented; implementation not started | Approved release strategy; protected environments and no production deployment |
@@ -204,3 +204,14 @@ Evidence:
 - No application scaffold, framework, dependency, build job, deployment workflow or production infrastructure was introduced.
 - Existing repository-bootstrap CI remains the only implemented workflow. Application component jobs remain pending real scaffolds and approved toolchains.
 - This is a design/documentation deliverable only. It does not complete full application CI/CD, operational readiness, Month 1 or G1. No roadmap gate is marked complete.
+
+### 13 December 2026 — Checkout action update and latest CI verification
+
+- Updated the repository workflow to `actions/checkout` v7.0.1, pinned to full commit SHA `3d3c42e5aac5ba805825da76410c181273ba90b1`.
+- The updated action uses the Node.js 24 runtime.
+- Local unit tests: 22 passed.
+- Repository validation passed: 18 Markdown files, 1 workflow file and 21 tracked files inspected.
+- Workflow file ending normalised; `git diff --check` passed.
+- Commit `ec9c890110ea97f3f65106d75ca5991c683bf378` passed GitHub Actions run `49133046034` against the exact commit.
+- PR #1 remains open and unmerged. No application code or deployment configuration was changed.
+- Repository-bootstrap CI is verified; full application CI/CD, Month 1 and G1 remain incomplete.

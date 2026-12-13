@@ -1,6 +1,6 @@
 # CI/CD Strategy and Implementation Plan
 
-**Status:** Bootstrap CI implemented on feature branch; positive and negative PR execution evidenced; main-branch enforcement pending  
+**Status:** Repository-bootstrap CI implemented and verified on PR #1; main-branch protection configured and independently verified; full application CI remains incomplete  
 **Orchestration proposal:** GitHub Actions (Decision D-032)  
 **Scope:** Continuous integration first; controlled delivery design without production deployment  
 **Governing sources:** [Vision Board](../product/VISION_BOARD.md), [Roadmap](../delivery/ROADMAP.md), [Engineering Standards](../engineering/ENGINEERING_STANDARDS.md), [Decision Register](../DECISIONS.md)
@@ -253,3 +253,14 @@ The matrix covers Android, browser, backend, shared domain/contracts, database c
 Implementation remains gated on actual project scaffolds and approved framework/toolchain decisions. The backend framework and persistence approach remain Month 1 decisions. No framework-specific commands, application build jobs, paid infrastructure, deployment jobs or release credentials are introduced by this design.
 
 The repository-bootstrap workflow remains the only implemented CI workflow. Android, browser, backend, shared-contract and database jobs remain pending. Full application CI/CD, operational readiness, Month 1 and G1 are not complete. Application feature development remains frozen during this CI/CD design task.
+
+## 13 December 2026 — Latest checkout action and CI verification
+
+- Updated `actions/checkout` to v7.0.1, pinned to verified commit SHA `3d3c42e5aac5ba805825da76410c181273ba90b1` (Node.js 24 runtime).
+- Disabled persisted checkout credentials; workflow permissions remain read-only.
+- Local verification: 22 repository-validator unit tests passed.
+- Repository validation passed: 18 Markdown files, 1 workflow file and 21 tracked files inspected.
+- `git diff --check` passed after normalising the workflow file ending.
+- Commit `ec9c890110ea97f3f65106d75ca5991c683bf378` was verified by GitHub Actions run `49133046034`; the run completed successfully against that exact commit.
+- PR #1 remains open and unmerged. Main-branch protection and the required `Repository validation` status check remain configured and verified.
+- This evidence covers repository-bootstrap CI only. Application component checks, dependency vulnerability scanning, comprehensive secret scanning, trusted build artifacts, SBOM/provenance, staging and production delivery remain incomplete or approval-gated.
