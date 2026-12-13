@@ -1,6 +1,6 @@
 # W1-OD-008 — Staff role lifecycle and separation of duties
 
-**Status:** Product-owner decision brief / recommendation for review; no new staff-access policy is approved by this paper.  
+**Status:** Approved by the product owner as D-056 on 14 December 2026.  
 **Prepared:** 14 December 2026  
 **Decision owner:** Product owner  
 **Consulted roles:** Operations lead; security adviser; privacy adviser; HR/employment adviser where applicable; onboarding lead; moderation lead; support lead; auditor/control adviser.  
@@ -130,4 +130,4 @@ This paper does not:
 - approve commercial award, payment, supplier, listing or moderation decisions;
 - authorise paid provisioning, external commitments or production deployment.
 
-**Current disposition:** W1-OD-008 is prepared for product-owner review only. The recommendation is named, purpose-limited, assignment-scoped, time-bounded staff grants with explicit approval, conflict checks, risk-based recertification and prompt revocation; no emergency/break-glass access. D-046, D-048, D-049 and D-050 remain in force. Week 1 and Month 1 remain in progress; G1 has not passed.
+**Approved disposition — D-056 (14 December 2026):** The product owner approves the recommended named, individually attributable, purpose-limited, assignment-scoped and time-bounded staff access model; explicit non-self approval; role separation; independent second-person approval for high-impact privileges and defined high-impact actions; conflict declarations and recusal; risk-based recertification; prompt suspension/revocation and verified removal across access paths; fresh approval before reinstatement; and no emergency/break-glass access without a separate decision. D-046, D-048, D-049 and D-050 remain in force. This approval grants no individual access and does not appoint staff, establish employment or legal authority, select technical IAM, or authorise implementation, paid provisioning or production deployment. Role/permission and approver matrices, HR/employment and privacy/security review, operating procedures, audit design, revocation evidence and synthetic acceptance tests remain prerequisites before operational use. Week 1 and Month 1 remain in progress; G1 has not passed.
