@@ -326,3 +326,14 @@ Evidence:
 - Status: draft specification only. No scenarios have been executed; no application implementation, test environment or production data was used or authorised.
 - J-01 remains in progress pending architecture/security/permission design, approved non-production test environment, execution evidence, defect resolution and explicit product-owner acceptance.
 - PR #10 merged; local `main` synchronised through merge commit `42d3c543ee240dc20da6d0824ae296603f1374e5`. Post-merge CI status is tracked separately and is not assumed from PR-head CI.
+
+
+### 13 December 2026 — J-02 supplier onboarding walkthrough drafted
+
+- Expanded the J-02 journey into a reviewable supplier onboarding, evidence-review and product-publication walkthrough.
+- Clarified the separation between supplier review and product-listing moderation; documented candidate actors, organisation context, baseline flow, records, privacy/role boundaries, exceptions, acceptance-evidence expectations and open product-owner/specialist questions.
+- Status: draft only. Supplier categories, evidence standards, verification providers, review outcomes, expiry/appeal policy, publication rules, retention/legal requirements and technical design remain unresolved.
+- No supplier verification, legal determination, test execution, application implementation, provider selection, paid provisioning or deployment is claimed or authorised.
+- PR #11 (J-01 acceptance-test specification) was merged into main after review (merge commit dd65dcc9e93c90351a6d4b324c3b85c2879278c3). Its acceptance scenarios remain unexecuted; J-01 remains in progress.
+- Week 1 begins 14 December 2026. This preparation on 13 December does not complete Week 1, Month 1 or G1.
+- PR #12 required reconciliation after PR #11 advanced main. The J-02 walkthrough was reapplied to the updated main baseline while preserving the J-01 acceptance-specification references and progress record.
