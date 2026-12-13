@@ -741,3 +741,12 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Preserve prior versions and history; no silent currency conversion, inferred charges, unlike-unit normalisation, competitor disclosure or hidden post-deadline repricing. Split awards require explicit scope/quantity allocation. A sourcing outcome is not a contract, PO or payment instruction.
 - Buyer/supplier research and sample quotes, pilot-category field matrix, disclosure controls, finance review, qualified legal/privacy review, security review, decision-authority rules and synthetic negative tests remain prerequisites. No FX provider/conversion policy, retention period or technical architecture selected. No implementation, paid provisioning or production deployment authorised.
 - PR #46 merged D-060 at `69f62212440299ed17bd962080115d91943b1521`; PR-head CI `49172479118` and post-merge CI `49172547758` passed. Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-020 approved as D-068
+
+- Product owner approved the hybrid operational queue model: shared intake where appropriate, routed into separate controlled specialist queues for supplier onboarding/review, listing moderation, customer/trade support, Business Hub service delivery and security/privacy escalation.
+- Cases may be assigned/reassigned only to staff with the applicable approved role and case scope. Assignment/reassignment actor, reason, time, queue, responsible owner and resulting access changes must be recorded. Priorities, escalation criteria and queue ownership must be defined before operational use; unassigned and high-risk cases must be visible to designated queue owners.
+- No response-time SLA may be published or promised until staffing, operating hours, holiday coverage and escalation capacity are validated. Queue routing does not grant content access or authority; D-056/D-057 separation and least-privilege controls remain in force.
+- D-068 is product/operating policy only. It appoints no staff and authorises no staffing levels, operating hours, deadlines, SLA, provider selection, implementation, paid provisioning or production deployment. Case taxonomy, capacity/rota, queue ownership, escalation map, relevant specialist review, audit mapping and dry-run evidence remain prerequisites.
+- Week 1 and Month 1 remain in progress; G1 has not passed.
