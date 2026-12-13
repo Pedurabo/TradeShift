@@ -12,7 +12,7 @@ Status: approved project direction, 13 December 2026.
 | D-006 | Commercial model | Annual software subscriptions and individual service purchases; enterprise contracts also supported |
 | D-007 | Minimum annual subscription | USD 200 |
 | D-008 | Initial development | Primarily in-house |
-| D-009 | Architecture | Modular monolith; PostgreSQL; Prisma; tenant-aware domain modules |
+| D-009 | Architecture | Modular-monolith direction with tenant-aware domain modules; concrete backend, database, data-access and hosting technologies remain subject to Month 1 evaluation and approval |
 | D-010 | Initial delivery horizon | Six-month planning target, subject to scope and capacity |
 | D-011 | Initial cash budget | USD 5,500 planning baseline, excluding salaries, office rent and major paid campaigns |
 
@@ -77,7 +77,7 @@ Any change to a locked decision should be recorded here with date, rationale, im
 
 ### Superseded technology direction
 
-D-009's earlier Next.js/React/TypeScript/Prisma implementation proposal is superseded as the application-development direction by D-025. Do not carry that web-stack proposal into the new implementation by default. The backend framework, database access layer, hosting and the exact six-month client-surface scope remain subject to the Month 1 architecture and delivery decisions; evaluate them against the Vision Board, Product Requirements and Roadmap. The Android Studio/Kotlin/Compose/PowerShell workflow is the current approved development direction.
+The historical D-009 row previously named PostgreSQL and Prisma as if selected. That concrete technology selection is withdrawn: it is not an approved implementation decision. The retained architectural direction is a modular monolith with tenant-aware domain boundaries. Backend framework, database engine, data-access layer, hosting and the exact browser stack remain open for Month 1 evaluation and explicit approval. Do not carry forward the earlier Next.js/React/TypeScript/Prisma proposal by default. D-025 governs the Android Studio/Kotlin/Jetpack Compose/PowerShell development workflow; Android and browser client surfaces remain required by D-029.
 
 ### Milestone status discipline
 
@@ -103,3 +103,11 @@ Month 1 (foundation and validation) is the next scheduled stage and begins 14 De
 | ID | Area | Decision |
 |---|---|---|
 | D-035 | Weekly roadmap and delivery cadence | Break the six-month plan into explicit weekly work packages with dates, deliverables, dependencies, acceptance criteria and month-end gates G1–G6. Use Monday planning, midweek demonstration/security review and Friday evidence/risk review. Weekly dates are planning windows, not completion claims. A task or gate is complete only when acceptance evidence is recorded. This operationalises existing scope and does not approve a technology selection, budget change or release. |
+
+
+### Week 1 governance baseline — 13 December 2026
+
+| ID | Area | Decision |
+|---|---|---|
+| D-036 | Week 1 baseline reconciliation | Use `docs/product/WEEK_1_SCOPE_AND_JOURNEYS.md` as the draft working baseline for Week 1 review of MVP scope, exclusions, user journeys, role boundaries and acceptance evidence. It is a review artefact, not final product-owner sign-off. No technology/provider selection, budget change, legal determination or milestone completion is implied. Record accepted changes and decisions through the normal repository pull-request process. |
+

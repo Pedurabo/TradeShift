@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (post-PR #1 merge and weekly-plan update).
+**Last reviewed:** 13 December 2026 (after PRs #1, #3 and #4 merged and local `main` synchronisation).
 
 ## Governance rules
 
@@ -25,7 +25,7 @@
 - **Current gate:** G0/G1 not passed.
 
 ## Active workstream — Application foundation
-**Status:** Active. The repository-bootstrap CI implementation is established on PR #1 and has successful remote verification; integration into `main` remains pending because PR #1 is open and unmerged. Full application CI/CD is incomplete.
+**Status:** Active. Repository-bootstrap CI is integrated into `main` through PR #1. PR #3 established the weekly roadmap and PR #4 hardened the bounded repository validator. Full application CI/CD remains incomplete; component checks will be added as approved application scaffolds are delivered.
 
 | Work item | Status | Required evidence |
 |---|---|---|
@@ -89,12 +89,21 @@ All of the following are required:
 
 ## Current-state correction — 13 December 2026
 
-This section supersedes historical session-log statements below that PR #1 remains unmerged or that application development remains frozen.
+This section supersedes historical session-log statements below that PR #1 remains unmerged or that application development remains frozen. Historical entries are retained as an audit trail and must not be read as current status.
 
-- PR #1 was merged into main after explicit product-owner approval. Merge commit: c49adcbf4f3f081be77d081725004fb7a128add6.
-- Exact PR-head run 49135929324 passed for 71ae18c8b73ea37a8e0bf730520ad3a09e6e0fd5. Local review: 22 unit tests, repository validation and git diff check passed; actionlint was unavailable and skipped.
+- PR #1 merged into `main`: `c49adcbf4f3f081be77d081725004fb7a128add6`; exact PR-head CI run `49135929324` succeeded. Local review recorded 22 passing unit tests, repository validation and `git diff --check`; `actionlint` was unavailable and skipped.
+- PR #3 merged the weekly roadmap and governance reconciliation: `0493b2ec8618eed70451e8f3233b225273eed001`.
+- PR #4 merged bounded Markdown-link validator hardening: `8a64478c0091aa8fb592899df0662bb34283ef80`.
+- GitHub `main` and the local `main` working copy were verified at `8a64478c0091aa8fb592899df0662bb34283ef80` on 13 December 2026; local working tree was clean. The preservation stash remains retained and unapplied.
 - D-034 supersedes the D-030 application freeze. Application development may proceed within approved scope; component CI is added as approved scaffolds are delivered.
-- Month 1 remains not started; G1 remains not passed. The weekly plan is a schedule, not completion evidence.
+- Repository-bootstrap CI is implemented and integrated. Full application CI/CD, Android/browser/backend build-test jobs, artifact publication and staged delivery remain incomplete.
+- Month 1 formal start is 14 December 2026. As of this review, Month 1 is not started, Week 1 is planned/prepared, and G1 is not passed. Documentation prepared before the start date is not completion evidence.
+
+## Week 1 preparation baseline — 13 December 2026
+
+- Prepared a draft scope, journey catalogue and role matrix for Week 1 review in `docs/product/WEEK_1_SCOPE_AND_JOURNEYS.md`.
+- Identified stale current-status wording in this tracker and the original D-009 architecture row; proposed corrections are included in the governance baseline pull request.
+- This is pre-start preparation only. Week 1 begins 14 December 2026; deliverables remain subject to review and product-owner acceptance. No Month 1 task or gate is marked complete.
 
 ## Session log
 
