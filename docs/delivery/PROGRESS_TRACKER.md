@@ -621,3 +621,13 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Specialist legal/trade and privacy review, category evidence matrices, moderation capacity and authority, supplier/buyer notices, state-transition procedures, audit/access controls and synthetic acceptance tests remain prerequisites before operational use.
 - No category opening, supplier/product/listing/transaction approval, legal determination, implementation, paid provisioning or production deployment is authorised.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — D-055 record merged; W1-OD-008 review prepared
+
+- PR #41 recorded the product owner's approval of W1-OD-007 as D-055 and updated the Decision Register, approved policy paper, P0 brief, open decision worklist, Vision Board and tracker.
+- PR #41 merged at `a0a4b0b992c0f573ba2eb1526570ed65200f3256`; its PR-head Repository CI run `49170535321` completed successfully.
+- Prepared `docs/product/WEEK_1_W1_OD_008_STAFF_ROLE_LIFECYCLE_REVIEW.md` and updated the P0 decision brief and open decision worklist.
+- W1-OD-008 recommends named, purpose-limited, assignment-scoped, time-bounded staff grants; explicit non-self approval; separation of onboarding, moderation, support, platform administration and audit; conflict declarations and recusal; risk-based recertification; prompt revocation; and no emergency/break-glass access by default.
+- This is a recommendation only. W1-OD-008 awaits product-owner decision. Role/permission and approver matrices, HR/employment and privacy/security review, review intervals, joiner/mover/leaver procedures, revocation evidence and synthetic tests remain prerequisites before operational use.
+- Week 1 and Month 1 remain in progress; G1 has not passed.
