@@ -64,7 +64,7 @@ These are provisional classification prompts, not a final data-classification re
 ### Entry conditions
 - Public catalogue and supplier profiles are available for browsing.
 - The visitor has not been granted private buyer or supplier access merely by browsing.
-- Registration and organisation creation/joining policies are still open for detailed definition.
+- The buyer-organisation membership rule is approved as recorded below; registration requirements and the minimum organisation profile remain open for detailed definition.
 
 ### Baseline flow
 1. Visitor opens public discovery and searches or browses published suppliers/products.
@@ -82,9 +82,32 @@ Public supplier profile, published product listing, account identity, buyer orga
 ### Permission and privacy controls
 - Visitor reads only fields explicitly approved for public disclosure.
 - Registration does not imply membership in any existing organisation.
-- Organisation creation/joining and membership changes require explicit authority and audit.
+- Organisation creation/joining and membership changes follow the approved membership rule below and are audited.
 - A user with multiple memberships must act within the selected, validated organisation context.
 - RFQs and saved private work are not visible to public visitors or unrelated buyer organisations.
+
+### Approved product-owner decision — buyer organisation membership (13 December 2026)
+
+The product owner approved the following rule during the J-01 walkthrough:
+
+1. A user who creates a buyer organisation becomes its initial Buyer owner/admin.
+2. A user joining an existing buyer organisation must be invited or have a join request approved by an existing authorised Buyer owner/admin.
+3. Registration alone never grants membership in an existing organisation.
+4. Buyer owner/admin users may invite members, approve join requests and remove members, within their organisation.
+5. Membership creation, approval, invitation and removal are recorded in the audit trail.
+
+This decision establishes a business rule only. It does not select an identity provider, technical implementation, account recovery/MFA policy or detailed permission model. Those remain subject to the relevant Month 1/Week 2 design work.
+
+### Approved product-owner decision — public discovery and registration boundary (13 December 2026)
+
+The product owner approved the following J-01 boundary:
+
+1. Visitors may browse public supplier profiles and published products without an account.
+2. An account is required to save suppliers or products to a personal shortlist.
+3. Creating or submitting an RFQ requires an account and approved membership in the relevant buyer organisation.
+4. Public visitors cannot access private buyer or supplier information.
+
+This is a product/business-rule decision. It does not define the minimum buyer-organisation profile, saved-list MVP priority, technical implementation, identity provider or detailed permission model.
 
 ### Exceptions and alternate paths to resolve
 - User declines registration after browsing.
@@ -99,9 +122,8 @@ Public supplier profile, published product listing, account identity, buyer orga
 Evidence should show the public/private boundary, organisation membership decision, active-context selection and RFQ ownership. Journey completion for this flow means an authorised buyer has created or submitted an RFQ under the correct buyer organisation; it does not mean a supplier has accepted it or a trade has been agreed.
 
 ### Open questions
-- Is account registration required to save suppliers/products, or only to create an RFQs?
 - What is the minimum buyer-organisation profile required before RFQ creation?
-- Who may create an organisation, invite members, approve join requests and remove members?
+- Is buyer organisation creation open to every registered user, or should eligibility/duplicate checks apply before creation?
 - Are saved lists in MVP or a Should-have item?
 - Which supplier review fields and dates are safe and meaningful to disclose publicly?
 - What happens to existing RFQs if a supplier is suspended or a listing is unpublished?
@@ -463,7 +485,7 @@ For each journey, record:
 
 | Journey | Review status | Amendments / decision reference |
 |---|---|---|
-| J-01 Visitor-to-buyer | Awaiting detailed walkthrough | |
+| J-01 Visitor-to-buyer | In progress — buyer membership rule approved 13 Dec 2026; remaining walkthrough questions open | D-037 |
 | J-02 Supplier onboarding/publication | Awaiting detailed walkthrough | |
 | J-03 RFQ and quotation | Awaiting detailed walkthrough | |
 | J-04 Demonstration/trade coordination | Awaiting detailed walkthrough | |

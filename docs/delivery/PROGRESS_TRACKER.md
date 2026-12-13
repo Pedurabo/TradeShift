@@ -273,3 +273,22 @@ Evidence:
 - Replaced the competing legacy roadmap with one operative six-month plan containing weekly work packages, dates, deliverables and G1–G6 acceptance criteria.
 - Month 1 remains not started; G1 remains not passed. Weekly scheduling is not evidence of completed work.
 - No application code, dependency stack, database, hosting provider, paid service or production deployment was selected or changed.
+
+
+### 13 December 2026 — J-01 walkthrough: buyer organisation membership decision
+
+- Product owner approved the buyer-organisation membership rule for J-01.
+- A user who creates a buyer organisation becomes its initial Buyer owner/admin.
+- Joining an existing buyer organisation requires an invitation or approval of a join request by an existing authorised Buyer owner/admin; registration alone grants no existing-organisation membership.
+- Buyer owner/admin users may invite, approve and remove members within their organisation. Membership creation, invitation, approval and removal must be audited.
+- Recorded as decision D-037 and incorporated into `docs/product/WEEK_1_JOURNEY_WALKTHROUGHS.md`.
+- J-01 remains in progress: the decision closes the membership-authority question as presented, but other J-01 open questions and exception paths still require review. No Week 1 deliverable or Month 1 gate is declared complete.
+- No technology/provider, detailed identity or permission implementation, budget, legal position, application code or deployment was authorised.
+
+### 13 December 2026 — J-01 public discovery and registration boundary approved
+
+- Product owner approved the public discovery and registration boundary: public supplier profiles and published products are browsable without an account; an account is required to save suppliers/products; creating or submitting an RFQ requires an account and approved buyer-organisation membership; public visitors cannot access private buyer or supplier information.
+- Recorded as decision D-038 and incorporated into the J-01 walkthrough.
+- The account/registration boundary question is closed. Minimum buyer-organisation profile requirements, saved-list MVP priority, eligibility/duplicate checks, public supplier review disclosures and remaining exception/abuse controls remain open.
+- J-01 remains in progress. No Week 1 deliverable or Month 1 gate is marked complete.
+- This is a business-rule decision only; no identity provider, technical implementation, detailed permission model, budget, legal position, application code or deployment is authorised.
