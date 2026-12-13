@@ -512,3 +512,10 @@ Evidence:
 - Security and relevant operational/privacy/legal review remain required before technical permission design and implementation. Commercial submission/award thresholds, dual-approval controls, emergency access and detailed content-access rules remain open for separate decisions.
 - PR #28 merged the review paper; this follow-up records D-049 and reconciles the decision/worklist/tracker status.
 - Next decision review: W1-OD-003, object ownership and tenant isolation.
+
+### 14 December 2026 — W1-OD-003 review preparation
+- Prepared `WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md` with a proposed mixed ownership model: organisation-owned private business records by default, explicitly user-owned personal records, and separately assigned case/purpose-scoped staff access.
+- The review defines a proposed ownership catalogue for J-01–J-06, cross-tenant access invariants, alternatives, product-owner questions and required security/privacy/domain evidence.
+- Linked the review from the P0 decision brief and open decision worklist. W1-OD-003 is **in review**, not approved; no D-ID has been assigned.
+- Security, domain/operations and privacy/legal reviews remain pending/required. No technical schema, provider, implementation, customer-data processing or deployment is authorised by this paper.
+- Next action: product-owner disposition of the six questions, then specialist review and corresponding decision-record update only if explicitly approved.
