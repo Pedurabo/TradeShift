@@ -285,3 +285,60 @@ model AuditEvent {
 12. Test cross-tenant isolation, migrations and restore procedures.
 
 Never use floating-point types for money. Price changes must not rewrite historical transactions or existing contract terms. A payment provider callback must be verified server-to-server before changing subscription state.
+ 
+
+## Global Trade conceptual data additions
+
+These are domain-level requirements, not a complete Prisma schema. Model names, relations, indexes, enums and referential actions must be reviewed against the pinned Prisma version before migrations are created.
+
+### Supplier and verification
+- SupplierProfile: organisationId, declaredSupplierType, publicProfile fields, onboardingStatus.
+- SupplierEvidence: supplierProfileId, evidenceType, restricted object reference, submittedAt, reviewState, retentionClass.
+- VerificationReview: supplierProfileId, reviewerId, decision, scope, checkedAt, expiresAt, rationale and evidence references.
+- VerificationCheck: reviewId, checkType, outcome, performedAt, source/method and limitations.
+- SupplierStatusHistory: previous/new status, actor and timestamp.
+
+### Catalogue and discovery
+- ProductCategory: parentId, code, name, active.
+- ProductListing: supplierOrganisationId, categoryId, status, title, description, originCountry, supplierTypeSnapshot, MOQ, priceBasis, currency, leadTime and publication timestamps.
+- ProductAttribute: listingId, attributeKey, typed/normalised value and unit.
+- ProductMedia: listingId, restricted storage key, media type, moderation status and display order.
+- SavedSupplier / SavedProduct: buyerOrganisationId and target reference with tenant-scoped uniqueness.
+- ListingModeration: listingId, reviewer, decision, reason and audit timestamps.
+
+### RFQ and quotation
+- RFQ: buyerOrganisationId, creatorId, destination, deadline, status and visibility.
+- RFQLine: RFQ product/specification, quantity and unit.
+- RFQInvitation: RFQId, supplierOrganisationId, invitation status and timestamps.
+- Quotation: RFQId, supplierOrganisationId, current version pointer and status.
+- QuotationVersion: version number, currency, unit/total amounts, MOQ, validity, lead time, shipping basis, Incoterms where applicable, exclusions and immutable terms snapshot.
+- QuotationMessage / Conversation: participant organisation context and access policy.
+- BuyerDecision: buyer organisation, selected quotation version or decision reason, actor and timestamp.
+
+### Orders and trade operations
+- PurchaseOrder: buyerOrganisationId, supplierOrganisationId, selectedQuotationVersionId, status and terms snapshot.
+- PurchaseOrderLine: product/specification snapshot, quantity, unit price and currency.
+- TradeMilestone: purchaseOrderId, milestoneType, status, expectedAt, occurredAt and source.
+- TradeDocument: purchaseOrderId, uploader organisation, documentType, private storage key, access scope, scan status and retention metadata.
+- TradeSupportCase: reporter, parties, category, priority, status, assigned staff and resolution.
+
+### Live commerce
+- LiveEvent: supplierOrganisationId, hostUserId, status, scheduled start/end, providerKey, providerEventId, access policy, consent state and replay policy.
+- LiveEventProduct: eventId and listingId.
+- LiveEventModeration: eventId, actor, action, reason and timestamp.
+- LiveChatMessage: eventId, sender organisation/user, content, moderation state and timestamps.
+- ProviderWebhookEvent: providerKey, externalEventId unique, signature verification outcome, payload reference and processing state for idempotency.
+
+### Required data invariants
+1. Every private RFQ, quotation, conversation, purchase order and document has explicit buyer/supplier organisation relationships and policy checks.
+2. A quotation version is immutable after submission; edits create a new version.
+3. Purchase orders snapshot selected quote terms so later quote edits cannot rewrite historical records.
+4. Public supplier verification displays only reviewed status metadata; evidence files remain restricted.
+5. A product listing is publicly visible only after publication/moderation state permits it.
+6. A live event can only link products owned by the host supplier organisation and already published.
+7. Provider webhook external IDs are unique and processing is idempotent.
+8. Monetary values use integer minor units plus ISO currency; never floating-point.
+9. Indicative FX rates store source and timestamp and are not treated as executable prices.
+10. Every sensitive state transition records actor, organisation context and timestamp.
+
+Do not create migrations until the domain model, access rules, retention, legal requirements and Prisma-version compatibility are reviewed.
