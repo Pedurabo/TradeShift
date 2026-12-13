@@ -329,3 +329,12 @@ passed for the tracked files visible to the current checkout.
 A successful validator run must not be described as a complete security
 audit, complete Markdown/YAML validation, or completion of application
 CI/CD.
+
+
+## AI/ML delivery, automation and operational engineering
+
+The [AI-Assisted Engineering, Batch Delivery and MLOps Playbook](../engineering/AI_ASSISTED_ENGINEERING_AND_MLOPS.md) extends this strategy across dependency-aware batch scheduling, deterministic automation, AI evaluation, model/data lineage, MLOps, observability, SRE, DevSecOps and FinOps. Apply its phases without selecting unapproved frameworks or providers.
+
+For AI/ML changes, CI should eventually validate prompt/configuration schemas, run versioned evaluation and regression datasets, check retrieval/citation correctness, test tenant isolation and prompt-injection resistance, and publish non-sensitive evaluation summaries. Model or prompt changes must be traceable to code, model/provider version, dataset/evaluation version and approval. A material evaluation regression blocks release. Consequential model actions require explicit human review and deterministic policy checks.
+
+Automation must be idempotent, least-privilege, observable, retry-safe and branch/PR based. Infrastructure-as-Code, artifact signing, SBOM/provenance, environment promotion, deployment automation, model registries and monitoring are phased capabilities; they are not claimed as implemented until real configuration and execution evidence exists. Production deployment remains disabled and separately authorised.
