@@ -51,6 +51,7 @@ All divisions belong to one application and codebase, with shared identity, orga
 
 ### Engineering and DevOps
 - [Engineering standards](docs/engineering/ENGINEERING_STANDARDS.md)
+- [AI-assisted engineering, batch delivery and MLOps playbook](docs/engineering/AI_ASSISTED_ENGINEERING_AND_MLOPS.md)
 - [CI/CD strategy and implementation plan](docs/devops/CI_CD_STRATEGY.md)
 
 ### Delivery and governance
