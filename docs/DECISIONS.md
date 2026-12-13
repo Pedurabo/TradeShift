@@ -113,9 +113,9 @@ Month 1 (foundation and validation) is the next scheduled stage and begins 14 De
 
 
 
-### J-01 buyer organisation membership — 13 December 2026
+### J-01 buyer organisation membership and registration boundary — 13 December 2026
 
-| D-037 | Area | Decision |
+| ID | Area | Decision |
 |---|---|---|
 | D-037 | Buyer organisation membership | A user who creates a buyer organisation becomes its initial Buyer owner/admin. A user joining an existing buyer organisation must be invited or have a join request approved by an existing authorised Buyer owner/admin. Registration alone does not grant membership. Buyer owner/admin users may invite, approve and remove members within their organisation. Membership invitations, approvals, creation and removals are auditable. This is a business-rule decision; it does not select an identity provider, account recovery/MFA design, technical implementation or final permission matrix. |
 | D-038 | J-01 public discovery and registration boundary | Visitors may browse public supplier profiles and published products without an account. An account is required to save suppliers/products to a personal shortlist. Creating or submitting an RFQ requires an account and approved membership in the relevant buyer organisation. Public visitors cannot access private buyer or supplier information. This does not define minimum buyer-organisation profile fields, saved-list MVP priority, identity provider or technical implementation. |
