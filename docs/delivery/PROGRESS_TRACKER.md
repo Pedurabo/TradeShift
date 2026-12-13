@@ -25,17 +25,17 @@
 - **Current gate:** G0/G1 not passed.
 
 ## Active workstream — Engineering standards and CI/CD
-**Status:** In progress as a planning/design priority; no workflow implemented or executed yet.
+**Status:** In progress; repository-bootstrap CI is implemented and remotely verified. Full application CI/CD remains incomplete.
 
 | Work item | Status | Required evidence |
 |---|---|---|
 | Freeze application feature development | Complete | Product-owner instruction; D-030 |
 | Inspect existing GitHub Actions configuration | Complete | Current main root inspection found no .github directory/workflows |
-| Define engineering standards and branch/PR policy | Draft documented; review/configuration pending | `docs/engineering/ENGINEERING_STANDARDS.md`; branch protection and reviewer controls still need approval/configuration and verification |
+| Define engineering standards and branch/PR policy | Standards documented; branch protection verified | `docs/engineering/ENGINEERING_STANDARDS.md`; main branch protection independently verified through GitHub CLI |
 | Define CI/CD architecture, quality gates and release controls | Draft documented; review pending | `docs/devops/CI_CD_STRATEGY.md`; no provider or production deployment selected |
-| Implement repository-bootstrap pull-request CI | Implemented; positive and negative PR runs evidenced; merge pending | PR #1 run 49126882550 succeeded; isolated negative-test PR #2 run 49126951547 failed at the repository validator as expected and was closed unmerged |
+| Implement repository-bootstrap pull-request CI | Implemented; local and remote validation passed; PR review/merge pending | 22 unit tests passed; repository validation passed; GitHub Actions run 49131173091 succeeded against commit 42e242b6ab0431be5daba688b42a8e441ef18bb3 |
 | Implement Android, browser and backend build/test matrix | Blocked pending architecture and application scaffolds | Approved stack decisions and real component build/test commands |
-| Configure and verify GitHub branch protection/required checks | Not started | GitHub settings evidence; do not assume protections are enabled |
+| Configure and verify GitHub branch protection/required checks | Configured and independently verified | Strict required checks; `Repository validation`; administrator enforcement; force pushes and branch deletion disabled |
 | Define artifact, staging and production approval controls | Strategy documented; implementation not started | Approved release strategy; protected environments and no production deployment |
 
 ## Month 1 — Validate, design and establish foundations
@@ -181,7 +181,7 @@ Evidence:
 - CI run: https://github.com/Pedurabo/TradeShift/actions/runs/49128912966
 - Pull request: https://github.com/Pedurabo/TradeShift/pull/1
 
-### 13 December 2026 — Expanded repository validator hardening (local verification)
+### 13 December 2026 — Expanded repository validator hardening (local and remote verification)
 
 - Expanded the repository validator's regression suite from 12 to 22 tests.
 - Markdown link extraction now handles nested parentheses and angle-bracket destinations and excludes image destinations.
@@ -190,6 +190,6 @@ Evidence:
 - Local unit tests: 22 passed.
 - Full repository validation passed: 17 Markdown files, 1 workflow file and 20 tracked files inspected.
 - `git diff --check` passed. Windows LF-to-CRLF conversion warnings were informational.
-- These are local results only. The changes have not yet been committed or pushed, and no GitHub Actions result exists for this revised implementation.
+- Commit `42e242b6ab0431be5daba688b42a8e441ef18bb3` was pushed to `ci/repository-bootstrap` and verified as PR #1 head. GitHub Actions run `49131173091` completed successfully against that exact commit.
 - The workflow permission and Markdown checks remain lightweight pattern-based checks, not full YAML or Markdown parsers. Secret detection is a limited pattern scan, not comprehensive secret scanning.
-- PR #1 remains open and unmerged. No roadmap milestone or gate is marked complete. Application feature development remains frozen.
+- Required PR check `Repository CI/Repository validation` passed. PR #1 remains open and unmerged. No roadmap milestone or gate is marked complete. Application feature development remains frozen.

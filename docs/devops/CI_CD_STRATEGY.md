@@ -211,7 +211,7 @@ Evidence:
 - https://github.com/Pedurabo/TradeShift/actions/runs/49128912966
 - https://github.com/Pedurabo/TradeShift/pull/1
 
-### 13 December 2026 — Expanded validator hardening (local evidence; remote CI pending)
+### 13 December 2026 — Expanded validator hardening (local and remote verification)
 
 The repository validator and its tests have been expanded on `ci/repository-bootstrap`.
 
@@ -236,7 +236,10 @@ Validation boundaries:
 - Secret detection uses selected patterns and size limits. It is not a substitute for a dedicated secret-scanning service.
 - Binary detection is based on a NUL-byte check and is not a comprehensive file-type classifier.
 
-Remote status:
-- These changes remain local and uncommitted at this entry. A fresh GitHub Actions run against the revised implementation is still required.
-- PR #1 remains open and unmerged. Do not treat local validation as remote CI evidence.
-- This work does not complete full application CI/CD, Month 1 or G1. Application feature development remains frozen pending the approved DevOps/CI-CD workstream review.
+Remote verification:
+- Commit `42e242b6ab0431be5daba688b42a8e441ef18bb3` was pushed to `ci/repository-bootstrap` and verified as PR #1 head.
+- GitHub Actions run `49131173091` completed successfully against that exact commit.
+- The required PR check `Repository CI/Repository validation` passed.
+- PR #1 remains open and unmerged; no merge was performed.
+- Main branch protection was independently verified: strict required status checks, `Repository validation`, and administrator enforcement enabled; force pushes and branch deletion disabled.
+- This verifies the repository-bootstrap validation workflow only. It does not complete full application CI/CD, operational readiness, Month 1 or G1. Application feature development remains frozen.
