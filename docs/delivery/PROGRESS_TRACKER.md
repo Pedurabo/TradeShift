@@ -458,3 +458,15 @@ Evidence:
 - No acceptance tests were executed, no technical/provider selection or paid provisioning occurred, and no implementation, customer commitment or deployment is claimed.
 - Week 1 begins 14 December 2026; Month 1 remains not started and G1 has not passed.
 - Local `main` synchronisation remains unverified; the preservation stash remains untouched.
+
+
+## Current-state reconciliation — 13 December 2026 (P1 decision preparation)
+
+- PR #23 merged P0 decision briefs W1-OD-001–010. GitHub `main` is verified at `113ae32ec99cfa5de8cd1de00ba416c8e69775de`.
+- PR #23 PR-head Repository validation passed (run `49160834124`, job `151229083221`). No separate post-merge push workflow run for the PR #23 merge SHA was returned at this review.
+- Prepared `WEEK_1_P1_DECISION_BRIEFS.md` for W1-OD-011–023, covering RFQ/quotation rules, Tradeshift Live, PO/milestone semantics, managed services, operations, notifications, data lifecycle and incident handling.
+- Linked the P1 briefs from the open decision worklist and consolidated Week 1 review package.
+- All P0/P1 briefs remain recommendations. No new Decision Register decisions, named appointments, legal/financial/security determinations or provider selections have been made.
+- No acceptance tests were executed, no implementation or paid provisioning occurred, and no customer commitment or production deployment is claimed.
+- Week 1 begins 14 December 2026; Month 1 remains not started and G1 has not passed.
+- Local `main` synchronisation remains unverified; the preservation stash remains untouched.
