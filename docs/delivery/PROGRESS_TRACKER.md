@@ -31,10 +31,12 @@
 |---|---|---|
 | Freeze application feature development | Complete | Product-owner instruction; D-030 |
 | Inspect existing GitHub Actions configuration | Complete | Current main root inspection found no .github directory/workflows |
-| Define engineering standards and branch/PR policy | Not started | Approved engineering standards document |
-| Design GitHub Actions CI for Android, browser and backend components | Not started | Architecture-aligned workflow design and job matrix |
-| Implement pull-request CI and quality/security gates | Not started | Committed workflow and successful representative run |
-| Define artifact, release, staging and production approval controls | Not started | Approved release strategy; no production deployment |
+| Define engineering standards and branch/PR policy | Draft documented; review/configuration pending | `docs/engineering/ENGINEERING_STANDARDS.md`; branch protection and reviewer controls still need approval/configuration and verification |
+| Define CI/CD architecture, quality gates and release controls | Draft documented; review pending | `docs/devops/CI_CD_STRATEGY.md`; no provider or production deployment selected |
+| Implement repository-bootstrap pull-request CI | Not started | Committed workflow, successful representative PR run and negative/failing-check evidence |
+| Implement Android, browser and backend build/test matrix | Blocked pending architecture and application scaffolds | Approved stack decisions and real component build/test commands |
+| Configure and verify GitHub branch protection/required checks | Not started | GitHub settings evidence; do not assume protections are enabled |
+| Define artifact, staging and production approval controls | Strategy documented; implementation not started | Approved release strategy; protected environments and no production deployment |
 
 ## Month 1 — Validate, design and establish foundations
 **Dates:** 14 December 2026 – 13 January 2027  
@@ -106,3 +108,13 @@ All of the following are required:
 - Android Studio 2026.2.3.6 and its bundled OpenJDK 25.0.4.1 were verified; Android SDK and ADB are present. Local Git trust was configured for the exact project directory; the local status showed an untracked .idea/ directory, which is local IDE metadata and must not be committed by default.
 - CI/CD design and implementation are now the active workstream. Application features, paid infrastructure and production deployment remain frozen.
 - No CI workflow has yet been implemented or run. No milestone or gate is marked complete.
+
+
+### 13 December 2026 — Engineering and CI/CD baseline documents created
+- Re-reviewed the Vision Board and current six-month Roadmap before continuing the DevOps-first workstream.
+- Added `docs/engineering/ENGINEERING_STANDARDS.md` covering repository governance, branching, PR review, commit conventions, architecture boundaries, testing, security, data handling and release discipline.
+- Added `docs/devops/CI_CD_STRATEGY.md` defining PR validation, main-branch integration, artifact traceability, staged delivery controls and the implementation sequence.
+- Updated README documentation navigation and the active workstream table.
+- These documents are initial baselines for product-owner review; branch protection, required checks and CI workflows are not yet configured or operational.
+- The first executable workflow must validate the repository as it exists today. Android/browser/backend build jobs remain pending approved architecture and actual application scaffolds.
+- No production deployment, paid provisioning, application feature implementation or milestone completion is claimed.
