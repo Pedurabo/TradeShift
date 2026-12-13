@@ -16,13 +16,25 @@
 
 ## Current project state
 
-- **Overall:** Planning baseline; implementation has not yet started.
+- **Overall:** Planning baseline; application feature development is frozen by D-030. DevOps/CI-CD foundation is the active first workstream.
 - **Current stage:** Pre-start handover into Month 1. The formal Month 1 window begins 14 December 2026.
 - **Development workflow:** Android Studio primary IDE; Kotlin and Jetpack Compose for the Android direction; PowerShell for local scripts and execution.
 - **Architecture decisions still open:** backend framework, persistence/data-access approach and hosting. The six-month release includes Android and the browser-based public, buyer, supplier, staff and admin experiences required by the roadmap (Decision D-029).
 - **Superseded direction:** Do not implement the earlier Next.js/React/TypeScript/Prisma proposal by default.
 - **Milestones completed:** None.
 - **Current gate:** G0/G1 not passed.
+
+## Active workstream — Engineering standards and CI/CD
+**Status:** In progress as a planning/design priority; no workflow implemented or executed yet.
+
+| Work item | Status | Required evidence |
+|---|---|---|
+| Freeze application feature development | Complete | Product-owner instruction; D-030 |
+| Inspect existing GitHub Actions configuration | Complete | Current main root inspection found no .github directory/workflows |
+| Define engineering standards and branch/PR policy | Not started | Approved engineering standards document |
+| Design GitHub Actions CI for Android, browser and backend components | Not started | Architecture-aligned workflow design and job matrix |
+| Implement pull-request CI and quality/security gates | Not started | Committed workflow and successful representative run |
+| Define artifact, release, staging and production approval controls | Not started | Approved release strategy; no production deployment |
 
 ## Month 1 — Validate, design and establish foundations
 **Dates:** 14 December 2026 – 13 January 2027  
@@ -85,3 +97,12 @@ All of the following are required:
 | 13 Dec 2026 | Initial progress tracker created; Month 1 correctly recorded as not started and G1 as not passed | This commit and Decision Register D-024–D-028 |
 | 13 Dec 2026 | README aligned with Android development direction and unresolved architecture decisions | README commit |
 | 13 Dec 2026 | Confirmed Android plus browser client surfaces from the existing Month 2 roadmap; recorded D-029 | Decision Register commit |
+
+
+### 13 December 2026 — Application development frozen; DevOps/CI-CD prioritised
+- Product owner directed that application feature development be frozen while software-engineering practices and the CI/CD pipeline are established.
+- Recorded D-030 through D-033: application freeze, DevOps-first integration, GitHub Actions as proposed orchestration, and mandatory quality/security gates.
+- Repository inspection found no .github directory or existing GitHub Actions workflow at the current main revision. The repository root currently contains README.md and docs/.
+- Android Studio 2026.2.3.6 and its bundled OpenJDK 25.0.4.1 were verified; Android SDK and ADB are present. Local Git trust was configured for the exact project directory; the local status showed an untracked .idea/ directory, which is local IDE metadata and must not be committed by default.
+- CI/CD design and implementation are now the active workstream. Application features, paid infrastructure and production deployment remain frozen.
+- No CI workflow has yet been implemented or run. No milestone or gate is marked complete.
