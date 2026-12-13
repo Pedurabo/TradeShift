@@ -1,0 +1,208 @@
+# Week 1 — P1 journey and operating-policy decision briefs
+
+**Status:** Recommendation papers for product-owner and operational review; no decisions are approved by this document.  
+**Prepared:** 13 December 2026.  
+**Related worklist:** `WEEK_1_OPEN_DECISION_WORKLIST.md` W1-OD-011–W1-OD-023.
+
+Recommendations below are proposed defaults to make review concrete. They must be accepted, amended, rejected or deferred explicitly. No provider, legal term, price, service level or technical implementation is selected by this document.
+
+## W1-OD-011 — RFQ visibility and supplier access
+
+**Question:** Who can discover and respond to an RFQ?
+
+**Recommended default:** Use invitation-only RFQs for the first controlled pilot. A buyer chooses suppliers from the public catalogue and explicitly invites them; only invited, eligible supplier organisations can access the RFQ and submit a quotation. Keep public supplier discovery separate from private RFQ content. Do not launch an open discovery-pool RFQ until abuse, eligibility, confidentiality and moderation controls have been evidenced.
+
+**Alternatives:** Invitation-only; curated staff-assisted supplier pool; controlled discovery pool with eligibility checks.
+
+**Rationale:** This reduces leakage of buyer commercial requirements and limits the initial operational surface while still supporting global supplier discovery.
+
+**Evidence/approval:** Buyer and supplier interviews; pilot supplier availability; threat/privacy review; approved invitation and expiry rules.
+
+**Blocks:** J-03 access rules, invitation flow and supplier privacy tests.
+
+## W1-OD-012 — RFQ fields, attachments and lifecycle
+
+**Question:** What must an RFQ contain, and how can it change after issue?
+
+**Recommended default:** Collect only fields needed to identify the product/service requirement, quantity/unit, destination/country, requested dates, specifications, permitted attachments and response deadline. Require buyer review before issue. Treat the issued RFQ as a versioned record; material changes create a new version and notify invited suppliers. Keep drafts private. Define explicit close, withdraw and expiry actions; never silently alter an issued RFQ.
+
+**Alternatives:** Minimal free-text RFQ; structured category-specific RFQs; structured core with optional category-specific fields.
+
+**Rationale:** Structured minimum data improves quotation comparability without forcing every category into the same detailed form.
+
+**Evidence/approval:** Pilot-category field matrix; privacy/file review; buyer/supplier usability review; approved attachment limits and retention policy.
+
+**Blocks:** J-03 submission, revision, withdrawal, attachment and notification tests.
+
+## W1-OD-013 — Quotation revisions, clarifications and comparison
+
+**Question:** How are supplier quotes revised and compared, and how does a buyer record an award/no-award?
+
+**Recommended default:**
+- Preserve each supplier quotation as an immutable version with explicit submit, revise and withdraw actions.
+- Keep supplier-private working drafts inaccessible to the buyer until submitted; submitted quotations visible only to the buyer organisation and relevant authorised supplier.
+- Clarifications have an explicit audience: buyer-to-one-supplier private clarification or buyer-to-all-invited-suppliers shared clarification. Never silently disclose a supplier's response to competitors.
+- Each quote states currency, unit, quantity basis, validity and assumptions. Do not imply live FX conversion or price normalisation unless separately approved and evidenced.
+- Provide side-by-side factual comparison of submitted fields; do not automatically rank suppliers or generate a binding recommendation in the pilot.
+- Buyer records explicit selected, partially selected, no-award or cancelled outcome with rationale where required. Split awards require explicit line/scope allocation.
+
+**Alternatives:** free-form quote exchange; structured comparison with manual decision; automated scoring/ranking after validation.
+
+**Rationale:** Preserves quote integrity and buyer accountability while avoiding false precision in cross-currency or non-comparable offers.
+
+**Evidence/approval:** Sample quotes across pilot categories; buyer/supplier review; finance/legal review of currency and quotation wording; decision authority rules.
+
+**Blocks:** J-03 clarification, comparison, selection and audit acceptance.
+
+## W1-OD-014 — Tradeshift Live event governance
+
+**Question:** Who may propose, approve, host and moderate a demonstration?
+
+**Recommended default:** Require a supplier proposal linked to an approved supplier/product listing and, where relevant, an RFQ. A designated Tradeshift event owner approves audience, schedule and scope; a moderator is assigned separately from the supplier presenter. Limit attendance to explicitly eligible/invited participants for the pilot. Define conduct, prohibited content, reporting and escalation before enabling events. Do not promise recording, replay, attendance verification or service availability until separately approved.
+
+**Alternatives:** supplier self-scheduling; staff-approved events; fully staff-managed events.
+
+**Rationale:** A controlled pilot needs accountable event ownership and a clear boundary between supplier presentation and platform endorsement.
+
+**Evidence/approval:** Event operating playbook; audience/privacy rules; moderation escalation plan; provider capability evaluation (without provider selection).
+
+**Blocks:** J-04 event lifecycle, audience and moderation tests.
+
+## W1-OD-015 — Recording, consent and replay
+
+**Question:** When may a live session be recorded or replayed?
+
+**Recommended default:** Keep recording off by default. Do not enable recording or replay until a qualified privacy/legal review approves purpose, notice, consent, participant rights, storage location, access controls, retention/deletion and cross-border processing. If later approved, require affirmative consent before recording starts, visible recording state, a documented refusal/withdrawal path and restricted replay access. A session must remain usable without recording.
+
+**Alternatives:** no recording in MVP; optional recording with explicit consent and controls; recording enabled by default (not recommended).
+
+**Rationale:** Recording introduces additional personal and commercially sensitive data risks and is not necessary to prove the core live-demonstration journey.
+
+**Evidence/approval:** Written privacy/legal approval, consent UX review, data-flow and retention design, access tests.
+
+**Blocks:** Recording/replay functionality and related J-04 acceptance scenarios. The default-off rule can be tested without selecting a video provider.
+
+## W1-OD-016 — Purchase-order snapshot and trade milestones
+
+**Question:** What does a PO snapshot prove, and how are trade milestones represented?
+
+**Recommended default:** Treat a PO snapshot as a time-stamped reference to information supplied or confirmed by an authorised participant, linked to the relevant RFQ/quotation and exact version. Store source, submitter, date and change history. It is not proof of payment, escrow, legal contract formation, shipment, customs clearance or supplier fulfilment. Milestones are explicitly labelled as reported, evidence-submitted, reviewed or disputed; do not mark externally verified without a defined evidence source and authorised reviewer.
+
+**Alternatives:** attachment-only PO reference; structured snapshot plus attachment; integrated ERP purchase order after separate integration approval.
+
+**Rationale:** Maintains traceability without implying legal or financial guarantees that are outside the MVP.
+
+**Evidence/approval:** Trade-operations examples; buyer/supplier review; legal/finance review of wording; milestone evidence matrix.
+
+**Blocks:** J-04 trade-record and milestone acceptance.
+
+## W1-OD-017 — Business Hub managed-service catalogue and capacity
+
+**Question:** Which services can customers request and what must be true before Tradeshift accepts delivery?
+
+**Recommended default:** Start with a short, explicitly approved catalogue of services that the in-house team can evidence it has the skills and capacity to deliver. Each service has an outcome description, scope boundaries, exclusions, required customer inputs, deliverable examples and an internal capacity owner. Requests outside catalogue or capacity are clarified, declined or referred for later review; do not imply an external provider marketplace. Keep software subscription entitlements separate from service purchases.
+
+**Alternatives:** small curated catalogue; broad catalogue with manual scoping; bespoke services only.
+
+**Rationale:** Prevents overpromising while validating demand and operational delivery capacity.
+
+**Evidence/approval:** Service catalogue, delivery capability/capacity assessment, customer discovery, costing and product-owner approval.
+
+**Blocks:** J-05 quote scoping, project initiation and real service offers.
+
+## W1-OD-018 — Service quotation and commercial authority
+
+**Question:** What commercial details and approvals govern separately purchased services?
+
+**Recommended default:** Require a versioned written quotation with scope, deliverables, acceptance criteria, assumptions, exclusions, customer responsibilities, price, stated currency, tax treatment as reviewed by finance/tax advisers, validity, schedule assumptions and cancellation/change terms approved by counsel. Only a customer user with an explicitly approved commercial-approver role may accept. The USD 200/year software subscription planning minimum does not establish a minimum service price. Do not enable payment collection or imply payment-provider support without separate approval.
+
+**Alternatives:** manual quotation outside platform; platform-generated quotation reviewed by staff; automated pricing (not recommended until service costing is validated).
+
+**Rationale:** Separates software subscription from services and ensures quotes reflect actual scope/cost rather than an arbitrary subscription floor.
+
+**Evidence/approval:** Cost model, finance/tax review, legal review, delegation-of-authority matrix and customer usability review.
+
+**Blocks:** J-05 quotation acceptance, payment prerequisites and customer commitments.
+
+## W1-OD-019 — Service scope changes, deliverable acceptance and closure
+
+**Question:** How are changes, reviews, disputes and closure handled?
+
+**Recommended default:** Use explicit change requests for material scope, price, timing or deliverable changes. Preserve the original accepted scope and quotation. Obtain required customer and Tradeshift approvals before treating changed work as agreed. Deliverables are versioned; only an authorised customer reviewer records acceptance or requests changes. Do not use deemed acceptance unless qualified legal review and explicit product-owner approval establish it. Closure records actual outcome and unresolved items; it does not imply payment or legal discharge.
+
+**Alternatives:** informal change by email; formal change request and re-approval; change orders only above defined thresholds.
+
+**Rationale:** Protects both parties from silent scope creep and false completion claims.
+
+**Evidence/approval:** Service delivery playbook, customer approver matrix, legal review, sample change/deliverable lifecycle and audit mapping.
+
+**Blocks:** J-05 project/deliverable acceptance and service closure.
+
+## W1-OD-020 — Staff queues, assignment and escalation coverage
+
+**Question:** How does operational work reach an authorised person and what response promises can be made?
+
+**Recommended default:** Establish separate queues for onboarding review, listing moderation, customer/trade support, Business Hub delivery and security/privacy escalation. Assign by approved role and case scope; record assignment/reassignment reason and access change. Define priority and escalation criteria. Do not publish response-time SLAs until staffing, operating hours, holiday coverage and escalation capacity are validated. Unassigned/high-risk cases should be visible to a designated queue owner.
+
+**Alternatives:** one shared operations queue; separate functional queues; hybrid shared intake with controlled specialist queues.
+
+**Rationale:** Separates duties and makes operational ownership measurable without promising unsupported service levels.
+
+**Evidence/approval:** Staffing rota/capacity, queue ownership, case taxonomy, escalation map and dry-run exercise.
+
+**Blocks:** J-02/J-04/J-05/J-06 operational acceptance and pilot support readiness.
+
+## W1-OD-021 — Notifications and retry behaviour
+
+**Question:** Which events notify whom, and how do failures/retries behave?
+
+**Recommended default:** Use an event-to-recipient matrix. Re-check recipient organisation membership and object access at send time. Keep email/push content minimal; direct recipients to authenticated views for sensitive details. Never include private quote, evidence, message or support-case content in generic notifications. Use idempotent event identifiers and deduplication so retries do not create duplicate actions or contradictory notices. Record delivery outcome without treating delivery as proof that the recipient read or accepted the content.
+
+**Alternatives:** email-only; in-app plus email; in-app/email/push after preference and security review.
+
+**Rationale:** Notifications are a common cross-tenant leakage path and can amplify duplicate-submission ambiguity if not designed carefully.
+
+**Evidence/approval:** Event/recipient matrix, threat review, membership-change tests, retry/failure tests and privacy review.
+
+**Blocks:** all journey notifications and safe submission/retry acceptance.
+
+## W1-OD-022 — Data classification, collection and lifecycle
+
+**Question:** What information is collected, who can see it, where may it be processed and when is it deleted?
+
+**Recommended default:** Define a data inventory and classification before selecting storage or providers. Collect the minimum data needed for a declared workflow. Classify public, organisation-confidential, commercially sensitive, personal and restricted evidence data. For each class, specify purpose, owner, permitted roles, transfer/storage constraints, retention trigger, deletion/archival rule, backup treatment and legal-hold exception. Do not invent fixed retention periods before legal/privacy review. Cross-border processing requires explicit assessment and approval.
+
+**Alternatives:** data-class-first lifecycle; workflow-specific schedules; one broad retention policy (not recommended).
+
+**Rationale:** The product spans supplier identity/evidence, cross-border trade, commercial quotations and recorded events; one generic retention rule is inadequate.
+
+**Evidence/approval:** Data inventory, data-flow map, privacy impact review, legal retention advice, security architecture and vendor due diligence.
+
+**Blocks:** storage/upload/provider design, privacy readiness and real-data pilot.
+
+## W1-OD-023 — Incidents, complaints and evidence preservation
+
+**Question:** Who handles security incidents, privacy complaints, commercial disputes and urgent moderation issues?
+
+**Recommended default:** Establish one documented intake route with typed case categories and immediate escalation to the correct accountable owner. Define severity, acknowledgement/triage expectations, evidence-preservation authority, access restrictions, communications approval and closure criteria. Separate routine support from security/privacy/legal incident handling. Do not promise response times or external reporting obligations until counsel and operational owners approve the procedure. Preserve original records and record every authorised containment/correction action.
+
+**Alternatives:** separate dedicated incident channels; central intake with specialist routing; outsourced incident response after due diligence.
+
+**Rationale:** A single intake reduces missed reports, while specialist routing prevents support staff from making decisions outside their authority.
+
+**Evidence/approval:** Incident response playbook, on-call/coverage plan, legal/privacy escalation map, tabletop exercise and audit trail.
+
+**Blocks:** J-06 escalation readiness and controlled pilot operational acceptance.
+
+---
+
+## Review record
+
+| Worklist ID | Outcome | Decision owner | Specialist review | Date | Decision Register ID / evidence |
+|---|---|---|---|---|---|
+| W1-OD-011–013 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-014–016 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-017–019 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-020–023 | Open | Not recorded | Not recorded | — | — |
+
+**Acceptance boundary:** recommendations only. They do not amend D-001–D-047, set commercial/legal terms, appoint operational owners, select providers, authorise implementation or establish test success.
