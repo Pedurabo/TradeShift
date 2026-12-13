@@ -1,8 +1,8 @@
-# Week 1 — P0 decision briefs
+﻿# Week 1 â€” P0 decision briefs
 
 **Status:** Recommendation papers for product-owner review; no decisions are approved by this document.  
 **Prepared:** 13 December 2026.  
-**Related worklist:** `WEEK_1_OPEN_DECISION_WORKLIST.md` W1-OD-001–W1-OD-010.
+**Related worklist:** `WEEK_1_OPEN_DECISION_WORKLIST.md` W1-OD-001â€“W1-OD-010.
 
 ## How to read these briefs
 
@@ -10,7 +10,7 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 ---
 
-## W1-OD-001 — Decision accountability and approval ownership
+## W1-OD-001 â€” Decision accountability and approval ownership
 
 **Live review:** Under review in [WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md). No approval recorded yet.
 
@@ -33,11 +33,11 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Specialist review:** governance and company-secretarial advice as appropriate. No corporate appointment is inferred.
 
-## W1-OD-002 — Organisation roles and responsibility matrix
+## W1-OD-002 â€” Organisation roles and responsibility matrix
 
 **Live review:** Prepared in [WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md](WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md). Product-owner and specialist review pending.
 
-**Question:** Which organisation and staff roles can perform each consequential action across J-01–J-06?
+**Question:** Which organisation and staff roles can perform each consequential action across J-01â€“J-06?
 
 **Recommended default**
 - Keep buyer, supplier and staff identities/roles as distinct contexts; no role inheritance merely because an email address or person is shared.
@@ -53,9 +53,9 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Evidence required:** reviewed role/action matrix with actor, object, organisation scope, action, conditions, approval and audit event; specialist security review.
 
-**Blocks:** permission design, J-01–J-06 access tests and safe staff operations.
+**Blocks:** permission design, J-01â€“J-06 access tests and safe staff operations.
 
-## W1-OD-003 — Object ownership and tenant isolation
+## W1-OD-003 â€” Object ownership and tenant isolation
 
 **Live decision:** Approved by the product owner on 14 December 2026 as D-050. See [WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md](WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md). Specialist review and implementation evidence remain required.
 
@@ -79,7 +79,7 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Blocks:** architecture/domain contracts and all meaningful isolation acceptance tests.
 
-## W1-OD-004 — Pilot product categories and restricted-category boundaries
+## W1-OD-004 â€” Pilot product categories and restricted-category boundaries
 
 **Question:** Which categories are included in the first controlled pilot, and which goods/services require exclusion or enhanced review?
 
@@ -97,7 +97,7 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Blocks:** supplier recruitment scope, evidence standards and G1 category selection.
 
-## W1-OD-005 — Supplier onboarding evidence framework
+## W1-OD-005 â€” Supplier onboarding evidence framework
 
 **Question:** What evidence is required from suppliers and how is it reviewed, refreshed and scoped?
 
@@ -117,7 +117,7 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Blocks:** J-02 expected outcomes, supplier recruitment and public status claims.
 
-## W1-OD-006 — Supplier review outcomes and public wording
+## W1-OD-006 â€” Supplier review outcomes and public wording
 
 **Question:** Which supplier states exist, who can change them, and what may be said publicly?
 
@@ -137,7 +137,7 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Blocks:** J-02 acceptance, public supplier claims and suspension/unpublication testing.
 
-## W1-OD-007 — Listing and product moderation
+## W1-OD-007 â€” Listing and product moderation
 
 **Question:** What can be published, edited, restricted, unpublished or restored, and by whom?
 
@@ -157,7 +157,7 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Blocks:** public catalogue launch, J-02 publication tests and moderation operations.
 
-## W1-OD-008 — Staff role lifecycle and separation of duties
+## W1-OD-008 â€” Staff role lifecycle and separation of duties
 
 **Question:** Who grants staff privileges, how are conflicts handled, and how is access removed?
 
@@ -177,7 +177,7 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Blocks:** J-06 staff acceptance and safe support/review operations.
 
-## W1-OD-009 — Staff access to sensitive content
+## W1-OD-009 â€” Staff access to sensitive content
 
 **Question:** When may support or operational staff inspect private messages, quotations, supplier evidence or trade documents?
 
@@ -197,7 +197,7 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Blocks:** support operations, staff permission design and privacy/security acceptance.
 
-## W1-OD-010 — Audit event catalogue and evidence governance
+## W1-OD-010 â€” Audit event catalogue and evidence governance
 
 **Question:** Which events must be recorded, protected, reviewed and retained?
 
@@ -211,7 +211,7 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Alternatives:** event-specific logs only; central audit event model; central audit model plus separate security telemetry.
 
-**Why this default:** D-037–D-047 and all six journeys rely on demonstrable accountability; logs must be useful without becoming a secondary repository of sensitive documents.
+**Why this default:** D-037â€“D-047 and all six journeys rely on demonstrable accountability; logs must be useful without becoming a secondary repository of sensitive documents.
 
 **Evidence required:** event catalogue, sample event schema proposal, integrity/access design, retention approval, reviewer ownership and audit scenario mapping.
 
@@ -236,13 +236,14 @@ These items can be reviewed in parallel where appropriate, but downstream permis
 |---|---|---|---|---|---|
 | W1-OD-001 | Approved (D-048) | Product owner | Functional/specialist role holders to be assigned | 13 Dec 2026 | [Approved accountability review](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md) |
 | W1-OD-002 | Approved (D-049) | Product owner | Security and relevant operational/privacy review outstanding | 13 Dec 2026 | [Approved role responsibility review](WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md) |
-| W1-OD-003 | Open | Not recorded | Not recorded | — | — |
-| W1-OD-004 | Open | Not recorded | Not recorded | — | — |
-| W1-OD-005 | Open | Not recorded | Not recorded | — | — |
-| W1-OD-006 | Open | Not recorded | Not recorded | — | — |
-| W1-OD-007 | Open | Not recorded | Not recorded | — | — |
-| W1-OD-008 | Open | Not recorded | Not recorded | — | — |
-| W1-OD-009 | Open | Not recorded | Not recorded | — | — |
-| W1-OD-010 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-003 | Open | Not recorded | Not recorded | â€” | â€” |
+| W1-OD-004 | Open | Not recorded | Not recorded | â€” | â€” |
+| W1-OD-005 | Open | Not recorded | Not recorded | â€” | â€” |
+| W1-OD-006 | Open | Not recorded | Not recorded | â€” | â€” |
+| W1-OD-007 | Open | Not recorded | Not recorded | â€” | â€” |
+| W1-OD-008 | Open | Not recorded | Not recorded | â€” | â€” |
+| W1-OD-009 | Open | Not recorded | Not recorded | â€” | â€” |
+| W1-OD-010 | Open | Not recorded | Not recorded | â€” | â€” |
 
 **Acceptance boundary:** these recommendations are review aids only. W1-OD-001 and W1-OD-002 have been approved as D-048 and D-049 respectively. Other items remain open. Approval of D-049 does not appoint role holders, establish legal compliance, approve technical permission design, authorise implementation or demonstrate acceptance-test success.
+

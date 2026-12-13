@@ -528,3 +528,14 @@ Evidence:
 - D-050 is product policy only. Security, domain/operations and privacy/legal review, data-flow/trust-boundary evidence and negative cross-tenant test planning remain required before technical design and implementation. No implementation, customer-data processing or deployment is authorised.
 - PR #30 contains the review and decision-record reconciliation; Repository CI run `49164297722` passed for the review branch before the decision-record follow-up changes. Revalidation is required for the updated PR head before merge.
 - Next decision review: W1-OD-004, pilot product categories and restricted-category boundaries.
+
+## Week 1 decision review log — 14 December 2026
+
+| Work item | Status | Evidence / next action |
+|---|---|---|
+| W1-OD-001 | Approved as D-048 | Decision recorded and merged; specialist follow-up remains tracked. |
+| W1-OD-002 | Approved as D-049 | Responsibility matrix decision recorded and merged; specialist follow-up remains tracked. |
+| W1-OD-003 | Approved as D-050 | Ownership and tenant-isolation policy recorded and merged; specialist review and implementation evidence remain outstanding. |
+| W1-OD-004 | Review prepared; product-owner decision pending | Review paper prepared; candidate categories are not selected. Buyer/supplier evidence and qualified legal/compliance review remain required. |
+
+W1-OD-004 preparation does not authorise category opening, supplier recruitment commitments, listings, transactions or production changes. No formal Decision Register ID is assigned until explicit product-owner approval.
