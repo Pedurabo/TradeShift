@@ -2,11 +2,11 @@
 
 ## 1. Positioning
 
-**Tradeshift Uganda — Digital Business Growth Platform.**
+**Tradeshift Uganda — Business Growth Operations Platform and Managed-Services Partner.**
 
-Mission: make professional digital capabilities accessible to businesses of different sizes and provide one place to manage digital presence, marketing, customer acquisition, projects and growth.
+Mission: help SMEs and enterprises plan growth, commission work, manage leads, coordinate delivery and understand outcomes through one customer workspace supported by a professional in-house team.
 
-Do not position the business as only a social-media agency, design studio, web-development company or advertising agency. Position it as a connected platform supported by a professional delivery team.
+Do not position the business as only a social-media agency, design studio, web-development company or advertising agency. Nor should it claim to replace specialist platforms such as Meta Business Suite, Google Business Profile, HubSpot, Zoho or Canva. Position Tradeshift as the local operating layer that connects customer workflows and professional delivery across these tools.
 
 Brand and trademark use must not imply affiliation, endorsement or authorisation from another Tradeshift entity unless written permission exists.
 
@@ -21,7 +21,7 @@ External providers and a public marketplace are explicitly deferred. The initial
 
 ## 3. Target customers
 
-### SMEs — self-service first
+### SMEs — self-service with assisted onboarding
 - Simple onboarding and business profile.
 - Digital presence assessment and growth roadmap.
 - Annual software subscription.
@@ -29,9 +29,11 @@ External providers and a public marketplace are explicitly deferred. The initial
 - Marketing calendar and campaign tools.
 - Creative/service requests.
 - Basic analytics and reports.
-- Ability to purchase professional assistance.
+- Optional professional assistance and training.
 
-### Enterprise — managed-service first
+SMEs should be segmented by digital readiness. Some will need guided onboarding and done-for-you support rather than a complex self-service application from day one.
+
+### Enterprise — managed-service and governance first
 - Multiple brands, locations, departments and teams.
 - Custom roles, permissions and approval workflows.
 - Managed marketing programmes and projects.
@@ -43,16 +45,17 @@ The product is one application, but plans, entitlements, permissions and workflo
 
 ## 4. Product domains
 
-1. Marketing Hub — campaigns, content calendar, channel connections and performance.
-2. Creative Studio — brand kits, assets, creative requests, feedback and approvals.
-3. Web and Commerce — websites, landing pages, online stores and hosting services.
-4. CRM and Leads — contacts, enquiries, opportunities, activities and follow-ups.
-5. AI Growth Assistant — content drafts, summaries, insights and recommendations.
-6. Analytics — metrics, conversion tracking, attribution and reports.
-7. Service Operations — service catalogue, quotations, projects, tasks and delivery.
-8. Learning Academy — courses, tutorials and business resources.
-9. Marketplace — future provider listings and bookings; not part of initial release.
-10. Finance and Billing — subscriptions, invoices, payments, refunds and reconciliation.
+1. Growth Operations — customer workspace, service requests, projects, milestones and approvals.
+2. Marketing Hub — campaigns, content calendar, channel connections and performance.
+3. Creative Studio — brand kits, assets, creative requests, feedback and approvals; integrate specialist design tools rather than rebuild a general design editor.
+4. Web and Commerce — websites, landing pages, online stores and hosting services.
+5. CRM and Leads — contacts, enquiries, opportunities, activities and follow-ups.
+6. AI Growth Assistant — content drafts, summaries, insights and recommendations.
+7. Analytics — metrics, conversion tracking, attribution and reports.
+8. Service Operations — service catalogue, quotations, projects, tasks and delivery.
+9. Learning Academy — practical onboarding, courses, tutorials and business resources.
+10. Marketplace — future provider listings and bookings; not part of initial release.
+11. Finance and Billing — subscriptions, invoices, payments, refunds and reconciliation.
 
 ## 5. Subscription packaging — planning prices
 
@@ -73,7 +76,7 @@ Professional adds larger teams, creative workflows, approvals, advanced analytic
 
 Enterprise adds multiple brands/departments, custom permissions, enterprise reporting, dedicated account management, integrations and negotiated service levels.
 
-Software subscriptions do not include unlimited creative work, advertising spend, custom development or unlimited agency services. Those are separately scoped and priced.
+Software subscriptions do not include unlimited creative work, advertising spend, custom development or unlimited agency services. Those are separately scoped and priced. The USD 200 annual floor must be a bounded software entitlement with support and onboarding costs modelled separately.
 
 ## 6. Revenue streams
 
@@ -96,22 +99,23 @@ Subscription entitlements and payment collection are separate concepts. A paymen
 7. Monitor leads, performance, delivery and reports.
 8. Renew subscription or purchase additional services.
 
-## 8. Competitive differentiation and market validation
+## 8. Competitive differentiation
 
-Tradeshift's strategic opportunity is to connect business-growth activities that customers may currently manage across multiple providers and tools. The detailed problem hypotheses, customer discovery plan, competitor benchmarking criteria, pilot measures and MVP implications are maintained in [Market Problem and Competitive Gap Analysis](../market/MARKET_PROBLEM_AND_COMPETITIVE_GAP_ANALYSIS.md).
+Desk research is maintained in [Market Problem and Competitive Gap Analysis](../market/MARKET_PROBLEM_AND_COMPETITIVE_GAP_ANALYSIS.md) and [Uganda Competitive Landscape and Market Research](../market/COMPETITOR_LANDSCAPE.md).
 
-Build toward five differentiators:
-- Connect marketing activity to leads and commercial outcomes.
-- Bring customer requests, creative approvals and delivery into one portal.
-- Offer a clear SME self-service path and enterprise governance.
-- Provide useful reporting and explainable recommendations.
-- Combine software access with accountable professional delivery.
+Local competitors already offer integrated marketing, strategy, analytics, training, web and creative services. Native and global software already covers social management, local business insights, CRM, automation and design. Therefore, Tradeshift's intended differentiators are:
 
-These are product intentions, not assertions that competitors lack these capabilities. Do not claim superiority or competitor failure without current, verifiable evidence. Validate problem severity and willingness to pay through customer interviews and pilots before locking the MVP scope or final pricing.
+- A customer-owned service operations workspace from quotation through delivery and approvals.
+- Continuous records connecting campaign source, enquiry, lead follow-up, service delivery and recorded outcome.
+- Local assisted onboarding and implementation for businesses with uneven digital readiness.
+- SME-to-enterprise collaboration, permissions and governance in one product.
+- A vendor-neutral growth cockpit that connects authorised data without rebuilding specialist platforms.
+
+These are strategic opportunities based on public-evidence gaps, not claims that competitors cannot provide the capabilities privately or through custom implementations. Validate them through product pilots and customer discovery.
 
 ## 9. Success measures
 
-Track ARR, renewal rate, churn, average revenue per organisation, customer acquisition cost, service gross margin, lead conversion, campaign ROI, delivery cycle time, support response time and active platform adoption.
+Track ARR, renewal rate, churn, average revenue per organisation, customer acquisition cost, service gross margin, lead conversion, campaign ROI, delivery cycle time, support response time, customer workspace activation and active platform adoption.
 
 ## 10. AI principles
 
