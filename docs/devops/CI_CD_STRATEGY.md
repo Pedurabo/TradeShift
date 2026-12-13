@@ -1,0 +1,165 @@
+# CI/CD Strategy and Implementation Plan
+
+**Status:** Initial strategy baseline; implementation not yet operational  
+**Orchestration proposal:** GitHub Actions (Decision D-032)  
+**Scope:** Continuous integration first; controlled delivery design without production deployment  
+**Governing sources:** [Vision Board](../product/VISION_BOARD.md), [Roadmap](../delivery/ROADMAP.md), [Engineering Standards](../engineering/ENGINEERING_STANDARDS.md), [Decision Register](../DECISIONS.md)
+
+## 1. Objectives
+
+Establish a repeatable delivery system that detects defects early, enforces engineering quality, protects secrets and tenant data, and produces traceable release artifacts for the unified Tradeshift product.
+
+CI must be operational before application feature development resumes, in accordance with D-030 and D-031. The initial pipeline must not pretend that unselected technology stacks or nonexistent application components can already be built.
+
+## 2. Delivery principles
+
+1. **PR-first integration:** validate every proposed change before it enters `main`.
+2. **Reproducibility:** use declared tool versions, deterministic commands and controlled dependencies.
+3. **Fail closed:** required quality/security checks must fail the PR when they fail; do not silently skip required checks.
+4. **Least privilege:** minimal workflow token permissions, isolated jobs and protected secrets.
+5. **No secrets for untrusted code:** fork PR workflows must not receive repository or environment secrets.
+6. **Traceability:** associate commit, PR, workflow run, artifact, release and deployment evidence.
+7. **Build once, promote deliberately:** promote the same immutable artifact through approved environments.
+8. **Human control:** staging and production releases require separately configured approvals; production remains disabled until explicitly authorised.
+9. **No false green:** a skipped or missing component check is not evidence that the component passed.
+10. **Architecture alignment:** build matrices and commands must match the approved Android, browser and backend architecture.
+
+## 3. Pipeline stages
+
+### Stage A — Pull-request validation (required before merge)
+
+For each PR targeting `main`:
+- validate repository structure and required documentation conventions;
+- validate workflow syntax and configuration security;
+- run formatting and lint checks for each implemented component;
+- run static analysis and type/compile checks applicable to each component;
+- run unit and integration tests with controlled test dependencies;
+- run dependency vulnerability and secret scanning;
+- build each affected component;
+- publish concise test/check summaries and retain only non-sensitive artifacts needed for diagnosis.
+
+A component that does not yet exist must be explicitly marked not applicable by the pipeline design, not represented as a successful build. Once the architecture and scaffolds exist, add their real commands and required status checks.
+
+### Stage B — Main-branch integration
+
+After an approved PR merges:
+- rerun or confirm the required validation against the exact merge commit;
+- produce versioned, immutable build artifacts for implemented components;
+- record commit SHA, workflow run, toolchain versions and artifact checksums;
+- generate an SBOM and provenance where supported by the approved toolchain;
+- retain artifacts according to an approved repository policy.
+
+### Stage C — Staging delivery (future, approval-gated)
+
+Staging is not enabled by this strategy alone. Before activation, approve the hosting/provider, environment separation, data classification, secret ownership, deployment identity, migration process, health checks, rollback procedure and approvers. Use protected GitHub environments and deploy only the artifact produced by the trusted main-branch workflow.
+
+### Stage D — Production delivery (disabled)
+
+No production deployment workflow or production credentials are authorised by this document. Production release requires explicit product-owner approval and a completed release-readiness decision, including legal/security acceptance, backup/restore evidence, monitoring, support ownership and rollback readiness.
+
+## 4. Proposed workflow boundaries
+
+Keep separate workflow responsibilities rather than one over-privileged workflow:
+- **PR CI:** read-only by default; no deployment credentials; validate changed components.
+- **Main CI/artifact:** trusted branch only; narrowly scoped write permission only where artifact publication requires it.
+- **Security automation:** dependency, secret and workflow configuration checks with controlled permissions.
+- **Release workflow:** manual or protected-environment dispatch only after approval; disabled until environment and release policy are approved.
+
+Use workflow-level and job-level permissions explicitly. Set concurrency groups to cancel obsolete PR runs where safe. Set timeouts. Avoid checking out and executing untrusted code in privileged contexts. Pin external actions to full verified commit SHAs and review updates. Do not use floating action tags as the final production pin.
+
+## 5. Initial repository-only pipeline
+
+The repository currently contains documentation and no application source tree or existing `.github/workflows` directory (inspection recorded in the progress tracker). Therefore, the first executable CI increment should validate what actually exists:
+- Markdown/document link and formatting checks selected after confirming tool compatibility;
+- GitHub Actions workflow lint/security checks once workflows are introduced;
+- repository hygiene checks that detect accidental secrets or prohibited generated files;
+- documentation consistency checks for required governance references and tracker status where practical.
+
+This initial increment is a bootstrap pipeline, not proof of Android, browser or backend build capability. Do not add fabricated Gradle, web or backend jobs. Do not add production deployment steps.
+
+## 6. Quality gates and failure policy
+
+A PR cannot merge when a required check fails. Required checks should include, as applicable:
+- formatting/lint;
+- static analysis;
+- compile/type check;
+- unit tests;
+- integration tests;
+- component build;
+- dependency/security scan;
+- secret scan;
+- workflow/configuration validation.
+
+A failed check must provide actionable logs without exposing secrets or private data. Any exception must be documented, scoped, approved, time-limited and visible; do not disable a failing check merely to merge.
+
+Branch protection and required check names must be configured and verified in GitHub. The existence of a workflow does not prove that it is required for merging.
+
+## 7. Test and data isolation
+
+- Unit tests must not require network access or production credentials.
+- Integration tests must use disposable services or controlled test fixtures.
+- E2E tests must use dedicated synthetic accounts and data.
+- Never point CI at production databases, production storage or live payment/video services.
+- External contract tests must use provider sandboxes or mocks only after providers are approved.
+- Clean up test resources and avoid shared mutable test state.
+
+## 8. Artifacts and supply-chain integrity
+
+For each trusted build, record:
+- repository and commit SHA;
+- workflow run identifier;
+- component and version;
+- toolchain/dependency lock state;
+- test and security result summary;
+- artifact digest/checksum;
+- SBOM/provenance references when implemented.
+
+Do not publish secrets, environment files, signing keys, private documents, raw test data or verbose sensitive logs as artifacts. Artifact retention and signing policy must be agreed before release use.
+
+## 9. Environments and approvals
+
+| Environment | Purpose | Current state | Activation condition |
+|---|---|---|---|
+| Local | Developer validation | Available | Follow documented toolchain setup |
+| CI | Automated isolated validation | Not implemented | Workflow committed and successful representative runs |
+| Staging | Pre-release integration | Not selected/configured | Provider and architecture approved; protected environment and test data defined |
+| Production | Live pilot service | Not authorised | Explicit approval plus G6/release-readiness evidence |
+
+No hosting provider is selected. No paid provisioning or production credentials are authorised.
+
+## 10. Rollback and operational readiness
+
+Before any environment deployment is enabled, define:
+- immutable artifact identification;
+- deployment health checks and stop conditions;
+- rollback to a known-good artifact;
+- database migration compatibility and recovery strategy;
+- backup/restore responsibilities;
+- incident ownership and communication;
+- audit evidence for approvals and deployment actions.
+
+A rollback plan must account for data/schema changes; reverting application binaries alone may not restore compatibility.
+
+## 11. Implementation sequence
+
+1. **Policy baseline:** commit engineering standards, branch/PR expectations and CI/CD strategy.
+2. **Repository bootstrap CI:** add minimal documentation/repository validation and workflow security checks; run it on a PR and verify results.
+3. **GitHub governance:** inspect and configure branch protection/required checks where permissions allow; record actual settings and limitations.
+4. **Architecture-aligned build matrix:** after approved technology decisions and real scaffolds, add Android, browser and backend lint, static analysis, compile, tests and build jobs.
+5. **Trusted artifacts:** add versioning, checksums, SBOM/provenance and retention.
+6. **Staging design:** only after provider, environment, data and operational approvals.
+7. **Production release:** remains disabled until explicit authorisation and release-readiness approval.
+
+## 12. Acceptance criteria for an operational CI foundation
+
+The CI foundation may be marked operational only when evidence demonstrates:
+- a PR triggers the intended workflow automatically;
+- repository/bootstrap checks pass on a representative PR;
+- a deliberately failing validation causes a failed check;
+- required checks are configured and verified as merge controls;
+- untrusted PRs receive no secrets or privileged write permissions;
+- action pins, workflow permissions, concurrency and timeouts are reviewed;
+- results are traceable to the PR and commit;
+- no deployment or production credentials are present in the PR workflow.
+
+Full application CI remains incomplete until the real Android, browser and backend build/test jobs are implemented and demonstrated. CI foundation completion alone does not complete Month 1 or G1.
