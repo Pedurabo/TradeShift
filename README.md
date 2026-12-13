@@ -1,46 +1,79 @@
 # Tradeshift Uganda
 
-**Digital Business Growth Platform** — a hybrid digital-services business and unified software platform for SMEs and enterprise organisations in Uganda, with a path to wider East African markets.
-
-## Locked product decisions
-
-- **Delivery:** One unified application and codebase, with public, customer, staff and administration portals.
-- **Business model:** Hybrid — Tradeshift's own team delivers professional services while customers use the platform to manage digital growth.
-- **Target market:** SMEs and enterprise organisations, with differentiated plans, permissions and workflows.
-- **External providers:** Deferred until a later phase; initial delivery is by Tradeshift's own team.
-- **Commercial model:** Annual software subscriptions plus separately purchased services and negotiated enterprise contracts.
-- **Minimum annual subscription:** USD 200.
-- **Initial implementation:** Primarily in-house.
-- **Architecture:** Modular monolith, PostgreSQL and Prisma, with explicit domain boundaries and tenant isolation.
+**Africa-focused Business Growth and Global Trade Platform** — a unified software platform and managed-services business connecting African businesses with digital-growth capabilities, professional services and verified global suppliers.
 
 ## Product vision
 
-Give businesses one place to establish, operate, market, measure and grow their digital presence. Tradeshift combines software, professional services, customer collaboration and measurable business outcomes.
+Make it easier for African businesses to grow, source products internationally and transact with greater confidence—through one connected platform for business operations, supplier discovery, product demonstrations, quotations and trade coordination.
 
-## Market research
+Tradeshift is Africa-focused in its buyer experience and globally open to suppliers. China is the first priority supplier corridor, not the exclusive source market.
 
-- [Market Problem and Competitive Gap Analysis](docs/market/MARKET_PROBLEM_AND_COMPETITIVE_GAP_ANALYSIS.md)
-- [Uganda Competitive Landscape and Market Research](docs/market/COMPETITOR_LANDSCAPE.md)
+## Strategic divisions
 
-The market research is based on publicly available competitor, pricing, platform, academic and government sources. Competitor claims are limited to advertised capabilities; missing public evidence is not treated as proof that a capability does not exist.
+1. **Business Hub** — organisation workspaces, CRM, marketing operations, service requests, project delivery, approvals and performance reporting.
+2. **Global Trade** — global supplier directory, product catalogues, African buyer discovery, RFQs, quotations and procurement workflows.
+3. **Tradeshift Live** — scheduled factory/product demonstrations, live chat, product-linked broadcasts, recorded sessions and virtual exhibitions.
+4. **Trade Services** — sourcing assistance, supplier due diligence coordination, documentation guidance and logistics-provider connections.
+
+All divisions belong to one application and codebase, with shared identity, organisations, access control, notifications, audit and administration. Domain boundaries remain explicit.
+
+## Locked product and architecture decisions
+
+- One unified application and repository with public, customer, supplier, staff and administration experiences.
+- Hybrid model: software subscriptions plus separately scoped professional and trade services.
+- Target customers: African SMEs and enterprise buyers; international manufacturers, wholesalers and exporters as suppliers.
+- Initial services delivered by Tradeshift's own team; external service-provider marketplace deferred.
+- Annual software subscriptions plus separately purchased services and negotiated enterprise contracts.
+- USD 200 minimum annual subscription remains a planning assumption for a bounded Business Hub entry tier; supplier plans and marketplace fees require validation.
+- Modular monolith, PostgreSQL and Prisma, tenant-aware modules.
+- Primarily in-house implementation.
+- Six-month MVP target: 13 June 2027, subject to capacity, budget, provider availability and stage gates.
+- No production deployment, external provisioning, payment custody or supplier commitments without explicit approval.
 
 ## Documentation
 
-- [Product strategy and commercial model](docs/product/PRODUCT_STRATEGY.md)
-- [Implementation and system architecture](docs/architecture/IMPLEMENTATION_BLUEPRINT.md)
-- [Domain boundaries and application structure](docs/architecture/DOMAIN_BOUNDARIES.md)
+### Product and vision
+- [Product strategy](docs/product/PRODUCT_STRATEGY.md)
+- [Product requirements and MVP scope](docs/product/PRODUCT_REQUIREMENTS.md)
+- [Six-month vision board](docs/product/VISION_BOARD.md)
+
+### Architecture
+- [Implementation blueprint](docs/architecture/IMPLEMENTATION_BLUEPRINT.md)
+- [Domain boundaries](docs/architecture/DOMAIN_BOUNDARIES.md)
 - [Initial database design](docs/architecture/DATABASE_DESIGN.md)
-- [Budget and revenue model](docs/business/BUDGET_AND_FINANCIAL_MODEL.md)
-- [Governance and operating model](docs/governance/GOVERNANCE.md)
-- [Development milestones and acceptance criteria](docs/delivery/ROADMAP.md)
+
+### Market and trade
+- [Uganda competitor landscape](docs/market/COMPETITOR_LANDSCAPE.md)
+- [Market problem and competitive gap analysis](docs/market/MARKET_PROBLEM_AND_COMPETITIVE_GAP_ANALYSIS.md)
+- [Global-to-Africa trade strategy](docs/market/GLOBAL_TRADE_MARKET_STRATEGY.md)
+
+### Delivery and governance
+- [Six-month delivery roadmap](docs/delivery/ROADMAP.md)
+- [Budget and financial model](docs/business/BUDGET_AND_FINANCIAL_MODEL.md)
+- [Governance](docs/governance/GOVERNANCE.md)
 - [Decision register](docs/DECISIONS.md)
 
-## Current status
+## Six-month MVP outcome
 
-**Planning and architecture baseline.** These documents record the agreed direction and proposed implementation. They do not mean that the application, database, payment integrations, company registration or production deployment have been implemented.
+By 13 June 2027, the target is a controlled pilot-ready platform with:
+- secure customer, supplier, staff and administrator workspaces;
+- organisation/tenant isolation and audited permissions;
+- Business Hub core workflows;
+- supplier onboarding and evidence-based verification states;
+- searchable supplier and product catalogues;
+- RFQ, quotation and buyer-supplier messaging workflows;
+- scheduled/live product demonstrations using a managed streaming provider, subject to technical and commercial validation;
+- basic purchase-order and trade-document tracking;
+- operational reporting, support, tested backups and security acceptance evidence.
 
-All prices, budget amounts, customer counts and delivery durations are planning assumptions pending validation, quotations and customer research. Legal, tax, company-secretarial and data-protection requirements must be confirmed with qualified Ugandan professionals and the relevant authorities.
+Automated escrow, custody of buyer funds, fully automated customs clearance, guaranteed shipping rates, complex trade finance, global-scale streaming infrastructure and a fully open third-party services marketplace are explicitly outside the six-month MVP.
 
-## Repository
+## Current status and assumptions
 
-https://github.com/Pedurabo/TradeShift
+**Planning and architecture baseline; implementation has not been asserted.** These documents describe proposed scope, not proof that software, integrations, company registration or production deployment exist.
+
+All prices, budget figures, delivery dates and commercial forecasts are assumptions pending validation. The earlier USD 5,500 budget is not yet demonstrated to fund the expanded marketplace and live-video scope; a revised costed plan and provider quotations are a Month 1 gate.
+
+Brand/trademark use must not imply affiliation, endorsement or authorisation from another Tradeshift entity without written permission. Legal, tax, data-protection, payments, import/export, consumer-protection and company requirements must be confirmed with qualified professionals and relevant authorities.
+
+Repository: https://github.com/Pedurabo/TradeShift
