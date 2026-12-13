@@ -21,7 +21,8 @@
 - **Development workflow:** Android Studio primary IDE; Kotlin and Jetpack Compose for the Android direction; PowerShell for local scripts and execution.
 - **Architecture decisions still open:** backend framework, persistence/data-access approach and hosting. The six-month release includes Android and the browser-based public, buyer, supplier, staff and admin experiences required by the roadmap (Decision D-029).
 - **Superseded direction:** Do not implement the earlier Next.js/React/TypeScript/Prisma proposal by default.
-- **Milestones completed:** None.
+- **Completed decision deliverables:** W1-OD-001 approved as D-048; W1-OD-002 approved as D-049; W1-OD-003 approved as D-050; W1-OD-004 partially decided as D-051/D-052; W1-OD-005 review package merged and prepared for product-owner review, not approved.
+- **Milestones/gates completed:** None. Week 1 and Month 1 remain in progress; G1 has not passed.
 - **Current gate:** G0/G1 not passed.
 
 ## Active workstream — Application foundation
@@ -40,7 +41,7 @@
 
 ## Month 1 — Validate, design and establish foundations
 **Dates:** 14 December 2026 – 13 January 2027  
-**Status:** Not started (formal window begins 14 December).
+**Status:** In progress (formal window began 14 December 2026).
 
 | Work item | Status | Required evidence |
 |---|---|---|
