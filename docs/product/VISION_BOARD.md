@@ -116,3 +116,8 @@ A pilot-ready, secure and supportable platform—not a fully mature global marke
 ### W1-OD-006 — supplier review outcomes
 
 W1-OD-006 is approved as D-054: a scoped multi-state supplier-review policy with a restricted public status projection consistent with D-042, private handling of rejection/withdrawal details, distinctions between suspension and expiry, correction/appeal/re-review safeguards, and separation from listing moderation. D-043 historical-record protections continue to apply. Qualified legal/trade and privacy review, operational capacity, validity/appeal parameters, expiry effects, notification procedures and synthetic transition tests remain outstanding before operational use. No supplier, product, category, listing or transaction is approved.
+
+
+### W1-OD-007 — listing and product moderation
+
+A review paper is prepared for product-owner decision. It recommends mandatory pre-publication human moderation for every new listing during the initial controlled pilot, separate from supplier review; D-052 category and restricted-content boundaries; versioned, attributable moderation outcomes; re-review of material listing changes; D-043 suspension and historical-record protections; supplier correction/appeal routes; role separation; privacy controls; and AI as assistive triage only. This is not approved policy. No category, supplier, product, listing or transaction is authorised. Qualified legal/trade and privacy review, category evidence matrices, operational capacity, state-transition procedures and synthetic tests remain outstanding.
