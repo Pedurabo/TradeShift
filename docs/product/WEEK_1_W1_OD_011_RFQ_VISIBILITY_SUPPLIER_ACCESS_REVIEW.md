@@ -1,6 +1,6 @@
 # W1-OD-011 — RFQ visibility and supplier access review
 
-**Status:** Recommendation for product-owner review; not an approved decision.  
+**Status:** Approved as D-059 by the product owner on 14 December 2026.  
 **Prepared:** 14 December 2026.  
 **Related decisions:** D-038, D-043, D-050, D-054, D-055, D-057 and D-058.  
 **Affected journey:** J-03 — Buyer RFQ and supplier quotation; dependencies J-01 and J-02.
@@ -100,8 +100,8 @@ W1-OD-012 must resolve exact expiry, reminders, decline, reissue, revocation, RF
 - Synthetic negative tests proving public/uninvited suppliers and unrelated buyers cannot access RFQ records, attachments, quotes, invitee lists or clarification threads.
 - Qualified privacy/legal review of buyer/supplier notices, purposes, cross-border access and retention; no legal compliance conclusion is made by this paper.
 
-## 9. Decision boundaries and requested outcome
+## 9. Approved decision and boundaries
 
 This recommendation does not open any product category, approve a supplier, approve an RFQ or transaction, establish a legal basis, create a contract, appoint staff, select a provider or define a complete invitation state machine. It does not authorise technical implementation, paid provisioning or production deployment.
 
-**Product-owner decision requested:** approve, amend, reject or defer buyer-directed invitation-only RFQs for the initial controlled pilot, including the actor visibility boundaries and deferral of a controlled discovery pool until separately approved.
+**Decision:** Approved as D-059 on 14 December 2026. Buyer-directed invitation-only RFQs govern the initial controlled pilot, with the actor visibility boundaries, eligibility checks and deferral of a controlled discovery pool set out above. D-059 is a product-policy decision only. It does not open any product category, approve a supplier, RFQ or transaction, establish a lawful basis or legal compliance, appoint staff, select providers, or authorise implementation, paid provisioning or production deployment. Buyer/supplier research, supplier availability, eligibility and field-level disclosure matrices, threat/privacy review, operational procedures and synthetic negative tests remain prerequisites before operational use. Exact invitation/expiry/reissue, RFQ edit-after-issue, late-response and transition details remain open under W1-OD-012 and specialist review.
