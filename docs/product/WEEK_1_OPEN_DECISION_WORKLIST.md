@@ -1,13 +1,13 @@
-# Week 1 — Open decision worklist and dependency order
+﻿# Week 1 â€” Open decision worklist and dependency order
 
 **Status:** Proposed decision-preparation register; not an approval record.  
 **Prepared:** 13 December 2026.  
 **Applies to:** J-01 through J-06 and cross-journey foundations.  
-**Source baseline:** `docs/DECISIONS.md` D-001–D-047, `WEEK_1_REVIEW_PACKAGE.md`, and the six journey walkthroughs/specifications.
+**Source baseline:** `docs/DECISIONS.md` D-001â€“D-047, `WEEK_1_REVIEW_PACKAGE.md`, and the six journey walkthroughs/specifications.
 
 ## 1. How to use this register
 
-This worklist turns the open questions in the six journey drafts into reviewable decision items. IDs prefixed `W1-OD` are tracking identifiers only; they are not approved Decision Register IDs and do not amend D-001–D-047.
+This worklist turns the open questions in the six journey drafts into reviewable decision items. IDs prefixed `W1-OD` are tracking identifiers only; they are not approved Decision Register IDs and do not amend D-001â€“D-047.
 
 **Proposed owner roles** are recommendations for assigning accountability, not claims that a person has been appointed. The product owner remains the decision authority for product direction. Legal, privacy, security, finance/tax and operational specialists advise within their competence; they do not silently make product decisions.
 
@@ -15,18 +15,18 @@ For each item, record: decision, decision owner, consulted specialists, evidence
 
 ### Priority meanings
 
-- **P0 — foundational:** blocks safe journey baselining, permission design, or meaningful acceptance-test execution.
-- **P1 — journey policy:** blocks a particular workflow or reliable pilot operating model.
-- **P2 — before pilot commitment:** must be resolved before customer-facing commitments, real data processing or controlled pilot entry.
+- **P0 â€” foundational:** blocks safe journey baselining, permission design, or meaningful acceptance-test execution.
+- **P1 â€” journey policy:** blocks a particular workflow or reliable pilot operating model.
+- **P2 â€” before pilot commitment:** must be resolved before customer-facing commitments, real data processing or controlled pilot entry.
 
 ## 2. Decision worklist
 
-**Live review status:** W1-OD-001 is **approved** as D-048. See [W1-OD-001 accountability review](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md). W1-OD-002 is **approved as D-049**; see [approved W1-OD-002 role responsibility review](WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md). W1-OD-003 is **approved as D-050**; see [approved W1-OD-003 object ownership and tenant isolation review](WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md). Remaining items stay open until individually reviewed and approved.
+**Live review status:** W1-OD-001 is **approved** as D-048. See [W1-OD-001 accountability review](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md). W1-OD-002 is **approved as D-049**; see [approved W1-OD-002 role responsibility review](WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md). W1-OD-003 is **approved as D-050**; see [approved W1-OD-003 object ownership and tenant isolation review](WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md). W1-OD-004 is **in review**; see [W1-OD-004 pilot categories and restricted-category boundaries review](WEEK_1_W1_OD_004_PILOT_CATEGORIES_RESTRICTED_BOUNDARIES_REVIEW.md). Remaining items stay open until individually reviewed and approved.
 
 | ID | Priority | Decision required | Proposed accountable role | Consulted roles | Main dependency / blocked work |
 |---|---|---|---|---|---|
 | W1-OD-001 | P0 | Confirm the accountable owners for product decisions, operational policy, security, privacy, legal review and budget/capacity; define who can accept each journey. | Product owner | Delivery lead; relevant specialists | All Week 1 decisions and sign-off |
-| W1-OD-002 | P0 | Approve the organisation/role responsibility matrix across buyer, supplier and staff contexts, including who may request, approve, review, moderate, support, administer and audit. | Product owner | Security architect; operations lead; privacy/legal advisers | Tenant/RBAC design; J-01–J-06 |
+| W1-OD-002 | P0 | Approve the organisation/role responsibility matrix across buyer, supplier and staff contexts, including who may request, approve, review, moderate, support, administer and audit. | Product owner | Security architect; operations lead; privacy/legal advisers | Tenant/RBAC design; J-01â€“J-06 |
 | W1-OD-003 | P0 | Define the minimum object ownership and isolation rules for organisations, RFQs, quotes, messages, supplier evidence, live events, service requests, projects, deliverables and support cases. | Product owner | Security architect; domain leads | Threat model, data contracts and isolation acceptance tests |
 | W1-OD-004 | P0 | Select the initial pilot product categories and state prohibited/restricted-category screening boundaries. | Product owner | Trade operations; legal/compliance adviser; buyer/supplier research lead | Supplier recruitment, verification evidence and catalogue scope |
 | W1-OD-005 | P0 | Approve the supplier onboarding evidence framework: required evidence by category, acceptable alternatives, validity/review dates, missing-evidence outcomes and review escalation. | Product owner | Onboarding lead; legal/compliance adviser; privacy adviser | J-02 acceptance expectations and supplier pilot readiness |
@@ -122,3 +122,4 @@ The worklist is useful only when decisions and follow-ups are recorded. Week 1 e
 - product-owner review outcome and evidence links.
 
 **No completion claim:** creating this worklist does not mean any listed decision has been made, any owner has been appointed, any acceptance test has passed, Week 1 is complete or G1 has passed.
+
