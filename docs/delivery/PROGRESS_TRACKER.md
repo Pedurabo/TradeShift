@@ -631,3 +631,13 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - W1-OD-008 recommends named, purpose-limited, assignment-scoped, time-bounded staff grants; explicit non-self approval; separation of onboarding, moderation, support, platform administration and audit; conflict declarations and recusal; risk-based recertification; prompt revocation; and no emergency/break-glass access by default.
 - This is a recommendation only. W1-OD-008 awaits product-owner decision. Role/permission and approver matrices, HR/employment and privacy/security review, review intervals, joiner/mover/leaver procedures, revocation evidence and synthetic tests remain prerequisites before operational use.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-008 approved (D-056)
+
+- Product owner approved the staff role lifecycle and separation-of-duties policy on 14 December 2026.
+- D-056 records named, individually attributable, purpose-limited, assignment-scoped and time-bounded staff grants; explicit non-self approval; separation of onboarding review, listing moderation, support, platform administration and audit; independent second-person approval for high-impact privileges/actions; conflict declarations and recusal; risk-based recertification; prompt suspension/revocation with access-path removal verification; fresh approval before reinstatement; and no emergency/break-glass access without a separate decision.
+- Approval grants no individual access, appoints no staff and establishes no employment or statutory authority. It does not select technical IAM or authorise implementation, paid provisioning or production deployment.
+- Role/permission and approver matrices, joiner/mover/leaver procedures, risk-based intervals and capacity, conflict procedures, HR/employment and privacy/security review, audit procedures, revocation evidence and synthetic acceptance tests remain prerequisites before operational use.
+- D-056 is being recorded through PR #42; merge and current-head CI status must be verified before treating the repository record as merged.
+- Week 1 and Month 1 remain in progress; G1 has not passed.
