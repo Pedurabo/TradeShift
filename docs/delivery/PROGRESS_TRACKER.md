@@ -33,7 +33,7 @@
 | Inspect existing GitHub Actions configuration | Complete | Current main root inspection found no .github directory/workflows |
 | Define engineering standards and branch/PR policy | Draft documented; review/configuration pending | `docs/engineering/ENGINEERING_STANDARDS.md`; branch protection and reviewer controls still need approval/configuration and verification |
 | Define CI/CD architecture, quality gates and release controls | Draft documented; review pending | `docs/devops/CI_CD_STRATEGY.md`; no provider or production deployment selected |
-| Implement repository-bootstrap pull-request CI | Not started | Committed workflow, successful representative PR run and negative/failing-check evidence |
+| Implement repository-bootstrap pull-request CI | Implemented on feature branch; validation pending | `.github/workflows/repository-ci.yml`, `scripts/ci/validate_repository.py`, and `tests/ci/test_validate_repository.py`; PR run and failure-path evidence still required |
 | Implement Android, browser and backend build/test matrix | Blocked pending architecture and application scaffolds | Approved stack decisions and real component build/test commands |
 | Configure and verify GitHub branch protection/required checks | Not started | GitHub settings evidence; do not assume protections are enabled |
 | Define artifact, staging and production approval controls | Strategy documented; implementation not started | Approved release strategy; protected environments and no production deployment |
@@ -118,3 +118,12 @@ All of the following are required:
 - These documents are initial baselines for product-owner review; branch protection, required checks and CI workflows are not yet configured or operational.
 - The first executable workflow must validate the repository as it exists today. Android/browser/backend build jobs remain pending approved architecture and actual application scaffolds.
 - No production deployment, paid provisioning, application feature implementation or milestone completion is claimed.
+
+
+### 13 December 2026 — Repository-bootstrap CI implementation started
+- Re-read the Vision Board, current revised Roadmap, Decision Register, Engineering Standards and CI/CD Strategy before implementation.
+- Created feature branch `ci/repository-bootstrap` from the verified `main` baseline; application feature freeze remains in force.
+- Added a pull-request and main-branch GitHub Actions workflow with explicit read-only permissions, a SHA-pinned checkout action, disabled persisted checkout credentials, concurrency cancellation and a bounded job timeout.
+- Added a Python standard-library validator for tracked Markdown local links, workflow security guardrails and selected high-confidence credential/private-key patterns.
+- Added unit tests for Markdown target extraction, broken-link detection, action SHA pinning and rejection of the privileged `pull_request_target` trigger. The broken-link test uses a temporary directory so the intentionally invalid sample is not itself committed as a Markdown document.
+- Implementation is on the feature branch only. It has not yet passed a GitHub Actions run, branch protection has not been verified, and no CI capability or milestone is marked operational/complete.
