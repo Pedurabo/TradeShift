@@ -750,3 +750,12 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - No response-time SLA may be published or promised until staffing, operating hours, holiday coverage and escalation capacity are validated. Queue routing does not grant content access or authority; D-056/D-057 separation and least-privilege controls remain in force.
 - D-068 is product/operating policy only. It appoints no staff and authorises no staffing levels, operating hours, deadlines, SLA, provider selection, implementation, paid provisioning or production deployment. Case taxonomy, capacity/rota, queue ownership, escalation map, relevant specialist review, audit mapping and dry-run evidence remain prerequisites.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-021 approved as D-069
+
+- Product owner approved authenticated in-app notifications with complementary minimal email notifications and deferred push notifications pending preference, device-security and privacy review.
+- A versioned event-to-recipient matrix is required. Revalidate organisation membership, role, object-level access, active organisation context and notification eligibility at send time. Generic email/push content must not expose private quotations, supplier evidence, messages, RFQs or support-case details; sensitive details belong in authenticated views.
+- Use unique event identifiers, idempotent processing and deduplication so retries cannot create duplicate business actions or contradictory notices. Record delivery attempts, outcomes and failures; delivery does not prove reading, acceptance or action. Bounded retry, terminal-failure handling and reconciliation must be defined before implementation.
+- D-069 selects no provider, delivery-time guarantee or retention period and authorises no implementation, paid provisioning or production deployment. Event/recipient matrix, privacy/threat review, membership/revocation tests, failure/retry/deduplication tests, preference/security review and audit mapping remain prerequisites.
+- Week 1 and Month 1 remain in progress; G1 has not passed.
