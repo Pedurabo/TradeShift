@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 14 December 2026 — Week 1 decision review; Uganda initial destination market approved as D-051 on the documentation branch; PR integration pending.
+**Last reviewed:** 14 December 2026 — Week 1 execution; D-051/D-052 merged to main through PR #32/#33; W1-OD-005 supplier evidence framework review prepared on a documentation branch.
 
 ## Governance rules
 
@@ -552,3 +552,13 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Week 1 remains in progress; Month 1 remains in progress; G1 has not passed.
 - Next: complete evidence and specialist review, then return any required amendments or final category-opening recommendation for product-owner decision.
 
+
+
+### 14 December 2026 — W1-OD-005 supplier onboarding evidence review preparation
+
+- Prepared `WEEK_1_W1_OD_005_SUPPLIER_ONBOARDING_EVIDENCE_REVIEW.md` on a documentation branch. The review recommends a risk- and category-based evidence framework with a small common supplier baseline, rather than a universal checklist.
+- The paper covers evidence purpose/applicability, identity and scope matching, source verification, validity, limitations, controlled alternatives, missing/conflicting evidence, re-review triggers, privacy/access controls and required specialist evidence.
+- Linked the review from the P0 decision brief and updated the open decision worklist. W1-OD-005 is **prepared for product-owner review**, not approved; no D-ID is assigned.
+- D-052 priority categories remain validation candidates only. No supplier evidence checklist, supplier approval, category opening, listing, trade activity or legal/compliance determination is authorised.
+- Qualified legal/trade and privacy review, category-specific evidence matrix, reviewer procedure and synthetic test cases remain outstanding. W1-OD-006 public supplier-review outcomes and W1-OD-007 listing moderation remain separate decisions.
+- Week 1 and Month 1 remain in progress; G1 has not passed. No application implementation, paid provisioning, external commitment or production deployment is claimed.

@@ -106,6 +106,8 @@ Each brief states a recommended default to accelerate review. These are proposal
 - Uganda is the sole initial destination market under D-051; China remains the priority supplier-recruitment corridor under D-014.
 ## W1-OD-005 â€” Supplier onboarding evidence framework
 
+**Live review:** Prepared in [WEEK_1_W1_OD_005_SUPPLIER_ONBOARDING_EVIDENCE_REVIEW.md](WEEK_1_W1_OD_005_SUPPLIER_ONBOARDING_EVIDENCE_REVIEW.md). Product-owner review and specialist review are pending; no evidence framework is approved yet.
+
 **Question:** What evidence is required from suppliers and how is it reviewed, refreshed and scoped?
 
 **Recommended default**
