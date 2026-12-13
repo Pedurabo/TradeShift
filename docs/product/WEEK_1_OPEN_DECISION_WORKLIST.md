@@ -3,7 +3,7 @@
 **Status:** Proposed decision-preparation register; not an approval record.  
 **Prepared:** 13 December 2026.  
 **Applies to:** J-01 through J-06 and cross-journey foundations.  
-**Source baseline:** `docs/DECISIONS.md` D-001â€“D-047, `WEEK_1_REVIEW_PACKAGE.md`, and the six journey walkthroughs/specifications.
+**Source baseline:** `docs/DECISIONS.md` D-001â€“D-053, `WEEK_1_REVIEW_PACKAGE.md`, and the six journey walkthroughs/specifications.
 
 ## 1. How to use this register
 
@@ -21,7 +21,7 @@ For each item, record: decision, decision owner, consulted specialists, evidence
 
 ## 2. Decision worklist
 
-**Live review status:** W1-OD-001 is **approved** as D-048. See [W1-OD-001 accountability review](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md). W1-OD-002 is **approved as D-049**; see [approved W1-OD-002 role responsibility review](WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md). W1-OD-003 is **approved as D-050**; see [approved W1-OD-003 object ownership and tenant isolation review](WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md). W1-OD-004 is **partially decided as D-051/D-052**; Uganda is the sole initial destination market and two priority categories are candidates for validation, but no category is open for listings or trading. See [W1-OD-004 review](WEEK_1_W1_OD_004_PILOT_CATEGORIES_RESTRICTED_BOUNDARIES_REVIEW.md). W1-OD-005 is **prepared for product-owner review**; see [W1-OD-005 supplier onboarding evidence framework review](WEEK_1_W1_OD_005_SUPPLIER_ONBOARDING_EVIDENCE_REVIEW.md). Remaining items stay open until individually reviewed and approved.
+**Live review status:** W1-OD-001 is **approved** as D-048. See [W1-OD-001 accountability review](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md). W1-OD-002 is **approved as D-049**; see [approved W1-OD-002 role responsibility review](WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md). W1-OD-003 is **approved as D-050**; see [approved W1-OD-003 object ownership and tenant isolation review](WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md). W1-OD-004 is **partially decided as D-051/D-052**; Uganda is the sole initial destination market and two priority categories are candidates for validation, but no category is open for listings or trading. See [W1-OD-004 review](WEEK_1_W1_OD_004_PILOT_CATEGORIES_RESTRICTED_BOUNDARIES_REVIEW.md). W1-OD-005 is **approved as D-053**; the risk- and category-based evidence framework and safeguards are recorded, while specialist validation and operational evidence remain outstanding. See [W1-OD-005 supplier onboarding evidence framework review](WEEK_1_W1_OD_005_SUPPLIER_ONBOARDING_EVIDENCE_REVIEW.md). Remaining items stay open until individually reviewed and approved.
 
 | ID | Priority | Decision required | Proposed accountable role | Consulted roles | Main dependency / blocked work |
 |---|---|---|---|---|---|

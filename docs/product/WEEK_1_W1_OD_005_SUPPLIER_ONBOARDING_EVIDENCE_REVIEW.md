@@ -1,10 +1,10 @@
 # W1-OD-005 — Supplier onboarding evidence framework review
 
-**Status:** Product-owner review draft; no evidence standard or supplier-approval policy is approved by this paper.  
+**Status:** Product-owner approved as the framework baseline under D-053 on 14 December 2026; operational evidence requirements and specialist validation remain outstanding.  
 **Prepared:** 14 December 2026.  
 **Decision owner:** Product owner.  
 **Consulted roles:** Onboarding lead; qualified legal/trade or compliance adviser; privacy adviser; security adviser; trade operations; buyer/supplier research lead.  
-**Related decisions:** D-020 (evidence scope/date is not a quality or fulfilment guarantee), D-042 (limited public review disclosures), D-050 (organisation ownership and scoped access), D-051 (Uganda initial destination market), D-052 (priority categories for validation and interim restricted-category baseline).  
+**Related decisions:** D-020 (evidence scope/date is not a quality or fulfilment guarantee), D-042 (limited public review disclosures), D-050 (organisation ownership and scoped access), D-051 (Uganda initial destination market), D-052 (priority categories for validation and interim restricted-category baseline), D-053 (approved supplier onboarding evidence framework).  
 **Related journey:** J-02, Supplier onboarding and product publication, in `WEEK_1_JOURNEY_WALKTHROUGHS.md`.
 
 ## 1. Decision question
@@ -175,4 +175,4 @@ This paper does not:
 - Define detailed technical schemas, permissions, storage, retention periods or provider choices.
 - Authorise implementation, paid provisioning or production deployment.
 
-**Current disposition:** W1-OD-005 is prepared for product-owner review. No D-ID is assigned. Specialist review and evidence collection remain outstanding. Week 1 and Month 1 remain in progress; G1 has not passed.
+**Current disposition:** W1-OD-005 is approved as D-053 on 14 December 2026. Approval establishes the framework baseline only. Category-specific evidence matrices, qualified legal/trade and privacy review, reviewer procedures, access/audit controls and synthetic test evidence remain outstanding before operational use. No supplier, product, category opening, listing or transaction is approved; no implementation, paid provisioning or production deployment is authorised. Week 1 and Month 1 remain in progress; G1 has not passed.

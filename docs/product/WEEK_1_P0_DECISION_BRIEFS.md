@@ -247,12 +247,12 @@ These items can be reviewed in parallel where appropriate, but downstream permis
 | W1-OD-002 | Approved (D-049) | Product owner | Security and relevant operational/privacy review outstanding | 13 Dec 2026 | [Approved role responsibility review](WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md) |
 | W1-OD-003 | Open | Not recorded | Not recorded | â€” | â€” |
 | W1-OD-004 | Open | Not recorded | Not recorded | â€” | â€” |
-| W1-OD-005 | Open | Not recorded | Not recorded | â€” | â€” |
+| W1-OD-005 | Approved (D-053) | Product owner approved framework and safeguards | Qualified legal/trade and privacy review outstanding; category matrices and operational controls still required | 14 Dec 2026 | [Approved supplier evidence framework](WEEK_1_W1_OD_005_SUPPLIER_ONBOARDING_EVIDENCE_REVIEW.md) |
 | W1-OD-006 | Open | Not recorded | Not recorded | â€” | â€” |
 | W1-OD-007 | Open | Not recorded | Not recorded | â€” | â€” |
 | W1-OD-008 | Open | Not recorded | Not recorded | â€” | â€” |
 | W1-OD-009 | Open | Not recorded | Not recorded | â€” | â€” |
 | W1-OD-010 | Open | Not recorded | Not recorded | â€” | â€” |
 
-**Acceptance boundary:** these recommendations are review aids only. W1-OD-001 and W1-OD-002 have been approved as D-048 and D-049 respectively. Other items remain open. Approval of D-049 does not appoint role holders, establish legal compliance, approve technical permission design, authorise implementation or demonstrate acceptance-test success.
+**Acceptance boundary:** these recommendations are review aids only. W1-OD-001, W1-OD-002 and W1-OD-005 have been approved as D-048, D-049 and D-053 respectively. Other items remain open. Approval of D-053 establishes the supplier evidence framework only; it does not complete specialist review, approve category-specific requirements, establish legal compliance, approve suppliers/products or categories, authorise technical implementation or demonstrate acceptance-test success.
 
