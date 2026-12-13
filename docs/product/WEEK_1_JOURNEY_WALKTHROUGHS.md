@@ -176,66 +176,174 @@ The draft acceptance-test specification is maintained in `docs/product/J01_ACCEP
 
 ## 4. J-02 — Supplier onboarding and product publication
 
-**Outcome sought:** A supplier can apply and submit evidence privately; authorised staff make a scoped, auditable review decision; only eligible suppliers can submit listings for moderation and publication.
+**Outcome sought:** A supplier can apply to participate, provide required information and supporting evidence privately; authorised staff make a scoped and auditable supplier-review decision; eligible suppliers can separately submit product listings for moderation; only approved listings become publicly discoverable.
 
-### Actors and context
-- Primary: Supplier owner/admin and Onboarding reviewer.
-- Additional: Supplier sales member (within granted scope), Moderator and Platform administrator only where separately authorised.
-- Organisation context: Supplier application, evidence, profile and listings belong to a supplier organisation; review assignment belongs to an authorised staff context.
+**Status:** Detailed walkthrough draft for Week 1 review. It is not a final verification policy, legal assessment, permission matrix, workflow state machine or implementation specification.
 
-### Entry conditions
-- Supplier representative has an account and creates or joins a supplier organisation.
-- Supplier type and required profile/evidence fields are to be defined.
-- Review criteria, acceptable evidence, expiry and re-review policy remain open.
+### 4.1 Actors and organisation context
 
-### Baseline flow
-1. Supplier representative registers/signs in and creates or joins a supplier organisation.
-2. Supplier declares supplier type and supplies the required organisation/profile information.
-3. Supplier reviews the application declaration and submits the application.
-4. Supplier uploads supporting evidence into restricted storage and associates each item with the application and evidence type.
-5. Application enters a review queue and is assigned to an authorised reviewer.
-6. Reviewer examines permitted information, records checks actually performed, evidence references, scope, outcome, rationale and review date.
-7. Reviewer requests clarification, records approval, or records rejection/other defined outcome.
-8. Supplier receives an appropriate status/next-step notification without access to internal-only reviewer notes.
-9. If approved and still eligible, supplier representative creates a product listing draft.
-10. Authorised moderator reviews the listing and records approve, reject or request-changes outcome.
-11. Only an approved listing becomes publicly discoverable. Subsequent material edits may require re-moderation under a policy to be defined.
+- **Supplier owner/admin:** represents the supplier organisation, maintains its profile and application, manages supplier-side users only within permissions still to be defined, and submits or withdraws application information.
+- **Supplier sales member:** may prepare or manage permitted listings and respond to assigned commercial activity only where the final permission model grants that scope.
+- **Onboarding reviewer:** examines supplier applications and submitted evidence within an assigned review scope, records what was actually checked and makes or recommends the defined review outcome under an approved policy.
+- **Moderator:** separately reviews product/listing content for publication suitability and records approve, reject or request-changes outcomes within the moderation scope.
+- **Customer-success/trade-support staff:** may help applicants understand process and route issues, but do not thereby acquire verification or moderation decision authority.
+- **Platform administrator:** handles exceptional platform operations; administrative access does not imply routine authority to approve suppliers or publish listings.
+- **Auditor:** has authorised read-only access to relevant audit evidence.
+- **Public visitor / buyer:** may see only the supplier and listing information approved for public discovery.
 
-### Data and objects touched
-Supplier organisation, membership, application, declared supplier type, profile fields, restricted evidence files and metadata, review assignment, review decision, internal reviewer notes, supplier-facing decision, product draft, moderation decision and published listing.
+Supplier application, evidence, profile, memberships and listings are associated with the supplier organisation. Staff review assignment and moderation assignment belong to authorised staff contexts. A staff role does not automatically grant access to every supplier record; access must be limited to the approved purpose and scope.
 
-### Permission and privacy controls
-- Evidence is private by default and limited to assigned reviewers and specifically authorised staff.
-- Supplier users can access their own organisation's submitted evidence and supplier-visible status, not internal reviewer notes or other suppliers' applications.
-- Reviewer authority is scoped; it does not imply platform-wide administration or listing moderation.
-- Moderator authority is distinct from supplier verification authority.
-- Rejected, suspended or expired suppliers cannot publish; exact eligibility transitions must be specified.
-- Public status must state its scope/date and must not imply a guarantee of quality, solvency, regulatory compliance or fulfilment.
-- Evidence access, downloads, decisions and status changes are auditable.
+### 4.2 Entry conditions and prerequisites
 
-### Exceptions and alternate paths to resolve
-- Incomplete application or missing/illegible evidence.
-- Reviewer requests more information; supplier submits replacement or additional evidence.
-- Conflicting evidence, suspected fraud or a conflict of interest.
-- Application rejected, withdrawn, abandoned or duplicated.
-- Supplier status expires, is suspended or is appealed.
-- Reviewer is unavailable or reassignment is needed.
-- Listing rejected, returned for changes, edited after approval or reported after publication.
-- Evidence is subject to a deletion, retention hold or legal request.
+1. The supplier representative has an account and is acting for a supplier organisation they are authorised to represent.
+2. The supplier organisation has been created or joined through a process whose detailed membership and authority rules still require product-owner review.
+3. The supplier has been told what information is required, why it is requested, who may review it and how it may be used; the exact notices and legal basis require specialist review.
+4. The supplier category/type and corresponding application requirements have been selected from a product-owner-approved pilot scope. The categories and evidence matrix are not yet approved.
+5. An authorised review process, reviewer assignment scope and escalation route exist before applications are accepted for operational review.
+6. Supplier application and evidence are private by default. Public discovery is not enabled merely because an application has been started or submitted.
 
-### Evidence and completion
-Evidence should show who submitted the application/evidence, who reviewed it, what was checked, the decision scope/date, any supplier response, moderation outcome and publication status. Supplier review and product moderation are separate outcomes. Completion of supplier review does not itself publish a product.
+### 4.3 Baseline journey
 
-### Open questions
-- Which supplier categories and supplier types are in the pilot?
-- What evidence is required for each type, and who approves the standard?
-- Are checks performed by Tradeshift staff, third-party providers or both?
-- What statuses, expiry periods, re-review triggers and appeal route are required?
-- Which reviewer notes are internal-only and which reasons are shared with applicants?
-- What is the process for suspected fraud, sanctions concerns or restricted goods?
-- Which listing fields require moderation, and which subsequent edits trigger re-review?
-- What is the retention/deletion policy for rejected or withdrawn applications and evidence?
+1. **Start application:** supplier representative selects the applicable supplier category/type and is shown the approved information and evidence requirements for that category.
+2. **Provide organisation information:** representative supplies the required organisation profile and contact information. The minimum fields, validation rules and documentary requirements remain open.
+3. **Declare authority and accuracy:** representative confirms the approved declarations concerning authority to act and accuracy/completeness of submitted information. Exact wording and legal effect require specialist review.
+4. **Prepare evidence:** representative uploads or otherwise supplies the requested supporting material. Each item is associated with the application and a declared evidence purpose/type. Evidence is private by default.
+5. **Review before submission:** representative can identify missing required information, correct permitted errors and understand that submission does not equal approval, verification or public listing.
+6. **Submit application:** the supplier explicitly submits the application. The system records the submitting actor and organisation context, submission outcome and a reference that can be used to follow progress.
+7. **Queue and assign:** the application becomes available to authorised onboarding staff. Assignment is limited to the approved reviewer scope; reassignment and conflict handling are recorded.
+8. **Review evidence:** reviewer examines only the information and evidence needed for the assigned review. Reviewer records the checks actually performed, sources/evidence references, review scope, date, outcome and rationale. A reviewer must not record a check as completed if it was not performed.
+9. **Resolve gaps or concerns:** where information is incomplete or clarification is required, the reviewer records the request and the supplier is given a supplier-visible action. Internal-only notes remain separate from supplier-visible reasons. Conflicting or suspicious information is escalated under a policy to be approved; it is not treated as a finding solely because a signal exists.
+10. **Record supplier-review outcome:** reviewer records the permitted outcome and its scope. Candidate outcomes may include approval, request for information, rejection, withdrawal or referral/escalation, but the final vocabulary, effects, appeal and re-review rules remain open for approval.
+11. **Notify supplier:** supplier receives an appropriate status and next-step communication. The communication must not expose internal reviewer notes, another supplier's information or unapproved investigative details.
+12. **Create listing draft:** only a supplier that is eligible under the approved supplier-review policy may submit a product listing for moderation. Supplier approval does not itself publish any product.
+13. **Submit listing:** supplier representative prepares the product information and supporting listing content and explicitly submits it for moderation.
+14. **Moderate listing:** an authorised moderator reviews the listing against approved content and publication rules, recording the decision, scope, date and supplier-visible changes required where applicable. This is separate from the onboarding review decision.
+15. **Publish approved listing:** only a listing with an approved moderation outcome becomes publicly discoverable. The public view contains only fields approved for publication.
+16. **Maintain and re-review:** material profile or listing changes, expiry, new information, complaints or status changes may trigger a further review or moderation. Exact triggers and effects must be approved before implementation.
+17. **Preserve history:** withdrawal, rejection, suspension, expiry or unpublication must not silently erase records that are subject to authorised business, audit or legal retention. Access and retention rules require privacy/security and legal review.
 
+### 4.4 Separation of supplier review and listing moderation
+
+The two decisions must remain distinct:
+
+- Supplier review assesses the supplier application and the evidence within an explicitly stated review scope.
+- Listing moderation assesses the proposed public product/listing content against separately approved publication rules.
+- A positive supplier-review outcome does not automatically approve a listing.
+- A listing moderation outcome does not certify the supplier's legal status, solvency, quality, regulatory compliance or ability to fulfil an order.
+- A supplier-review restriction or suspension may affect eligibility to submit or maintain listings, but the precise transition and handling of existing listings require an approved policy.
+- A listing may be returned for changes or unpublished without rewriting the historical supplier-review decision.
+- Reviewer and moderator authority must be separate in responsibility and audit records, even if future staffing arrangements allow a person to hold more than one role subject to conflict controls.
+
+### 4.5 Data and records touched
+
+Candidate business records include:
+
+- supplier organisation profile and declared category/type;
+- supplier membership and representative authority;
+- application draft, submitted application and submission history;
+- declarations and supplier-provided contact information;
+- evidence file, evidence metadata, evidence type/purpose and restricted access history;
+- review assignment, reassignment and conflict/escalation record;
+- reviewer checks actually performed, evidence references, findings, internal notes and decision;
+- supplier-visible status, clarification request and response;
+- listing draft, listing fields/media and supplier submission history;
+- moderation assignment, decision, rationale and requested changes;
+- public listing projection and publication/unpublication history;
+- audit records for consequential access, submission, review, moderation and status actions.
+
+This is a domain inventory for discussion, not a proposed schema or data model. Data classification, lawful purpose, retention, deletion, residency and storage mechanisms remain open.
+
+### 4.6 Permission, privacy and trust controls
+
+- Evidence and application details are private by default and visible only to the supplier's appropriately authorised representatives and staff specifically authorised for the assigned review purpose.
+- A supplier can access its own organisation's permitted application information, submitted evidence and supplier-visible status; it cannot access another supplier's application, evidence, reviewer notes or moderation case.
+- Internal reviewer notes, evidence assessments, fraud/abuse reports and staff-only escalation details are not supplier-visible by default.
+- Reviewers must be limited to their assigned category, queue, case or other approved scope; no platform-wide access is implied.
+- Moderators have listing/content moderation responsibility, not supplier verification authority by default.
+- Customer-success/trade-support staff may assist or route cases only within authorised scope and should not see restricted evidence unless separately justified and authorised.
+- Platform administrators do not gain routine commercial approval authority merely by having exceptional operational privileges.
+- Public supplier profiles may show only approved review status, scope, category and last-reviewed date in line with D-042. Evidence and internal reviewer notes remain private. Public wording must not imply a guarantee.
+- Only approved listing fields and media are published. Draft, rejected, withdrawn or unpublished listing content is not publicly discoverable.
+- Access to evidence, downloads, reviewer decisions, moderation outcomes, status changes and privileged actions is auditable. Exact audit events and alerting are for security design.
+- Collection should be limited to the evidence needed for the approved purpose. Avoid collecting sensitive or excessive information without an approved justification and safeguards.
+- Supplier suspension and product unpublication must respect D-043: existing RFQs and historical quotations are preserved, unpublished products leave public discovery, suspended suppliers are restricted from new participation/relevant new commercial actions, affected buyers are notified and authorised historical access is retained.
+
+### 4.7 Exceptions and alternate paths
+
+| Situation | Required business outcome to define |
+|---|---|
+| Incomplete application | Identify missing required items and allow correction before submission or a controlled follow-up; do not imply approval. |
+| Missing, unreadable or expired evidence | Request a suitable replacement or clarification under the approved evidence policy; preserve the review history. |
+| Supplier changes submitted information | Record the change and determine whether it requires resubmission or renewed review; do not silently alter the submitted record. |
+| Reviewer requests clarification | Keep the application restricted; provide a supplier-visible request without exposing internal-only notes; associate the response with the relevant review. |
+| Conflicting or suspicious information | Route to an authorised review/escalation process; a signal alone is not proof of fraud and must not cause disclosure of another supplier's private data. |
+| Reviewer conflict of interest | Permit recusal/reassignment under an approved process; preserve assignment and decision history. |
+| Reviewer unavailable | Reassign to an authorised reviewer; do not bypass the review scope or create an unrecorded approval. |
+| Supplier withdraws or abandons application | Record the outcome and apply an approved retention/access policy; withdrawal does not automatically imply deletion of records. |
+| Application rejected | Record the approved scope and supplier-visible reason/next step; define whether resubmission or appeal is available before implementation. |
+| Application approved but later expires or is suspended | Apply an approved eligibility policy to new listings and existing listings; preserve historical records and notify affected parties where required. |
+| Product listing rejected or returned | Keep it out of public discovery; show the supplier permitted changes or outcome; retain moderation history. |
+| Published listing materially edited | Apply approved re-moderation triggers; prevent unreviewed material changes from bypassing publication controls. |
+| Published listing reported | Route to authorised moderation; define interim visibility and escalation rules without assuming automatic removal. |
+| Evidence retention/deletion request or legal hold | Refer to approved privacy, retention and legal process; do not implement ad hoc deletion or indefinite retention. |
+| Supplier suspension/unpublication | Apply D-043 outcomes and preserve authorised RFQ/quotation history; define detailed transition and notification rules separately. |
+
+### 4.8 Evidence and acceptance expectations
+
+A future J-02 acceptance package should demonstrate, using approved synthetic test data and a non-production environment:
+
+- supplier application and evidence are not publicly accessible and are isolated from other suppliers;
+- only authorised supplier representatives can submit or manage their organisation's application within the approved scope;
+- only appropriately assigned reviewers can access and decide the relevant application;
+- review records distinguish checks actually performed, evidence references, outcome, scope, date and internal-only notes;
+- supplier-facing status and clarification requests do not expose internal notes or other suppliers' information;
+- supplier review approval does not automatically publish a product;
+- only authorised moderators can decide listing publication, independently of supplier review;
+- rejected/unapproved/unpublished listing content is not publicly discoverable;
+- changes, suspension and unpublication follow the approved policy and D-043 historical-record protections;
+- consequential application, evidence access, review, moderation and publication actions are auditable;
+- public review disclosures comply with D-042 and do not imply a guarantee.
+
+These are proposed evidence categories, not executed tests or a declaration that J-02 is complete. A separate acceptance-test specification should be drafted after the product owner reviews the journey and resolves the policy questions that materially affect expected outcomes.
+
+### 4.9 Open product-owner and specialist questions
+
+**Product and pilot scope**
+- Which supplier categories/types are included in the pilot, and which are excluded?
+- Can a supplier begin a limited profile before completing an application, and what can the public see at each stage?
+- Which listing fields, media types and product categories are supported initially?
+
+**Evidence and review policy**
+- What information and evidence are required for each supplier type, and who approves the evidence matrix?
+- Which checks are performed by Tradeshift staff, external providers or both? No provider is selected.
+- What constitutes sufficient evidence for each check, and how are source, scope and review date represented to users?
+- What review outcomes, validity periods, expiry triggers, re-review triggers and appeal/resubmission routes are approved?
+- How are conflicts of interest, suspected fraud, sanctions concerns and restricted goods referred for specialist review?
+- Which reasons can be shared with the supplier, and which notes remain internal?
+
+**Roles and operations**
+- Who may create/join a supplier organisation and manage its representatives? The buyer-specific D-037 rule must not be assumed to settle supplier membership.
+- Who assigns reviewers, approves reassignment and handles escalations?
+- Can a person hold both reviewer and moderator roles, and what conflict controls are required?
+- What are the operational responsibilities and escalation owners for support cases?
+
+**Publication and ongoing status**
+- Which listing fields require moderation, and which edits require re-moderation?
+- What happens to existing listings when a supplier's review expires, is suspended, withdrawn or rejected?
+- What public status wording and dates are appropriate under D-042?
+- How are reports, appeals, corrections and removal requests handled?
+
+**Privacy, legal and technical design**
+- What notices, lawful purposes, cross-border arrangements, retention/deletion periods and legal-hold rules apply? Obtain qualified specialist review.
+- What data classification, file-security, malware-scanning, access logging, storage and backup controls are required?
+- What are the approved test environment, synthetic test fixtures, evidence location and defect-severity rules?
+- Which technical providers and architecture choices best satisfy the approved requirements? Keep all selections open until evaluated.
+
+### 4.10 Acceptance boundary
+
+J-02 remains a walkthrough draft until the product owner resolves the business questions that determine supplier eligibility, evidence requirements, review outcomes, reviewer/moderator authority and listing publication rules. Technical design, privacy/security assessment, legal review and operational procedures must then be completed by their accountable owners.
+
+Approval of this walkthrough would establish a business-process baseline only. It would not certify a supplier, define a legal verification standard, select a third-party provider, establish a detailed permission matrix or state machine, approve a budget, authorise implementation or mark J-02 complete.
 ## 5. J-03 — Buyer RFQ and supplier quotation
 
 **Outcome sought:** A buyer can invite selected suppliers to a private sourcing request, receive versioned quotations, seek clarification and record a selection decision while preserving confidentiality and quote history.
@@ -531,7 +639,7 @@ For each journey, record:
 | Journey | Review status | Amendments / decision reference |
 |---|---|---|
 | J-01 Visitor-to-buyer | In progress — D-037 to D-044 approved; remaining exception-path review and acceptance evidence outstanding | D-037–D-044 |
-| J-02 Supplier onboarding/publication | Awaiting detailed walkthrough | |
+| J-02 Supplier onboarding/publication | Detailed walkthrough drafted — awaiting product-owner review | PR #12 |
 | J-03 RFQ and quotation | Awaiting detailed walkthrough | |
 | J-04 Demonstration/trade coordination | Awaiting detailed walkthrough | |
 | J-05 Business Hub service delivery | Awaiting detailed walkthrough | |
