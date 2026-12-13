@@ -231,7 +231,7 @@ These items can be reviewed in parallel where appropriate, but downstream permis
 | Worklist ID | Outcome | Product-owner decision | Specialist review | Date | Decision Register ID / evidence |
 |---|---|---|---|---|---|
 | W1-OD-001 | Approved (D-048) | Product owner | Functional/specialist role holders to be assigned | 13 Dec 2026 | [Approved accountability review](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md) |
-| W1-OD-002 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-002 | Approved (D-049) | Product owner | Security and relevant operational/privacy review outstanding | 13 Dec 2026 | [Approved role responsibility review](WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md) |
 | W1-OD-003 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-004 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-005 | Open | Not recorded | Not recorded | — | — |
@@ -241,4 +241,4 @@ These items can be reviewed in parallel where appropriate, but downstream permis
 | W1-OD-009 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-010 | Open | Not recorded | Not recorded | — | — |
 
-**Acceptance boundary:** these recommendations are review aids only. They do not amend D-001–D-047, appoint owners, establish legal compliance, approve a technical architecture, authorise implementation or demonstrate acceptance-test success.
+**Acceptance boundary:** these recommendations are review aids only. W1-OD-001 and W1-OD-002 have been approved as D-048 and D-049 respectively. Other items remain open. Approval of D-049 does not appoint role holders, establish legal compliance, approve technical permission design, authorise implementation or demonstrate acceptance-test success.
