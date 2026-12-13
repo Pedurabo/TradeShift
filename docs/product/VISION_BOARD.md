@@ -151,3 +151,8 @@ Approved as D-059 by the product owner on 14 December 2026. Buyer-directed invit
 ### W1-OD-012 — RFQ fields, attachments and lifecycle
 
 Approved as D-060 by the product owner on 14 December 2026. The initial controlled pilot uses structured-core RFQ fields with category-specific optional fields; private recipient-scoped attachments; immutable issued versions; material changes as new versions with consistent notice; explicit timezone-aware deadlines and extensions; explicit close/withdrawal; and no silent or default late-response acceptance. Pilot field matrix, buyer/supplier usability, file-handling, disclosure, security/privacy/legal review and synthetic lifecycle tests remain outstanding. No file limits, retention duration, provider or technical architecture selected. D-060 opens no category, approves no supplier/RFQ/transaction and authorises no implementation, paid provisioning or production deployment.
+
+
+### W1-OD-013 — Quotation revisions, clarifications and comparison
+
+Review paper prepared on 14 December 2026. Recommendation: immutable submitted quotation versions tied to RFQ versions; supplier-private drafts; scoped private/common clarifications; supplier-stated currency, units and validity; factual comparison without automated ranking/scoring; and explicit buyer selected, partial, no-award or cancelled outcomes. Product-owner decision pending. Buyer/supplier research, finance review, disclosure matrix, legal/privacy/security review, decision-authority rules and synthetic tests remain outstanding. No FX provider or conversion policy, retention duration or technical implementation selected.
