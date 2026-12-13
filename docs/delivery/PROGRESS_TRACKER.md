@@ -126,7 +126,7 @@ All of the following are required:
 - Added a pull-request and main-branch GitHub Actions workflow with explicit read-only permissions, a SHA-pinned checkout action, disabled persisted checkout credentials, concurrency cancellation and a bounded job timeout.
 - Added a Python standard-library validator for tracked Markdown local links, workflow security guardrails and selected high-confidence credential/private-key patterns.
 - Added unit tests for Markdown target extraction, broken-link detection, action SHA pinning and rejection of the privileged `pull_request_target` trigger. The broken-link test uses a temporary directory so the intentionally invalid sample is not itself committed as a Markdown document.
-- PR #1 (https://github.com/Pedurabo/TradeShift/pull/1) triggered GitHub Actions run 49126882550 and passed all steps.
+- PR #1 (https://github.com/Pedurabo/TradeShift/pull/1) triggered GitHub Actions run 49126882550 and passed all steps. After the evidence updates, the latest PR head commit also passed run 49127071010.
 - A separate temporary PR #2 introduced a deliberately broken local Markdown link. Run 49126951547 failed specifically at the repository-validation step while its unit tests passed; PR #2 was then closed unmerged. This demonstrates the validator's failure path. (https://github.com/Pedurabo/TradeShift/actions/runs/49126951547)
 - The implementation remains on the feature branch pending review/merge. Main branch protection is currently disabled; the GitHub connector could not read the branch-protection endpoint due permissions, but the public branch metadata reports `protected: false`. Repository rulesets query returned an empty list. No CI gate is enforced on main yet.
 - No CI capability or milestone is marked operational/complete until the workflow is merged and required checks are enforced.
@@ -137,3 +137,9 @@ All of the following are required:
 - PR #2: a separate temporary draft PR introduced a deliberately broken local Markdown link. Run `49126951547` completed with failure at the repository validation step; unit tests passed. The PR was closed without merging, so the invalid document was not introduced into `main`.
 - GitHub branch metadata for `main` reports `protected: false`; the repository rulesets endpoint returned an empty list. The branch-protection endpoint itself returned HTTP 403 to the connected integration, so full protection settings could not be read. Required CI checks are not yet enforced as merge controls.
 - The bootstrap pipeline has demonstrated both success and failure behaviour on pull requests. The main PR remains open and unmerged pending review. Application feature freeze remains in force; no milestone is complete.
+
+
+### 13 December 2026 — CI evidence documentation revalidated
+- Updated the PR branch tracker and CI/CD strategy with the positive and negative workflow execution evidence.
+- The documentation update triggered another PR workflow run, `49127071010`, which completed successfully against head commit `b37729f8f1440cdd5d1a0ef4f39b14a496f5f1f7`.
+- PR #1 remains open and unmerged pending product-owner review. The CI check is passing on its latest head.
