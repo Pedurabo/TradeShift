@@ -790,3 +790,13 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Define consent, withdrawal, research-note and confidential-business-information handling. Predefine measurable hypotheses for demand, supplier availability/readiness, RFQ/quotation completion, usability/feedback, operational workload, security and support.
 - Category/cohort selection remains blocked pending W1-OD-004 category-risk requirements and initial buyer/supplier discovery evidence. Interviews, demand/pipeline, eligibility/risk assessment, expressions of interest, sample workflows, consent/feedback plan and success hypotheses remain evidence requirements.
 - Framework approval only: no category, participant, supplier onboarding, commercial commitment or pilot launch approved. No implementation, paid provisioning or production deployment authorised. Week 1/Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-025 approved as D-073
+
+- Product owner approved a full six-month re-cost against the USD 5,500 planning baseline using minimum controlled-pilot, base-roadmap and expanded-scope/higher-capacity scenarios.
+- Itemise one-time setup and recurring costs, including legal/company-secretarial, privacy/security review, provider usage, testing/devices, operational support, research/travel, taxes/fees and contingency.
+- Separate cash expenditure from founder/team unpaid time and salaries excluded from the earlier baseline; do not treat unpaid capacity as free.
+- Map each cost to roadmap deliverable, month, owner and dependency. Disclose usage assumptions, provider-price/FX sensitivity, estimates, exclusions, confidence and unresolved assumptions. Gather vendor quotes where available; quotes are not spend approval.
+- Any recommendation to retain the baseline with reduced scope, increase budget, phase work or secure resources requires a separate explicit budget-owner/product-owner decision. Preserve security, supplier verification, RFQ integrity and backup/restore controls in any scope change.
+- Assessment-method approval only: no expenditure, revised budget, hiring, contract, provider, paid service, implementation or production deployment authorised. Week 1/Month 1 remain in progress; G1 has not passed.

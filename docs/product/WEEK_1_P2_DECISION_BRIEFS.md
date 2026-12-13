@@ -85,7 +85,7 @@
 | Worklist ID | Outcome | Decision owner | Specialist review | Date | Decision Register ID / evidence |
 |---|---|---|---|---|---|
 | W1-OD-024 | Approved — framework only | Product owner | Research/market lead; trade operations; W1-OD-004 category-risk prerequisites | 14 December 2026 | D-072; PR #60 pending merge |
-| W1-OD-025 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-025 | Approved — assessment method only | Product owner / budget owner | Finance adviser; delivery lead; technical evaluators | 14 December 2026 | D-073; PR #61 pending merge |
 | W1-OD-026 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-027 | Open | Not recorded | Not recorded | — | — |
 
@@ -95,3 +95,8 @@
 ## W1-OD-024 approval record — D-072
 
 Approved 14 December 2026. Adopt a small, deliberately varied controlled-pilot cohort selected through documented evidence and predefined success hypotheses. Buyer criteria: genuine sourcing need aligned to proposed categories, authority to participate, willingness to test RFQ/quotation workflows and provide structured feedback. Supplier criteria: category fit, onboarding-evidence readiness, ability to respond to realistic RFQs and provide structured quotations, and willingness to participate in moderated demonstrations where relevant. Prefer a small number of related categories and stage expansion after an evidence checkpoint. Record expressions of interest separately from binding commitments; participation is not verification, endorsement or a guarantee. Define consent, withdrawal, research-note and confidential-information handling. Establish measurable hypotheses before recruitment covering demand, supplier availability/readiness, RFQ/quotation completion, usability/feedback, operational workload, security and support. Category and cohort selection remain blocked until W1-OD-004 category-risk requirements and initial buyer/supplier discovery evidence are documented. Required evidence includes interviews, demand/pipeline, eligibility/risk assessment, expressions of interest, sample workflows, consent/feedback plan and success hypotheses. This is framework approval only: no category, participant, supplier onboarding, commercial commitment or pilot launch is approved; no implementation, paid provisioning or production deployment is authorised.
+
+
+## W1-OD-025 approval record — D-073
+
+Approved 14 December 2026. Re-cost the full six-month roadmap against the USD 5,500 planning baseline using minimum controlled-pilot, base-roadmap and expanded-scope/higher-capacity scenarios. Itemise setup and recurring costs across professional fees, privacy/security review, provider usage, testing/devices, operational support, research/travel, taxes/fees and contingency. Separate cash expenditure from unpaid founder/team time and salaries excluded from the earlier baseline. Map costs to deliverables, months, owners and dependencies; disclose usage, provider-price/FX sensitivity, estimates, exclusions and confidence. Gather quotes where available without treating them as approval to spend. Any budget or scope recommendation returns for a separate explicit decision; scope changes preserve security, supplier verification, RFQ integrity and backup/restore controls. This approves the assessment method only, not expenditure, revised budget, hiring, contracts, providers, paid services, implementation or deployment.
