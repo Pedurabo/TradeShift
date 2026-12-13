@@ -102,9 +102,9 @@ These are stretch targets, not promises. Supplier and buyer acquisition depends 
 
 ## 9. Current delivery position — 14 December 2026
 
-Week 1 is in progress. The following product-policy decisions are recorded in the Decision Register: D-048 (decision accountability), D-049 (role responsibilities), D-050 (object ownership and tenant-isolation policy), D-051 (Uganda as the sole initial destination market) and D-052 (priority categories for validation and interim restricted-category boundaries).
+Week 1 is in progress. The following product-policy decisions are recorded in the Decision Register: D-048 (decision accountability), D-049 (role responsibilities), D-050 (object ownership and tenant-isolation policy), D-051 (Uganda as the sole initial destination market), D-052 (priority categories for validation and interim restricted-category boundaries) and D-053 (supplier onboarding evidence framework).
 
-W1-OD-005 has a prepared supplier onboarding evidence framework review, merged to `main` through PR #34. It is a review artefact, not an approved supplier evidence policy. Category-specific evidence, qualified legal/trade and privacy review, operational capacity and product-owner approval remain outstanding.
+W1-OD-005 is approved as D-053: a risk- and category-based supplier evidence framework with a small common baseline and explicit verification, exception, re-review and privacy safeguards. Approval establishes product policy only. Category-specific evidence matrices, qualified legal/trade and privacy review, reviewer procedures, access/audit controls and synthetic test evidence remain outstanding before operational use.
 
 No pilot category is open for public listings or trading. No supplier or product is approved. Week 1, Month 1 and G1 are not marked complete; G1 remains pending until its full exit criteria are evidenced and accepted.
 
