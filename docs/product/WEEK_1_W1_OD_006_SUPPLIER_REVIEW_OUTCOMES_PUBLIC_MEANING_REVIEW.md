@@ -1,6 +1,6 @@
 # W1-OD-006 — Supplier review outcomes and public meaning
 
-**Status:** Product-owner decision brief / recommendation for review; no new supplier-status policy is approved by this paper.  
+**Status:** Product-owner approved as D-054 on 14 December 2026. Operational controls, specialist validation and unresolved service/validity parameters remain outstanding.  
 **Prepared:** 14 December 2026.  
 **Decision owner:** Product owner.  
 **Consulted roles:** Onboarding lead; moderator; qualified legal/trade or compliance adviser; privacy adviser; security adviser; customer-success/trade-support lead; buyer/supplier research lead.  
@@ -111,4 +111,4 @@ This recommendation does not:
 - define technical schemas, permission implementation, identity or verification providers;
 - authorise application implementation, paid provisioning, external commitments or production deployment.
 
-**Current disposition:** W1-OD-006 is prepared for product-owner review only. D-042 and D-043 remain the existing approved baseline. The recommendations above do not become policy until the product owner explicitly approves them and required specialist review is completed. Week 1 and Month 1 remain in progress; G1 has not passed.
+**Current disposition:** W1-OD-006 is approved as D-054 on 14 December 2026. This establishes the scoped multi-state supplier-review policy and public-disclosure safeguards only. Qualified Uganda and relevant supplier/source-jurisdiction legal/trade review; privacy review; operational capacity and named authority mapping; exact review-validity periods, appeal windows and service targets; detailed expiry effects; supplier/buyer notification procedures; transition matrix; and synthetic state/transition, access and stale-public-status tests remain outstanding before operational use. D-042 and D-043 remain in force. No supplier, product, category opening, listing, transaction, public disclosure of confidential reasons, technical implementation, paid provisioning or production deployment is authorised. Week 1 and Month 1 remain in progress; G1 has not passed.
