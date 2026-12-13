@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** Week 1 working session (PR #26 merged; GitHub `main` verified at `d0d4df653ea20418ed6886a2cd0894f2d393eb73` before formal approval of W1-OD-001; local `main` synchronisation is not yet verified).
+**Last reviewed:** 14 December 2026 — Week 1 decision review; Uganda initial destination market approved as D-051 on the documentation branch; PR integration pending.
 
 ## Governance rules
 
@@ -45,7 +45,8 @@
 | Work item | Status | Required evidence |
 |---|---|---|
 | Finalise PRD, journeys, role/permission matrix, data classification and threat model | Not started | Reviewed and approved documents |
-| Select 2–3 pilot product categories | Not started | Documented selection rationale and risk review |
+| Confirm initial pilot destination market | Complete — D-051 | Uganda approved as sole initial destination market on 14 Dec 2026; China remains priority supplier-recruitment corridor |
+| Select 2–3 pilot product categories | In review | Buyer/supplier discovery, documented selection rationale and category risk review; no categories approved yet |
 | Conduct buyer and supplier discovery; obtain anchor-participant expressions of interest | Not started | Interview notes and documented expressions of interest |
 | Re-cost budget, staffing/capacity and monthly cash flow | Not started | Costed and reviewed financial plan |
 | Assess identity, video, storage, notifications, payments, FX and hosting options | Not started | Provider comparison and due-diligence record; no provider presumed selected |
