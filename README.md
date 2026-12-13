@@ -17,9 +17,14 @@
 
 Give businesses one place to establish, operate, market, measure and grow their digital presence. Tradeshift combines software, professional services, customer collaboration and measurable business outcomes.
 
+## Market problem and differentiation
+
+The market opportunity, customer problem hypotheses, competitor benchmarking framework, discovery interview plan and proposed MVP implications are documented in [Market Problem and Competitive Gap Analysis](docs/market/MARKET_PROBLEM_AND_COMPETITIVE_GAP_ANALYSIS.md).
+
 ## Documentation
 
 - [Product strategy and commercial model](docs/product/PRODUCT_STRATEGY.md)
+- [Market problem and competitive gap analysis](docs/market/MARKET_PROBLEM_AND_COMPETITIVE_GAP_ANALYSIS.md)
 - [Implementation and system architecture](docs/architecture/IMPLEMENTATION_BLUEPRINT.md)
 - [Domain boundaries and application structure](docs/architecture/DOMAIN_BOUNDARIES.md)
 - [Initial database design](docs/architecture/DATABASE_DESIGN.md)
