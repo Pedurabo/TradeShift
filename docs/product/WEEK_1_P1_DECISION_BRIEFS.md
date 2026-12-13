@@ -214,3 +214,8 @@ Recommendations below are proposed defaults to make review concrete. They must b
 | W1-OD-020–023 | Open | Not recorded | Not recorded | — | — |
 
 **Acceptance boundary:** recommendations only except W1-OD-011 (D-059), W1-OD-012 (D-060) and W1-OD-013 (D-061), approved on 14 December 2026. Both are product-policy decisions only; neither opens a category, approves suppliers/RFQs/transactions, establishes legal compliance, appoints operational owners, selects providers, authorises implementation or establishes test success.
+
+
+## W1-OD-014 — Tradeshift Live event governance — decision record
+
+**Approved as D-062 on 14 December 2026.** Initial controlled-pilot demonstrations require an eligible supplier profile and approved listing; prior approval by a designated event owner for scope, schedule and intended audience; separate supplier presenter and Tradeshift moderator responsibilities; invited/eligible attendance; defined conduct, prohibited-content, reporting, removal and escalation procedures; and explicit wording that hosting is not an endorsement or guarantee. Recording/replay stay off by default and require separate W1-OD-015 approval and privacy/legal review. Event playbook, audience rules, moderation capacity, privacy/security review and synthetic tests remain outstanding. No video provider or technical implementation is selected.
