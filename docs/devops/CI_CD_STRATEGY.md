@@ -1,6 +1,6 @@
 # CI/CD Strategy and Implementation Plan
 
-**Status:** Initial strategy baseline; implementation not yet operational  
+**Status:** Repository-bootstrap CI established and remotely verified on PR #1; full application CI/CD remains incomplete; PR integration pending  
 **Orchestration proposal:** GitHub Actions (Decision D-032)  
 **Scope:** Continuous integration first; controlled delivery design without production deployment  
 **Governing sources:** [Vision Board](../product/VISION_BOARD.md), [Roadmap](../delivery/ROADMAP.md), [Engineering Standards](../engineering/ENGINEERING_STANDARDS.md), [Decision Register](../DECISIONS.md)
@@ -9,7 +9,7 @@
 
 Establish a repeatable delivery system that detects defects early, enforces engineering quality, protects secrets and tenant data, and produces traceable release artifacts for the unified Tradeshift product.
 
-CI must be operational before application feature development resumes, in accordance with D-030 and D-031. The initial pipeline must not pretend that unselected technology stacks or nonexistent application components can already be built.
+The repository-bootstrap CI is the initial engineering foundation accepted for resuming application development under D-034. Extend CI alongside the approved Android, browser and backend architecture and real application scaffolds. Do not pretend that unselected technology stacks or nonexistent application components can already be built.
 
 ## 2. Delivery principles
 
@@ -121,7 +121,7 @@ Do not publish secrets, environment files, signing keys, private documents, raw 
 | Environment | Purpose | Current state | Activation condition |
 |---|---|---|---|
 | Local | Developer validation | Available | Follow documented toolchain setup |
-| CI | Automated isolated validation | Not implemented | Workflow committed and successful representative runs |
+| CI | Repository-bootstrap PR validation | Implemented on PR #1; merge to `main` pending | PR workflow run succeeds; PR #1 reviewed and explicitly approved for merge |
 | Staging | Pre-release integration | Not selected/configured | Provider and architecture approved; protected environment and test data defined |
 | Production | Live pilot service | Not authorised | Explicit approval plus G6/release-readiness evidence |
 
@@ -163,3 +163,117 @@ The CI foundation may be marked operational only when evidence demonstrates:
 - no deployment or production credentials are present in the PR workflow.
 
 Full application CI remains incomplete until the real Android, browser and backend build/test jobs are implemented and demonstrated. CI foundation completion alone does not complete Month 1 or G1.
+
+
+## 13. Bootstrap workflow implementation evidence — 13 December 2026
+
+The first repository-only workflow is implemented at `.github/workflows/repository-ci.yml` on feature branch `ci/repository-bootstrap`. It runs for pull requests targeting `main`, pushes to `main`, and manual dispatch. It has read-only `contents` permissions, a SHA-pinned checkout action, disabled persisted checkout credentials, concurrency cancellation and a ten-minute job timeout. It does not receive secrets or deploy.
+
+The validator at `scripts/ci/validate_repository.py` uses only the Python standard library. It checks tracked Markdown inline local links, workflow permission/action-pin/trigger guardrails, and selected high-confidence private-key/token patterns. Unit tests are in `tests/ci/test_validate_repository.py`.
+
+Execution evidence:
+- Positive PR #1: run `49126882550` succeeded; all workflow steps passed.
+- Negative PR #2: run `49126951547` failed at the repository validation step after a deliberately broken local Markdown link was added; validator unit tests passed. The probe PR was closed unmerged.
+- Historical observation from the initial connector-based inspection. Superseded on 13 December 2026: main-branch protection was applied through GitHub CLI and verified. Strict required status checks, the `Repository validation` context and administrator enforcement are enabled; force pushes and branch deletion are disabled.
+
+At the time of this historical observation, the bootstrap workflow was functioning on a PR but was not yet an enforced merge gate. Main-branch protection was subsequently enabled and verified. The bootstrap workflow still does not constitute full application CI. PR #1 remains unmerged pending review. Do not enable production deployment or resume application feature development on the strength of this bootstrap pipeline alone.
+
+
+The evidence-record update on PR #1 also passed a subsequent workflow execution: run `49127071010` completed successfully against head commit `b37729f8f1440cdd5d1a0ef4f39b14a496f5f1f7`. PR #1 remains open and unmerged pending product-owner review.
+
+
+**Validation boundary:** Run `49127220695` completed successfully for final PR head `7de9342f047558f508990c6015c53e536e5f58f0`. All workflow steps passed.
+
+
+The subsequent tracker evidence update is also on the PR branch; it is subject to the same pull-request workflow before merge.
+
+### 13 December 2026 — Verified repository protection and validator hardening
+
+- Main branch protection is enabled and verified through GitHub CLI.
+- Strict required status checks are enabled, with `Repository validation` as the required context.
+- Administrator enforcement is enabled. Force pushes and branch deletion are disabled.
+- The repository validator now rejects write permissions in top-level and job-level workflow permission mappings and requires top-level `contents: read`.
+- Fine-grained GitHub token detection and additional regression tests have been added.
+- Local evidence: 12 unit tests passed; repository validation passed against 17 Markdown files, 1 workflow and 20 tracked files.
+- The updated implementation remains on PR #1 pending commit, push, fresh remote CI verification and review.
+- Markdown link validation currently covers inline Markdown destinations, not reference-style Markdown or HTML links.
+
+### 13 December 2026 — Fresh CI evidence verified
+
+- Verified GitHub Actions run `49128912966` against commit `a148d1f0045529a321e64caaea43dcd25de0c700`.
+- The `Repository CI` workflow completed successfully.
+- The required `Repository validation` PR check passed, with no failing or pending checks.
+- PR #1 remains open and unmerged.
+- This evidence confirms the repository-bootstrap validation gate only. It is not evidence that Android, backend, browser application, release, or deployment pipelines are complete.
+- Application feature work remains frozen while the DevOps/CI-CD objectives are reviewed.
+
+Evidence:
+- https://github.com/Pedurabo/TradeShift/actions/runs/49128912966
+- https://github.com/Pedurabo/TradeShift/pull/1
+
+### 13 December 2026 — Expanded validator hardening (local and remote verification)
+
+The repository validator and its tests have been expanded on `ci/repository-bootstrap`.
+
+Implemented checks and regression coverage:
+- Inline Markdown link extraction, including nested parentheses and angle-bracket destinations, while excluding image destinations.
+- Repository traversal protection and detection of missing local link targets.
+- Explicit workflow permission mappings, required top-level `contents: read`, and rejection of write permissions at top-level or job-level scope.
+- Rejection of `pull_request_target` and `write-all`.
+- Detection of common dot-notation and bracket-notation secret references, and serialized `secrets` context expressions.
+- Full 40-character SHA pinning for external workflow actions.
+- Detection of selected private-key and token patterns in tracked text files.
+- Binary files are skipped by the text scanner; oversized text files are reported rather than silently skipped.
+
+Local verification:
+- 22 unit tests passed.
+- Repository validation passed: 17 Markdown files, 1 workflow file and 20 tracked files inspected.
+- `git diff --check` passed.
+
+Validation boundaries:
+- Workflow inspection uses lightweight regular expressions and indentation checks; it is not a complete YAML parser.
+- Markdown validation covers inline links, not all reference-style Markdown, HTML links or every valid Markdown construct.
+- Secret detection uses selected patterns and size limits. It is not a substitute for a dedicated secret-scanning service.
+- Binary detection is based on a NUL-byte check and is not a comprehensive file-type classifier.
+
+Remote verification:
+- Commit `42e242b6ab0431be5daba688b42a8e441ef18bb3` was pushed to `ci/repository-bootstrap` and verified as PR #1 head.
+- GitHub Actions run `49131173091` completed successfully against that exact commit.
+- The required PR check `Repository CI/Repository validation` passed.
+- PR #1 remains open and unmerged; no merge was performed.
+- Main branch protection was independently verified: strict required status checks, `Repository validation`, and administrator enforcement enabled; force pushes and branch deletion disabled.
+- This verifies the repository-bootstrap validation workflow only. It does not complete full application CI/CD, operational readiness, Month 1 or G1. Application feature development remains frozen.
+
+## Application build/test matrix design — 13 December 2026
+
+The component-level build and test requirements are defined in `BUILD_TEST_MATRIX.md`.
+
+The matrix covers Android, browser, backend, shared domain/contracts, database changes and repository governance. It preserves the approved single-product scope: Android and browser experiences are both in the six-month plan.
+
+Implementation remains gated on actual project scaffolds and approved framework/toolchain decisions. The backend framework and persistence approach remain Month 1 decisions. No framework-specific commands, application build jobs, paid infrastructure, deployment jobs or release credentials are introduced by this design.
+
+The repository-bootstrap workflow remains the only implemented CI workflow. Android, browser, backend, shared-contract and database jobs remain pending. Full application CI/CD, operational readiness, Month 1 and G1 are not complete. Application feature development remains frozen during this CI/CD design task.
+
+## 13 December 2026 — Latest checkout action and CI verification
+
+- Updated `actions/checkout` to v7.0.1, pinned to verified commit SHA `3d3c42e5aac5ba805825da76410c181273ba90b1` (Node.js 24 runtime).
+- Disabled persisted checkout credentials; workflow permissions remain read-only.
+- Local verification: 22 repository-validator unit tests passed.
+- Repository validation passed: 18 Markdown files, 1 workflow file and 21 tracked files inspected.
+- `git diff --check` passed after normalising the workflow file ending.
+- Commit `ec9c890110ea97f3f65106d75ca5991c683bf378` was verified by GitHub Actions run `49133046034`; the run completed successfully against that exact commit.
+- PR #1 remains open and unmerged. Main-branch protection and the required `Repository validation` status check remain configured and verified.
+- This evidence covers repository-bootstrap CI only. Application component checks, dependency vulnerability scanning, comprehensive secret scanning, trusted build artifacts, SBOM/provenance, staging and production delivery remain incomplete or approval-gated.
+
+
+## 14. Current milestone boundary — 13 December 2026
+
+The repository-bootstrap CI milestone is recorded as **established**, not as a complete end-to-end CI/CD pipeline. The latest verified run is GitHub Actions run `49133552430` for PR #1 head commit `d0642d4705cc03520f25a669146f23512a64e0bd`. PR #1 remains open and unmerged; therefore the workflow's integration into `main` is still pending.
+
+Application development may proceed under Decision D-034. Add component-specific checks as the approved architecture and implementation become real:
+- Android: Gradle/Kotlin formatting, static analysis, unit tests, instrumentation tests where appropriate, and reproducible APK/AAB build checks.
+- Browser: the selected framework's formatting/lint, type checking, unit/E2E tests and production build.
+- Backend: selected framework's lint/static analysis, unit/integration tests, API contract checks and build.
+- Shared contracts and database: compatibility tests, migration validation against disposable test databases, and tenant/security tests.
+
+The following remain incomplete: full component CI, integrated end-to-end tests, trusted build artifact publication and provenance, SBOM/retention policy, staging deployment, production release automation and operational rollback. Production deployment remains disabled and unauthorised. This status supersedes earlier statements in this strategy that application development must remain frozen until a complete application CI/CD matrix exists.

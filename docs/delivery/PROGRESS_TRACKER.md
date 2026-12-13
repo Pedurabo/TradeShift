@@ -16,7 +16,7 @@
 
 ## Current project state
 
-- **Overall:** Planning baseline; application feature development is frozen by D-030. DevOps/CI-CD foundation is the active first workstream.
+- **Overall:** Application development is active. Repository-bootstrap CI is established on PR #1; full application CI/CD remains incomplete and will expand alongside the Android, browser and backend foundations.
 - **Current stage:** Pre-start handover into Month 1. The formal Month 1 window begins 14 December 2026.
 - **Development workflow:** Android Studio primary IDE; Kotlin and Jetpack Compose for the Android direction; PowerShell for local scripts and execution.
 - **Architecture decisions still open:** backend framework, persistence/data-access approach and hosting. The six-month release includes Android and the browser-based public, buyer, supplier, staff and admin experiences required by the roadmap (Decision D-029).
@@ -24,18 +24,18 @@
 - **Milestones completed:** None.
 - **Current gate:** G0/G1 not passed.
 
-## Active workstream — Engineering standards and CI/CD
-**Status:** In progress as a planning/design priority; no workflow implemented or executed yet.
+## Active workstream — Application foundation
+**Status:** Active. The repository-bootstrap CI implementation is established on PR #1 and has successful remote verification; integration into `main` remains pending because PR #1 is open and unmerged. Full application CI/CD is incomplete.
 
 | Work item | Status | Required evidence |
 |---|---|---|
-| Freeze application feature development | Complete | Product-owner instruction; D-030 |
+| Application development freeze | Superseded by D-034 | Product-owner direction recorded 13 Dec 2026 |
 | Inspect existing GitHub Actions configuration | Complete | Current main root inspection found no .github directory/workflows |
-| Define engineering standards and branch/PR policy | Draft documented; review/configuration pending | `docs/engineering/ENGINEERING_STANDARDS.md`; branch protection and reviewer controls still need approval/configuration and verification |
+| Define engineering standards and branch/PR policy | Standards documented; branch protection verified | `docs/engineering/ENGINEERING_STANDARDS.md`; main branch protection independently verified through GitHub CLI |
 | Define CI/CD architecture, quality gates and release controls | Draft documented; review pending | `docs/devops/CI_CD_STRATEGY.md`; no provider or production deployment selected |
-| Implement repository-bootstrap pull-request CI | Not started | Committed workflow, successful representative PR run and negative/failing-check evidence |
+| Implement repository-bootstrap pull-request CI | Established on PR #1; successful remote run verified; merge pending | GitHub Actions run 49133552430 completed successfully for PR #1 head commit `d0642d4705cc03520f25a669146f23512a64e0bd`; PR #1 remains open and unmerged |
 | Implement Android, browser and backend build/test matrix | Blocked pending architecture and application scaffolds | Approved stack decisions and real component build/test commands |
-| Configure and verify GitHub branch protection/required checks | Not started | GitHub settings evidence; do not assume protections are enabled |
+| Configure and verify GitHub branch protection/required checks | Configured and independently verified | Strict required checks; `Repository validation`; administrator enforcement; force pushes and branch deletion disabled |
 | Define artifact, staging and production approval controls | Strategy documented; implementation not started | Approved release strategy; protected environments and no production deployment |
 
 ## Month 1 — Validate, design and establish foundations
@@ -107,7 +107,7 @@ All of the following are required:
 - Repository inspection found no .github directory or existing GitHub Actions workflow at the current main revision. The repository root currently contains README.md and docs/.
 - Android Studio 2026.2.3.6 and its bundled OpenJDK 25.0.4.1 were verified; Android SDK and ADB are present. Local Git trust was configured for the exact project directory; the local status showed an untracked .idea/ directory, which is local IDE metadata and must not be committed by default.
 - CI/CD design and implementation are now the active workstream. Application features, paid infrastructure and production deployment remain frozen.
-- No CI workflow has yet been implemented or run. No milestone or gate is marked complete.
+- At this earlier point in the 13 December work session, no CI workflow had yet been implemented or run. Subsequent entries record its implementation and execution. No milestone or gate was marked complete.
 
 
 ### 13 December 2026 — Engineering and CI/CD baseline documents created
@@ -115,6 +115,113 @@ All of the following are required:
 - Added `docs/engineering/ENGINEERING_STANDARDS.md` covering repository governance, branching, PR review, commit conventions, architecture boundaries, testing, security, data handling and release discipline.
 - Added `docs/devops/CI_CD_STRATEGY.md` defining PR validation, main-branch integration, artifact traceability, staged delivery controls and the implementation sequence.
 - Updated README documentation navigation and the active workstream table.
-- These documents are initial baselines for product-owner review; branch protection, required checks and CI workflows are not yet configured or operational.
+- At the time these baseline documents were created, branch protection and executable CI were still pending. Subsequent entries record workflow implementation, successful and negative test runs, and verified main-branch protection.
 - The first executable workflow must validate the repository as it exists today. Android/browser/backend build jobs remain pending approved architecture and actual application scaffolds.
 - No production deployment, paid provisioning, application feature implementation or milestone completion is claimed.
+
+
+### 13 December 2026 — Repository-bootstrap CI implementation started
+- Re-read the Vision Board, current revised Roadmap, Decision Register, Engineering Standards and CI/CD Strategy before implementation.
+- Created feature branch `ci/repository-bootstrap` from the verified `main` baseline; application feature freeze remains in force.
+- Added a pull-request and main-branch GitHub Actions workflow with explicit read-only permissions, a SHA-pinned checkout action, disabled persisted checkout credentials, concurrency cancellation and a bounded job timeout.
+- Added a Python standard-library validator for tracked Markdown local links, workflow security guardrails and selected high-confidence credential/private-key patterns.
+- Added unit tests for Markdown target extraction, broken-link detection, action SHA pinning and rejection of the privileged `pull_request_target` trigger. The broken-link test uses a temporary directory so the intentionally invalid sample is not itself committed as a Markdown document.
+- PR #1 (https://github.com/Pedurabo/TradeShift/pull/1) triggered GitHub Actions run 49126882550 and passed all steps. After the evidence updates, the latest PR head commit also passed run 49127071010.
+- A separate temporary PR #2 introduced a deliberately broken local Markdown link. Run 49126951547 failed specifically at the repository-validation step while its unit tests passed; PR #2 was then closed unmerged. This demonstrates the validator's failure path. (https://github.com/Pedurabo/TradeShift/actions/runs/49126951547)
+- Historical observation from the initial connector-based inspection, before branch protection was configured. Superseded on 13 December 2026: main-branch protection was enabled and independently verified through GitHub CLI. See the later CI security hardening and branch protection verification entry.
+- At that historical point, the workflow had not been merged. The later branch-protection verification is recorded below; PR integration remains pending.
+
+
+### 13 December 2026 — Repository CI positive and negative execution evidence
+- PR #1: GitHub Actions run `49126882550` completed successfully. Checkout, Python runtime, validator unit tests, and tracked Markdown/workflow-security/secret-hygiene validation all passed.
+- PR #2: a separate temporary draft PR introduced a deliberately broken local Markdown link. Run `49126951547` completed with failure at the repository validation step; unit tests passed. The PR was closed without merging, so the invalid document was not introduced into `main`.
+- Historical observation from the initial connector-based inspection. The later GitHub CLI verification supersedes this result: strict required status checks, the `Repository validation` context and administrator enforcement are enabled; force pushes and branch deletion are disabled.
+- The bootstrap pipeline has demonstrated both success and failure behaviour on pull requests. The main PR remains open and unmerged pending review. Application feature freeze remains in force; no milestone is complete.
+
+
+### 13 December 2026 — CI evidence documentation revalidated
+- Updated the PR branch tracker and CI/CD strategy with the positive and negative workflow execution evidence.
+- The documentation update triggered another PR workflow run, `49127071010`, which completed successfully against head commit `b37729f8f1440cdd5d1a0ef4f39b14a496f5f1f7`.
+- PR #1 remains open and unmerged pending product-owner review. The CI check is passing on its latest head.
+
+
+**Final-head validation:** GitHub Actions run `49127220695` completed successfully for final PR head `7de9342f047558f508990c6015c53e536e5f58f0`. All workflow steps passed.
+
+
+### 13 December 2026 — Final CI branch-head validation
+- GitHub Actions run `49127220695` completed successfully for PR #1 head commit `7de9342f047558f508990c6015c53e536e5f58f0`.
+- The positive and negative test evidence is now recorded. PR #1 remains open and unmerged for review.
+
+### 13 December 2026 — CI security hardening and branch protection verification
+
+- Extended the repository validator to inspect permission mappings at workflow and job level and reject write permissions, including `id-token: write`.
+- Required an explicit top-level permissions mapping with `contents: read`.
+- Added detection for fine-grained GitHub personal access token patterns and additional high-confidence credential formats.
+- Added regression coverage for permission escalation, missing permissions, exposed workflow secrets, unpinned actions, repository path traversal and credential detection.
+- Local verification: 12 unit tests passed. Repository validation passed for 17 Markdown files, 1 workflow file and 20 tracked files.
+- `git diff --check` completed successfully. Windows line-ending conversion warnings were informational.
+- Main branch protection was independently verified through GitHub CLI: strict required status checks enabled; `Repository validation` required; administrator enforcement enabled; force pushes and branch deletion disabled.
+- PR #1 remains open and unmerged. The security-hardening changes and documentation reconciliation are pending commit, push and a fresh GitHub Actions run.
+- Markdown validation currently covers inline Markdown links; reference-style Markdown links and HTML links remain outside its implemented coverage.
+- No roadmap milestone or gate is marked complete. Application development remains frozen while the DevOps-first workstream continues.
+
+### 13 December 2026 — Fresh CI evidence verified
+
+- Commit `a148d1f0045529a321e64caaea43dcd25de0c700` was confirmed on the remote `ci/repository-bootstrap` branch and as PR #1's head.
+- GitHub Actions run `49128912966` completed with conclusion `success` for that exact commit.
+- Workflow: `Repository CI`.
+- Required PR status check: `Repository validation` — successful.
+- GitHub reported zero cancelled, failing, skipped, or pending checks.
+- PR #1 remains open and unmerged. No merge was performed.
+- This verifies the repository validation workflow and its required-check integration for this feature-branch revision. It does not establish that the full application CI/CD pipeline is complete.
+- Application feature development remains frozen pending completion and review of the approved DevOps/CI-CD work.
+- No roadmap gate or delivery milestone is marked complete by this evidence alone.
+
+Evidence:
+- CI run: https://github.com/Pedurabo/TradeShift/actions/runs/49128912966
+- Pull request: https://github.com/Pedurabo/TradeShift/pull/1
+
+### 13 December 2026 — Expanded repository validator hardening (local and remote verification)
+
+- Expanded the repository validator's regression suite from 12 to 22 tests.
+- Markdown link extraction now handles nested parentheses and angle-bracket destinations and excludes image destinations.
+- Workflow guardrails now test explicit permission mappings, prohibit write permissions, require top-level `contents: read`, reject `pull_request_target`, detect common secret-context expression forms, and require full SHA pins for external actions.
+- Secret-pattern scanning now skips detected binary files, reports oversized text files that exceed the 1 MB scan limit, and reports inspection errors rather than silently ignoring unreadable text files.
+- Local unit tests: 22 passed.
+- Full repository validation passed: 17 Markdown files, 1 workflow file and 20 tracked files inspected.
+- `git diff --check` passed. Windows LF-to-CRLF conversion warnings were informational.
+- Commit `42e242b6ab0431be5daba688b42a8e441ef18bb3` was pushed to `ci/repository-bootstrap` and verified as PR #1 head. GitHub Actions run `49131173091` completed successfully against that exact commit.
+- The workflow permission and Markdown checks remain lightweight pattern-based checks, not full YAML or Markdown parsers. Secret detection is a limited pattern scan, not comprehensive secret scanning.
+- Required PR check `Repository CI/Repository validation` passed. PR #1 remains open and unmerged. No roadmap milestone or gate is marked complete. Application feature development remains frozen.
+
+## 13 December 2026 — Application build/test matrix design
+
+- Added `docs/devops/BUILD_TEST_MATRIX.md` defining the planned Android, browser, backend, shared-domain/contracts, database and repository validation matrix.
+- Reviewed the authoritative Vision Board and delivery roadmap on `main` before defining the matrix.
+- Preserved the six-month Android and browser product scope; neither experience is deferred.
+- Preserved the modular-monolith direction and left backend framework and persistence choices for Month 1 approval.
+- Documented execution, least-privilege, test isolation, migration safety, artifact and release-control requirements.
+- No application scaffold, framework, dependency, build job, deployment workflow or production infrastructure was introduced.
+- Existing repository-bootstrap CI remains the only implemented workflow. Application component jobs remain pending real scaffolds and approved toolchains.
+- This is a design/documentation deliverable only. It does not complete full application CI/CD, operational readiness, Month 1 or G1. No roadmap gate is marked complete.
+
+### 13 December 2026 — Checkout action update and latest CI verification
+
+- Updated the repository workflow to `actions/checkout` v7.0.1, pinned to full commit SHA `3d3c42e5aac5ba805825da76410c181273ba90b1`.
+- The updated action uses the Node.js 24 runtime.
+- Local unit tests: 22 passed.
+- Repository validation passed: 18 Markdown files, 1 workflow file and 21 tracked files inspected.
+- Workflow file ending normalised; `git diff --check` passed.
+- Commit `ec9c890110ea97f3f65106d75ca5991c683bf378` passed GitHub Actions run `49133046034` against the exact commit.
+- PR #1 remains open and unmerged. No application code or deployment configuration was changed.
+- Repository-bootstrap CI is verified; full application CI/CD, Month 1 and G1 remain incomplete.
+
+
+### 13 December 2026 — CI bootstrap accepted; application development resumed
+- Product owner directed that work return to application development rather than continue local CI-validator hardening.
+- Recorded D-034, superseding the application-development freeze in D-030.
+- Repository-bootstrap workflow evidence: GitHub Actions run 49133552430 completed successfully for PR #1 head commit d0642d4705cc03520f25a669146f23512a64e0bd.
+- PR #1 remains open and unmerged; no merge was performed. The workflow is on the PR branch and its integration into main is pending.
+- Status boundary: repository-bootstrap CI is established; full application CI/CD is not complete. Android, browser, backend, database/shared-contract checks, trusted artifacts and delivery stages remain to be implemented as the real product foundations are built.
+- Application development is now the active workstream. First priority is Month 1 architecture and security design for identity, organisation tenancy, RBAC and audit, while preserving Android and browser client scope.
+- No production deployment, paid provider provisioning or production credentials authorised.
