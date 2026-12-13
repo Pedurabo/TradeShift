@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (after PRs #1, #3, #4, #5, #6, #7, #8, #9 and #10 merged; local `main` synchronised through PR #10 merge commit `42d3c543ee240dc20da6d0824ae296603f1374e5`).
+**Last reviewed:** 13 December 2026 (after PR #13 merged; GitHub `main` verified at `4942b64229e0fbd7b612ffcde3fc7001afbaebc1`; local `main` synchronisation is not yet verified).
 
 ## Governance rules
 
@@ -337,3 +337,15 @@ Evidence:
 - PR #11 (J-01 acceptance-test specification) was merged into main after review (merge commit dd65dcc9e93c90351a6d4b324c3b85c2879278c3). Its acceptance scenarios remain unexecuted; J-01 remains in progress.
 - Week 1 begins 14 December 2026. This preparation on 13 December does not complete Week 1, Month 1 or G1.
 - PR #12 required reconciliation after PR #11 advanced main. The J-02 walkthrough was reapplied to the updated main baseline while preserving the J-01 acceptance-specification references and progress record.
+
+
+## Current-state reconciliation — 13 December 2026 (PR #13)
+
+- GitHub `main` was independently verified at merge commit `4942b64229e0fbd7b612ffcde3fc7001afbaebc1`.
+- PR #13 merged the reconciled J-02 supplier onboarding/product-publication walkthrough, preserving PR #11's J-01 acceptance-test specification references and progress history.
+- PR #12 was closed unmerged as superseded after its branch conflicted with the PR #11 main-branch update. Its J-02 work was carried forward in reconciled form by PR #13; no J-02 content was intentionally discarded.
+- The PR #13 head CI run `49149081774` completed successfully. A separate post-merge push run for the merge SHA was not verified; do not infer it from the PR-head result.
+- The local working copy was last reported at the earlier PR #10 merge commit. Its fast-forward to the current remote `main` has not yet been confirmed. The preservation stash remains untouched.
+- Drafted `docs/product/J02_ACCEPTANCE_TEST_SPEC.md` with 25 scenarios covering supplier privacy/isolation, application ownership, reviewer scope, evidence handling, separate supplier review and listing moderation, publication, D-043 preservation and auditability. Policy-dependent scenarios are explicitly blocked pending approval.
+- J-02 walkthrough and acceptance-test specification remain draft artefacts. No supplier checks, test execution, implementation, provider selection, paid provisioning or deployment is claimed.
+- Week 1 begins 14 December 2026. This preparation does not mark Week 1, Month 1 or G1 complete.
