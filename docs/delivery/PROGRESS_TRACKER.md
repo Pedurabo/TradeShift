@@ -701,9 +701,12 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - PR #45 recorded D-059 and merged to main at `54d90edab3aff84cbdc2809e74e15cdc34fc0fea`; exact-head Repository CI run `49172052301` passed. Week 1 and Month 1 remain in progress; G1 has not passed.
 
 
-### 14 December 2026 — W1-OD-012 review prepared
+### 14 December 2026 — W1-OD-012 approved as D-060
 
 - Prepared `docs/product/WEEK_1_W1_OD_012_RFQ_FIELDS_ATTACHMENTS_LIFECYCLE_REVIEW.md` and linked it from the P1 decision brief and open decision worklist.
 - Recommendation: structured core RFQ fields with category-specific optional fields; private recipient-scoped attachments; immutable issued versions; material changes through new versions and consistent invitee notification; explicit timezone-aware deadlines/extensions; explicit close/withdrawal; no silent or default late-response acceptance.
-- Product-owner decision pending. Pilot-category field matrix, buyer/supplier usability, file-handling requirements, field-level disclosure, security/privacy/legal review and synthetic lifecycle tests remain outstanding. No file limits, retention duration, provider or technical architecture selected.
+- Product owner approved the recommendation as D-060. Structured-core RFQ fields with category-specific optional fields, private recipient-scoped attachments, immutable issued versions, material revision notices, consistent deadline extensions, explicit closure/withdrawal and no silent/default late-response acceptance govern the initial controlled pilot.
+- Pilot-category field matrix, buyer/supplier usability, file-handling requirements, field-level disclosure, security/privacy/legal review and synthetic lifecycle tests remain outstanding. No file limits, retention duration, provider or technical architecture selected.
 - D-059 is merged to main through PR #45; exact-head Repository CI run `49172052301` passed. Week 1 and Month 1 remain in progress; G1 has not passed.
+
+- D-060 is product policy only; it opens no category, approves no supplier/RFQ/transaction, establishes no lawful basis or legal compliance, and authorises no implementation, paid provisioning or production deployment.
