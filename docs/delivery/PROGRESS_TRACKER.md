@@ -19,7 +19,7 @@
 - **Overall:** Planning baseline; implementation has not yet started.
 - **Current stage:** Pre-start handover into Month 1. The formal Month 1 window begins 14 December 2026.
 - **Development workflow:** Android Studio primary IDE; Kotlin and Jetpack Compose for the Android direction; PowerShell for local scripts and execution.
-- **Architecture decisions still open:** backend framework, persistence/data-access approach, hosting, and whether browser access is part of the six-month release alongside Android.
+- **Architecture decisions still open:** backend framework, persistence/data-access approach and hosting. The six-month release includes Android and the browser-based public, buyer, supplier, staff and admin experiences required by the roadmap (Decision D-029).
 - **Superseded direction:** Do not implement the earlier Next.js/React/TypeScript/Prisma proposal by default.
 - **Milestones completed:** None.
 - **Current gate:** G0/G1 not passed.
@@ -38,7 +38,7 @@
 | Review brand, marketplace, privacy, cross-border data, restricted goods, sanctions/export, import, payments and live-content legal risks | Not started | Legal risk register and professional-review actions |
 | Establish repository standards, CI, environments, coding conventions, issue templates and release evidence | Not started | Committed configuration and successful CI evidence |
 | Design organisation tenancy, RBAC, audit and core domain contracts | Not started | Reviewed architecture and security design |
-| Confirm six-month client-surface scope (Android and/or browser) | Blocked on product-owner decision | Recorded decision in `docs/DECISIONS.md` |
+| Confirm six-month client-surface scope | Complete | Decision D-029 confirms Android plus browser experiences required by the roadmap |
 
 ### Gate G1 — Month 1 exit
 **Status:** Not passed.
@@ -70,7 +70,7 @@ All of the following are required:
 - Corrected the README so it no longer presents the superseded stack as a locked decision.
 - Recorded this tracker as the live milestone/status record.
 - No milestone marked complete; no implementation or external provisioning claimed.
-- Open decision: whether browser access is required in the six-month release alongside Android.
+- Confirmed from the existing roadmap and recorded as D-029: Android and browser experiences are both in the six-month release; browser portals will not be deferred.
 
 ## Change log
 
@@ -78,3 +78,4 @@ All of the following are required:
 |---|---|---|
 | 13 Dec 2026 | Initial progress tracker created; Month 1 correctly recorded as not started and G1 as not passed | This commit and Decision Register D-024–D-028 |
 | 13 Dec 2026 | README aligned with Android development direction and unresolved architecture decisions | README commit |
+| 13 Dec 2026 | Confirmed Android plus browser client surfaces from the existing Month 2 roadmap; recorded D-029 | Decision Register commit |
