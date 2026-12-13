@@ -16,7 +16,7 @@
 
 ## Current project state
 
-- **Overall:** Planning baseline; application feature development is frozen by D-030. DevOps/CI-CD foundation is the active first workstream.
+- **Overall:** Application development is active. Repository-bootstrap CI is established on PR #1; full application CI/CD remains incomplete and will expand alongside the Android, browser and backend foundations.
 - **Current stage:** Pre-start handover into Month 1. The formal Month 1 window begins 14 December 2026.
 - **Development workflow:** Android Studio primary IDE; Kotlin and Jetpack Compose for the Android direction; PowerShell for local scripts and execution.
 - **Architecture decisions still open:** backend framework, persistence/data-access approach and hosting. The six-month release includes Android and the browser-based public, buyer, supplier, staff and admin experiences required by the roadmap (Decision D-029).
@@ -24,16 +24,16 @@
 - **Milestones completed:** None.
 - **Current gate:** G0/G1 not passed.
 
-## Active workstream — Engineering standards and CI/CD
-**Status:** In progress; repository-bootstrap CI is implemented and remotely verified. Full application CI/CD remains incomplete.
+## Active workstream — Application foundation
+**Status:** Active. The repository-bootstrap CI implementation is established on PR #1 and has successful remote verification; integration into `main` remains pending because PR #1 is open and unmerged. Full application CI/CD is incomplete.
 
 | Work item | Status | Required evidence |
 |---|---|---|
-| Freeze application feature development | Complete | Product-owner instruction; D-030 |
+| Application development freeze | Superseded by D-034 | Product-owner direction recorded 13 Dec 2026 |
 | Inspect existing GitHub Actions configuration | Complete | Current main root inspection found no .github directory/workflows |
 | Define engineering standards and branch/PR policy | Standards documented; branch protection verified | `docs/engineering/ENGINEERING_STANDARDS.md`; main branch protection independently verified through GitHub CLI |
 | Define CI/CD architecture, quality gates and release controls | Draft documented; review pending | `docs/devops/CI_CD_STRATEGY.md`; no provider or production deployment selected |
-| Implement repository-bootstrap pull-request CI | Implemented; local and remote validation passed; PR review/merge pending | 22 unit tests passed; repository validation passed; checkout v7.0.1 pinned to full SHA; GitHub Actions run 49133046034 succeeded against commit ec9c890110ea97f3f65106d75ca5991c683bf378 |
+| Implement repository-bootstrap pull-request CI | Established on PR #1; successful remote run verified; merge pending | GitHub Actions run 49133552430 completed successfully for PR #1 head commit `d0642d4705cc03520f25a669146f23512a64e0bd`; PR #1 remains open and unmerged |
 | Implement Android, browser and backend build/test matrix | Blocked pending architecture and application scaffolds | Approved stack decisions and real component build/test commands |
 | Configure and verify GitHub branch protection/required checks | Configured and independently verified | Strict required checks; `Repository validation`; administrator enforcement; force pushes and branch deletion disabled |
 | Define artifact, staging and production approval controls | Strategy documented; implementation not started | Approved release strategy; protected environments and no production deployment |
@@ -215,3 +215,13 @@ Evidence:
 - Commit `ec9c890110ea97f3f65106d75ca5991c683bf378` passed GitHub Actions run `49133046034` against the exact commit.
 - PR #1 remains open and unmerged. No application code or deployment configuration was changed.
 - Repository-bootstrap CI is verified; full application CI/CD, Month 1 and G1 remain incomplete.
+
+
+### 13 December 2026 — CI bootstrap accepted; application development resumed
+- Product owner directed that work return to application development rather than continue local CI-validator hardening.
+- Recorded D-034, superseding the application-development freeze in D-030.
+- Repository-bootstrap workflow evidence: GitHub Actions run 49133552430 completed successfully for PR #1 head commit d0642d4705cc03520f25a669146f23512a64e0bd.
+- PR #1 remains open and unmerged; no merge was performed. The workflow is on the PR branch and its integration into main is pending.
+- Status boundary: repository-bootstrap CI is established; full application CI/CD is not complete. Android, browser, backend, database/shared-contract checks, trusted artifacts and delivery stages remain to be implemented as the real product foundations are built.
+- Application development is now the active workstream. First priority is Month 1 architecture and security design for identity, organisation tenancy, RBAC and audit, while preserving Android and browser client scope.
+- No production deployment, paid provider provisioning or production credentials authorised.
