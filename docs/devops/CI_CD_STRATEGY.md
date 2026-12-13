@@ -1,6 +1,6 @@
 # CI/CD Strategy and Implementation Plan
 
-**Status:** Initial strategy baseline; implementation not yet operational  
+**Status:** Bootstrap CI implemented on feature branch; positive and negative PR execution evidenced; main-branch enforcement pending  
 **Orchestration proposal:** GitHub Actions (Decision D-032)  
 **Scope:** Continuous integration first; controlled delivery design without production deployment  
 **Governing sources:** [Vision Board](../product/VISION_BOARD.md), [Roadmap](../delivery/ROADMAP.md), [Engineering Standards](../engineering/ENGINEERING_STANDARDS.md), [Decision Register](../DECISIONS.md)
@@ -163,3 +163,17 @@ The CI foundation may be marked operational only when evidence demonstrates:
 - no deployment or production credentials are present in the PR workflow.
 
 Full application CI remains incomplete until the real Android, browser and backend build/test jobs are implemented and demonstrated. CI foundation completion alone does not complete Month 1 or G1.
+
+
+## 13. Bootstrap workflow implementation evidence — 13 December 2026
+
+The first repository-only workflow is implemented at `.github/workflows/repository-ci.yml` on feature branch `ci/repository-bootstrap`. It runs for pull requests targeting `main`, pushes to `main`, and manual dispatch. It has read-only `contents` permissions, a SHA-pinned checkout action, disabled persisted checkout credentials, concurrency cancellation and a ten-minute job timeout. It does not receive secrets or deploy.
+
+The validator at `scripts/ci/validate_repository.py` uses only the Python standard library. It checks tracked Markdown inline local links, workflow permission/action-pin/trigger guardrails, and selected high-confidence private-key/token patterns. Unit tests are in `tests/ci/test_validate_repository.py`.
+
+Execution evidence:
+- Positive PR #1: run `49126882550` succeeded; all workflow steps passed.
+- Negative PR #2: run `49126951547` failed at the repository validation step after a deliberately broken local Markdown link was added; validator unit tests passed. The probe PR was closed unmerged.
+- Main currently reports `protected: false`, and the repository rulesets query returned no rulesets. Required checks are therefore not yet enforced for merges. The connected GitHub integration was denied access to the detailed branch-protection endpoint (HTTP 403); configure and verify this through repository Settings with an administrator account.
+
+The bootstrap workflow is functioning on a PR, but it is not yet an enforced merge gate and does not constitute full application CI. PR #1 remains unmerged pending review. Do not enable production deployment or resume application feature development on the strength of this bootstrap pipeline alone.
