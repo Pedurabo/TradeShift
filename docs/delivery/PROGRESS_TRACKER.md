@@ -779,3 +779,14 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Preserve relevant evidence and attributable audit history under restricted access and safeguards against ordinary alteration/deletion. Security investigation does not grant unrestricted content access; apply D-056/D-057/D-058. Preserve parties' submissions separately; operational staff do not determine legal liability or silently alter commercial records.
 - No public response/resolution promises or regulatory notification periods before qualified legal advice and capacity validation. Taxonomy, severity/escalation matrix, accountable roles/coverage, evidence procedures, specialist review, synthetic exercises and audit mapping remain prerequisites. No staff appointments, SLA, statutory deadline, legal duty, tooling/provider, implementation, paid provisioning or deployment authorised.
 - W1-OD-023 P1 product-owner decision is approved; Week 1 and Month 1 remain in progress and G1 has not passed. P1 decision approvals do not substitute for evidence, specialist reviews or gate acceptance.
+
+
+### 14 December 2026 — W1-OD-024 approved as D-072
+
+- Product owner approved the small, deliberately varied controlled-pilot cohort selection framework.
+- Buyers: genuine sourcing need aligned to proposed categories, authority to participate, willingness to test RFQ/quotation workflows and provide structured feedback.
+- Suppliers: category fit, onboarding-evidence readiness, ability to respond to realistic RFQs and provide structured quotations, and willingness to participate in moderated demonstrations where relevant.
+- Prefer a small number of related categories; stage expansion after an evidence checkpoint. Expressions of interest are separate from binding commercial commitments; participation does not imply verification, endorsement or guaranteed outcomes.
+- Define consent, withdrawal, research-note and confidential-business-information handling. Predefine measurable hypotheses for demand, supplier availability/readiness, RFQ/quotation completion, usability/feedback, operational workload, security and support.
+- Category/cohort selection remains blocked pending W1-OD-004 category-risk requirements and initial buyer/supplier discovery evidence. Interviews, demand/pipeline, eligibility/risk assessment, expressions of interest, sample workflows, consent/feedback plan and success hypotheses remain evidence requirements.
+- Framework approval only: no category, participant, supplier onboarding, commercial commitment or pilot launch approved. No implementation, paid provisioning or production deployment authorised. Week 1/Month 1 remain in progress; G1 has not passed.
