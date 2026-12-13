@@ -1,4 +1,4 @@
-﻿name: Repository CI
+name: Repository CI
 
 on:
   pull_request:
@@ -37,4 +37,3 @@ jobs:
 
       - name: Validate tracked Markdown links, workflow security and secret hygiene
         run: python3 scripts/ci/validate_repository.py
-
