@@ -21,7 +21,7 @@ For each item, record: decision, decision owner, consulted specialists, evidence
 
 ## 2. Decision worklist
 
-**Live review status:** W1-OD-001 is **approved** as D-048. See [W1-OD-001 accountability review](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md). W1-OD-002 is **approved as D-049**; see [approved W1-OD-002 role responsibility review](WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md). W1-OD-003 is **in review**; see [W1-OD-003 object ownership and tenant isolation review](WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md). Its recommendations are not approved. Remaining items stay open until individually reviewed and approved.
+**Live review status:** W1-OD-001 is **approved** as D-048. See [W1-OD-001 accountability review](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md). W1-OD-002 is **approved as D-049**; see [approved W1-OD-002 role responsibility review](WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md). W1-OD-003 is **approved as D-050**; see [approved W1-OD-003 object ownership and tenant isolation review](WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md). Remaining items stay open until individually reviewed and approved.
 
 | ID | Priority | Decision required | Proposed accountable role | Consulted roles | Main dependency / blocked work |
 |---|---|---|---|---|---|
