@@ -35,6 +35,8 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 ## W1-OD-002 — Organisation roles and responsibility matrix
 
+**Live review:** Prepared in [WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md](WEEK_1_W1_OD_002_ROLE_RESPONSIBILITY_REVIEW.md). Product-owner and specialist review pending.
+
 **Question:** Which organisation and staff roles can perform each consequential action across J-01–J-06?
 
 **Recommended default**
