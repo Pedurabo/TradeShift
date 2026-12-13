@@ -1,10 +1,10 @@
 # W1-OD-007 — Listing and product moderation policy
 
-**Status:** Product-owner decision brief / recommendation for review; no new listing-moderation policy is approved by this paper.  
+**Status:** Approved by the product owner as D-055 on 14 December 2026. Specialist validation, operational procedures and acceptance evidence remain outstanding before operational use.  
 **Prepared:** 14 December 2026  
 **Decision owner:** Product owner  
 **Consulted roles:** Moderator/operations lead; onboarding lead; qualified legal/trade adviser; privacy adviser; security adviser; buyer and supplier research leads.  
-**Related decisions:** D-038 (public supplier/listing discovery boundaries), D-042 (supplier-review disclosures), D-043 (supplier suspension and listing unpublication), D-046 (staff role boundaries), D-049 (role responsibilities), D-050 (organisation ownership and tenant isolation), D-052 (pilot-category candidates and restricted boundaries), D-053 (supplier onboarding evidence framework), D-054 (supplier-review outcomes and public meaning).
+**Related decisions:** D-038 (public supplier/listing discovery boundaries), D-042 (supplier-review disclosures), D-043 (supplier suspension and listing unpublication), D-046 (staff role boundaries), D-049 (role responsibilities), D-050 (organisation ownership and tenant isolation), D-052 (pilot-category candidates and restricted boundaries), D-053 (supplier onboarding evidence framework), D-054 (supplier-review outcomes and public meaning), D-055 (listing and product moderation).
 
 ## 1. Decision question
 
@@ -117,4 +117,4 @@ This paper does not:
 - select technical schemas, providers, moderation software or implementation architecture;
 - authorise application implementation, paid provisioning, external commitments or production deployment.
 
-**Current disposition:** W1-OD-007 is prepared for product-owner review only. The recommended default is mandatory pre-publication human moderation for every new listing in the initial controlled pilot, with supplier review kept separate from listing approval. D-042, D-043 and D-052 through D-054 remain in force. Week 1 and Month 1 remain in progress; G1 has not passed.
+**Current disposition:** W1-OD-007 is approved as D-055 on 14 December 2026. Mandatory pre-publication human moderation applies to every new listing during the initial controlled pilot, and supplier review remains separate from listing approval. D-042, D-043 and D-052 through D-054 remain in force. Before operational use, complete qualified Uganda and relevant source-jurisdiction legal/trade review; privacy review; category-specific evidence matrices; moderation staffing, authority, coverage and escalation; conflict/second-review rules; supplier/buyer notices; listing version/state-transition procedures; audit/access controls; and synthetic acceptance tests. Category candidates are not opened and no supplier, product, listing, transaction or destination is approved. This policy does not authorise implementation, paid provisioning or production deployment. Week 1 and Month 1 remain in progress; G1 has not passed.
