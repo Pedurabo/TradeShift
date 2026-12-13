@@ -208,9 +208,9 @@ Recommendations below are proposed defaults to make review concrete. They must b
 |---|---|---|---|---|---|
 | W1-OD-011 | Approved as D-059 | Product owner | Buyer/supplier research; security and privacy review remain outstanding | 14 Dec 2026 | D-059; [approved RFQ visibility review](WEEK_1_W1_OD_011_RFQ_VISIBILITY_SUPPLIER_ACCESS_REVIEW.md) |
 | W1-OD-012 | Approved as D-060 | Product owner | Pilot field matrix; buyer/supplier usability; file/security/privacy review remain outstanding | 14 Dec 2026 | D-060; [approved RFQ fields and lifecycle review](WEEK_1_W1_OD_012_RFQ_FIELDS_ATTACHMENTS_LIFECYCLE_REVIEW.md) |
-| W1-OD-013 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-013 | Approved as D-061 | Product owner | Buyer/supplier research; finance; disclosure; legal/privacy/security and synthetic-test prerequisites remain outstanding | 14 Dec 2026 | D-061; [approved quotation integrity and comparison review](WEEK_1_W1_OD_013_QUOTATION_INTEGRITY_COMPARISON_REVIEW.md) |
 | W1-OD-014–016 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-017–019 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-020–023 | Open | Not recorded | Not recorded | — | — |
 
-**Acceptance boundary:** recommendations only except W1-OD-011 (D-059) and W1-OD-012 (D-060), approved on 14 December 2026. Both are product-policy decisions only; neither opens a category, approves suppliers/RFQs/transactions, establishes legal compliance, appoints operational owners, selects providers, authorises implementation or establishes test success.
+**Acceptance boundary:** recommendations only except W1-OD-011 (D-059), W1-OD-012 (D-060) and W1-OD-013 (D-061), approved on 14 December 2026. Both are product-policy decisions only; neither opens a category, approves suppliers/RFQs/transactions, establishes legal compliance, appoints operational owners, selects providers, authorises implementation or establishes test success.
