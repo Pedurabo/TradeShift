@@ -57,6 +57,8 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 ## W1-OD-003 — Object ownership and tenant isolation
 
+**Live decision:** Approved by the product owner on 14 December 2026 as D-050. See [WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md](WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md). Specialist review and implementation evidence remain required.
+
 **Live review:** Prepared in [WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md](WEEK_1_W1_OD_003_OBJECT_OWNERSHIP_TENANT_ISOLATION_REVIEW.md). Product-owner decision and specialist review pending.
 
 **Question:** How are records owned and isolated across organisations, users and staff cases?
