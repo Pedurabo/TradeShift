@@ -69,6 +69,12 @@ Any change to a locked decision should be recorded here with date, rationale, im
 | D-027 | Milestone integrity | A milestone is complete only when every applicable roadmap exit criterion has been met and its evidence recorded in the repository. Otherwise report it accurately as not started, in progress or blocked. |
 | D-028 | Scope discipline | Do not silently change the product goal, defer a committed roadmap outcome, substitute unrelated work or alter an approved direction. Record proposed changes and obtain the product owner's approval before adopting them. |
 
+### Additional client-surface decision — 13 December 2026
+
+
+| D-029 | Six-month client surfaces | Deliver Android access and the browser-based public, buyer, supplier, staff and admin experiences required by the existing Month 2 roadmap. Keep one product/repository and shared backend/domain rules; do not defer browser portals outside the six-month scope. Android Studio remains the primary IDE, with the necessary browser toolchain used within the same repository. |
+
+
 ### Superseded technology direction
 
 D-009's earlier Next.js/React/TypeScript/Prisma implementation proposal is superseded as the application-development direction by D-025. Do not carry that web-stack proposal into the new implementation by default. The backend framework, database access layer, hosting and the exact six-month client-surface scope remain subject to the Month 1 architecture and delivery decisions; evaluate them against the Vision Board, Product Requirements and Roadmap. The Android Studio/Kotlin/Compose/PowerShell workflow is the current approved development direction.
