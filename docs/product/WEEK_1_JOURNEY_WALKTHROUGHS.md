@@ -97,7 +97,7 @@ The product owner approved the following rule during the J-01 walkthrough:
 5. Membership creation, approval, invitation and removal are recorded in the audit trail.
 
 This decision establishes a business rule only. It does not select an identity provider, technical implementation, account recovery/MFA policy or detailed permission model. Those remain subject to the relevant Month 1/Week 2 design work.
- 
+
 ### Approved product-owner decision — public discovery and registration boundary (13 December 2026)
 
 The product owner approved the following J-01 boundary:
@@ -122,7 +122,6 @@ This is a product/business-rule decision. It does not define the minimum buyer-o
 Evidence should show the public/private boundary, organisation membership decision, active-context selection and RFQ ownership. Journey completion for this flow means an authorised buyer has created or submitted an RFQ under the correct buyer organisation; it does not mean a supplier has accepted it or a trade has been agreed.
 
 ### Open questions
-- What is the minimum buyer-organisation profile required before RFQ creation?
 - What is the minimum buyer-organisation profile required before RFQ creation?
 - Is buyer organisation creation open to every registered user, or should eligibility/duplicate checks apply before creation?
 - Are saved lists in MVP or a Should-have item?
