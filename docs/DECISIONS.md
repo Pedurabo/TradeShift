@@ -58,3 +58,22 @@ Any change to a locked decision should be recorded here with date, rationale, im
 - No paid external provider, production deployment, public supplier commitment or payment custody is authorised merely by this roadmap.
 - Category selection, supplier verification standards, legal terms, payment provider, streaming provider and final pricing require evidence and approval.
 - The 13 June 2027 date is a target for a controlled MVP pilot, not a promise of a fully mature cross-border marketplace.
+
+## Delivery governance and development workflow — 13 December 2026
+
+| ID | Decision | Locked direction |
+|---|---|---|
+| D-024 | Governing project source | The Six-Month Vision Board and the current approved Development Roadmap govern all delivery. Review them at the start of every work session before planning or changing implementation. |
+| D-025 | Development workflow | Start the implementation from scratch. Android Studio is the primary development IDE; Kotlin and Jetpack Compose are the Android application direction; PowerShell is the scripting and local execution workflow. |
+| D-026 | Repository continuity | Keep `Pedurabo/TradeShift` on `main` current as the project record. Commit progress, decisions, evidence, risks, blockers and milestone status as work proceeds; verify each repository update. |
+| D-027 | Milestone integrity | A milestone is complete only when every applicable roadmap exit criterion has been met and its evidence recorded in the repository. Otherwise report it accurately as not started, in progress or blocked. |
+| D-028 | Scope discipline | Do not silently change the product goal, defer a committed roadmap outcome, substitute unrelated work or alter an approved direction. Record proposed changes and obtain the product owner's approval before adopting them. |
+
+### Superseded technology direction
+
+D-009's earlier Next.js/React/TypeScript/Prisma implementation proposal is superseded as the application-development direction by D-025. Do not carry that web-stack proposal into the new implementation by default. The backend framework, database access layer, hosting and the exact six-month client-surface scope remain subject to the Month 1 architecture and delivery decisions; evaluate them against the Vision Board, Product Requirements and Roadmap. The Android Studio/Kotlin/Compose/PowerShell workflow is the current approved development direction.
+
+### Milestone status discipline
+
+The project is at the Month 1 foundation/validation stage in the approved roadmap. No roadmap milestone or exit gate is declared complete by this governance update. Record completion only after implementation or validation evidence satisfies the corresponding exit gate.
+
