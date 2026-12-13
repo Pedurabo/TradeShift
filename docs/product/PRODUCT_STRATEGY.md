@@ -96,17 +96,18 @@ Subscription entitlements and payment collection are separate concepts. A paymen
 7. Monitor leads, performance, delivery and reports.
 8. Renew subscription or purchase additional services.
 
-## 8. Competitive differentiation
+## 8. Competitive differentiation and market validation
 
-Compete through an integrated experience rather than a longer list of agency services:
+Tradeshift's strategic opportunity is to connect business-growth activities that customers may currently manage across multiple providers and tools. The detailed problem hypotheses, customer discovery plan, competitor benchmarking criteria, pilot measures and MVP implications are maintained in [Market Problem and Competitive Gap Analysis](../market/MARKET_PROBLEM_AND_COMPETITIVE_GAP_ANALYSIS.md).
+
+Build toward five differentiators:
 - Connect marketing activity to leads and commercial outcomes.
 - Bring customer requests, creative approvals and delivery into one portal.
 - Offer a clear SME self-service path and enterprise governance.
 - Provide useful reporting and explainable recommendations.
 - Combine software access with accountable professional delivery.
-- Understand Ugandan business context while designing for regional growth.
 
-Do not claim superiority without customer evidence. Benchmark competitors and validate the proposed gaps through interviews and pilots.
+These are product intentions, not assertions that competitors lack these capabilities. Do not claim superiority or competitor failure without current, verifiable evidence. Validate problem severity and willingness to pay through customer interviews and pilots before locking the MVP scope or final pricing.
 
 ## 9. Success measures
 
