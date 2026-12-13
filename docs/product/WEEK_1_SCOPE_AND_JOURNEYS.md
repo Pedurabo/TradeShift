@@ -1,13 +1,13 @@
 # Week 1 — Scope, journeys and role baseline
 
-**Status:** Draft for Week 1 review; not yet signed off.  
+**Status:** Approved as the official Week 1 review baseline on 13 December 2026; amendments remain subject to recorded review decisions.  
 **Planning dates:** 14–20 December 2026.  
 **Prepared:** 13 December 2026.  
 **Governing sources:** [Vision Board](VISION_BOARD.md), [Product Requirements](PRODUCT_REQUIREMENTS.md), [Delivery Roadmap](../delivery/ROADMAP.md), [Decision Register](../DECISIONS.md).
 
 ## 1. Purpose and status
 
-This document consolidates the current product direction into a reviewable Week 1 baseline. It does not approve a technology stack, provider, revised budget, legal position or production release. Product-owner acceptance remains required.
+This document consolidates the current product direction into the official Week 1 review baseline. The product owner approved the six principal journeys and ten-role model on 13 December 2026. The baseline may be amended through recorded Week 1 review decisions. This approval does not approve a technology stack, provider, revised budget, legal position, implementation or production release.
 
 ## 2. Product scope
 
@@ -166,15 +166,15 @@ Detailed permission actions, data classification and threat analysis are Week 2 
 
 ## 9. Week 1 review checklist
 
-- [ ] Confirm or amend product summary and four-division scope.
-- [ ] Confirm MVP capabilities and exclusions.
-- [ ] Walk through J-01 to J-06 with product-owner review.
-- [ ] Review role responsibilities and identify missing roles.
-- [ ] Confirm organisation-context and private-data principles.
+- [x] Establish the four-division product summary, MVP capabilities and explicit exclusions as the Week 1 review baseline.
+- [x] Approve J-01 to J-06 as the six principal user journeys for Week 1 review.
+- [x] Approve the ten-role model as the Week 1 review baseline.
+- [x] Accept organisation-context and private-data principles as baseline design constraints.
+- [ ] Conduct detailed Week 1 walkthroughs, record amendments and prioritise implementation backlog.
 - [ ] Prioritise Week 1/Month 1 backlog and dependencies.
 - [ ] Record decisions, objections, owners and evidence.
 - [ ] Update the Progress Tracker only after acceptance evidence exists.
 
 ## 10. Acceptance boundary
 
-This document is a draft prepared before the formal Week 1 start. Its existence does not mean the scope, journeys or role matrix have been approved. Week 1 completion requires review, recorded decisions, prioritised backlog and product-owner acceptance. Month 1 and G1 remain not started/not passed until their own evidence criteria are met.
+The product owner approved this document as the official Week 1 review baseline on 13 December 2026. That approval establishes the starting scope, six principal journeys and ten-role model; it does not mean all Week 1 work is complete or that implementation is authorised. Amendments require recorded review decisions. Week 1 completion still requires detailed review, recorded decisions, prioritised backlog and evidence. Month 1 remains not started and G1 remains not passed until their own exit criteria are met.
