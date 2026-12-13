@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (after PR #18 merged; GitHub `main` verified at `b42fc22feeb234154d8e4cbd8443107d516f4dd5`; local `main` synchronisation is not yet verified).
+**Last reviewed:** 13 December 2026 (after PR #19 merged; GitHub `main` verified at `b82c603c7a761d07c12b99e898336cd5d883ac14`; local `main` synchronisation is not yet verified).
 
 ## Governance rules
 
@@ -412,3 +412,15 @@ Evidence:
 - No application implementation, provider selection/provisioning, customer service commitment, paid provisioning or production deployment is claimed.
 - Week 1 begins 14 December 2026. As this record is dated 13 December, Week 1 and Month 1 have not started and G1 has not passed.
 - Local `main` synchronisation after PR #18 is not confirmed; the preservation stash remains untouched.
+
+
+## Current-state reconciliation — 13 December 2026 (PR #19)
+
+- PR #19 merged the J-05 and J-06 detailed walkthroughs, their acceptance-test specifications, the consolidated `WEEK_1_REVIEW_PACKAGE.md`, journey-index links and this tracker reconciliation. GitHub `main` is verified at merge commit `b82c603c7a761d07c12b99e898336cd5d883ac14`.
+- PR-head Repository validation check `151221063586` completed successfully. No separate post-merge push workflow run for the PR #19 merge SHA was returned; post-merge CI is not claimed.
+- The six-journey review package records 165 proposed acceptance scenarios: J-01 22, J-02 25, J-03 30, J-04 32, J-05 28 and J-06 28. None have been executed.
+- J-05 and J-06 walkthroughs/specifications remain drafts awaiting product-owner and relevant operational/specialist review. Commercial, payment, staff-governance, permission, privacy and legal decisions remain open where identified in the package.
+- The consolidated Week 1 review package is ready for review; it does not evidence that the review occurred or that Week 1 exit criteria are met.
+- No application implementation, acceptance-test execution, provider selection/provisioning, customer service commitment, paid provisioning or production deployment is claimed.
+- Week 1 begins 14 December 2026. As this record is dated 13 December, Week 1 and Month 1 have not started and G1 has not passed.
+- Local `main` synchronisation after PR #19 is not confirmed; the preservation stash remains untouched.
