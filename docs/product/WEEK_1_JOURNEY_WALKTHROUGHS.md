@@ -481,6 +481,11 @@ The expanded working draft is maintained in [J04_DEMO_TRADE_COORDINATION_WALKTHR
 
 ## 7. J-05 — Business Hub service delivery
 
+**Detailed walkthrough:** [J05_BUSINESS_HUB_SERVICE_DELIVERY_WALKTHROUGH.md](J05_BUSINESS_HUB_SERVICE_DELIVERY_WALKTHROUGH.md).  
+**Acceptance-test draft:** [J05_ACCEPTANCE_TEST_SPEC.md](J05_ACCEPTANCE_TEST_SPEC.md) — 28 scenarios; not executed.
+
+
+
 **Outcome sought:** A customer organisation can request a Tradeshift-managed service, review a scoped quotation, approve or decline it, and track delivery through tasks, milestones and deliverables. This is distinct from the annual software subscription.
 
 ### Actors and context
@@ -541,6 +546,11 @@ Evidence should show request ownership, staff assignment, quotation terms/versio
 - How are annual subscription entitlements distinguished from separately purchased services?
 
 ## 8. J-06 — Staff review, moderation and support
+
+**Detailed walkthrough:** [J06_STAFF_REVIEW_MODERATION_SUPPORT_WALKTHROUGH.md](J06_STAFF_REVIEW_MODERATION_SUPPORT_WALKTHROUGH.md).  
+**Acceptance-test draft:** [J06_ACCEPTANCE_TEST_SPEC.md](J06_ACCEPTANCE_TEST_SPEC.md) — 28 scenarios; not executed.
+
+
 
 **Outcome sought:** Staff can perform only their assigned operational duties, record consequential actions and escalate exceptions; auditors can inspect permitted audit records without operational write authority.
 
@@ -647,11 +657,11 @@ For each journey, record:
 | Journey | Review status | Amendments / decision reference |
 |---|---|---|
 | J-01 Visitor-to-buyer | In progress — D-037 to D-044 approved; remaining exception-path review and acceptance evidence outstanding | D-037–D-044 |
-| J-02 Supplier onboarding/publication | Detailed walkthrough drafted — awaiting product-owner review | PR #12 |
-| J-03 RFQ and quotation | Awaiting detailed walkthrough | |
-| J-04 Demonstration/trade coordination | Awaiting detailed walkthrough | |
-| J-05 Business Hub service delivery | Awaiting detailed walkthrough | |
-| J-06 Staff review/moderation/support | Awaiting detailed walkthrough | |
+| J-02 Supplier onboarding/publication | Detailed walkthrough and acceptance-test draft merged; product-owner review and execution outstanding | PR #13 |
+| J-03 RFQ and quotation | Detailed walkthrough and 30-scenario acceptance-test draft merged; policy review and execution outstanding | PR #15, #16 |
+| J-04 Demonstration/trade coordination | Detailed walkthrough and 32-scenario acceptance-test draft merged; policy review and execution outstanding | PR #17, #18 |
+| J-05 Business Hub service delivery | Detailed walkthrough and 28-scenario acceptance-test draft prepared; awaiting review | This package |
+| J-06 Staff review/moderation/support | Detailed walkthrough and 28-scenario acceptance-test draft prepared; awaiting review | This package |
 
 ## 12. Completion boundary
 
