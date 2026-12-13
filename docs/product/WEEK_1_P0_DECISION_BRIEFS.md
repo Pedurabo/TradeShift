@@ -12,6 +12,8 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 ## W1-OD-001 — Decision accountability and approval ownership
 
+**Live review:** Under review in [WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md). No approval recorded yet.
+
 **Question:** Who is accountable for product decisions, operational policy, security, privacy, legal review, budget/capacity and journey acceptance?
 
 **Recommended default**
@@ -226,7 +228,7 @@ These items can be reviewed in parallel where appropriate, but downstream permis
 
 | Worklist ID | Outcome | Product-owner decision | Specialist review | Date | Decision Register ID / evidence |
 |---|---|---|---|---|---|
-| W1-OD-001 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-001 | Under review | Product owner — approval pending | Specialist/functional role holders not yet assigned | — | Review paper linked from worklist |
 | W1-OD-002 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-003 | Open | Not recorded | Not recorded | — | — |
 | W1-OD-004 | Open | Not recorded | Not recorded | — | — |

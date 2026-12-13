@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 13 December 2026 (PR #22 merged; GitHub `main` verified at `3a0391dff0c7822faf545a433eaee314e00d7d78` before this P0 decision-brief update; local `main` synchronisation is not yet verified).
+**Last reviewed:** Week 1 working session (PR #25 merged; GitHub `main` verified at `10f7441613a03681aeff46b2ef63e84455a2ad3d` before W1-OD-001 review preparation; local `main` synchronisation is not yet verified).
 
 ## Governance rules
 
@@ -17,7 +17,7 @@
 ## Current project state
 
 - **Overall:** Application development is active. Repository-bootstrap CI is merged into main through PR #1; full application CI/CD remains incomplete and will expand alongside the Android, browser and backend foundations.
-- **Current stage:** Pre-start handover into Month 1. The formal Month 1 window begins 14 December 2026.
+- **Current stage:** Week 1 governance and product-decision review is in progress; Month 1 foundation work is in progress. G1 remains pending and is not passed.
 - **Development workflow:** Android Studio primary IDE; Kotlin and Jetpack Compose for the Android direction; PowerShell for local scripts and execution.
 - **Architecture decisions still open:** backend framework, persistence/data-access approach and hosting. The six-month release includes Android and the browser-based public, buyer, supplier, staff and admin experiences required by the roadmap (Decision D-029).
 - **Superseded direction:** Do not implement the earlier Next.js/React/TypeScript/Prisma proposal by default.
@@ -103,7 +103,7 @@ This section supersedes historical session-log statements below that PR #1 remai
 
 - Prepared a draft scope, journey catalogue and role matrix for Week 1 review in `docs/product/WEEK_1_SCOPE_AND_JOURNEYS.md`.
 - Identified stale current-status wording in this tracker and the original D-009 architecture row; proposed corrections are included in the governance baseline pull request.
-- This is pre-start preparation only. Week 1 begins 14 December 2026; deliverables remain subject to review and product-owner acceptance. No Month 1 task or gate is marked complete.
+- The product owner has directed that Week 1 work is now underway. Week 1 is recorded as **in progress**; pre-prepared documents remain drafts until reviewed and accepted. No Week 1 deliverable or Month 1 gate is marked complete.
 
 ## Week 1 baseline approval — 13 December 2026
 
@@ -111,7 +111,7 @@ This section supersedes historical session-log statements below that PR #1 remai
 - The four-division product scope, draft MVP capabilities, explicit exclusions and cross-cutting organisation/access principles are accepted as the starting point for Week 1 governance review.
 - Changes remain permitted during review; proposed amendments must be recorded with rationale and decision ownership.
 - This approval is a governance baseline only. It does not approve implementation, technology/provider choices, budget, legal positions, paid provisioning or production deployment.
-- Week 1 formally starts 14 December 2026. No Week 1 deliverable is marked complete by this approval; Month 1 remains not started and G1 remains not passed.
+- Week 1 is now **in progress** under the product owner's direction. Baseline approval does not complete the week's deliverables. Month 1 foundation work is in progress; G1 remains pending and not passed.
 
 ## Session log
 
@@ -482,3 +482,13 @@ Evidence:
 - No acceptance tests were executed, no budget approved, no provider selected/provisioned, no company or brand permission asserted, and no external customer commitment or deployment made.
 - Week 1 begins 14 December 2026; Month 1 remains not started and G1 has not passed.
 - Local `main` synchronisation remains unverified; the preservation stash remains untouched.
+
+
+## Week 1 execution — W1-OD-001 accountability review
+
+- Week 1 status corrected to **in progress** following the product owner's direction to begin the Week 1 work now.
+- Began W1-OD-001, decision accountability and approval ownership. A dedicated review paper proposes a single product-owner approval authority, delivery coordination, functional/operational owners, specialist advisers and technical recommendation/assurance boundaries.
+- W1-OD-001 is **under review** only. No governance model has been approved by this review preparation; no named functional or specialist appointments or delegated spending authority are recorded.
+- No new D-ID has been added to `docs/DECISIONS.md`. The product owner must explicitly approve, amend or defer the proposed model before the decision is locked.
+- Week 1 documents are being reviewed and accepted as work progresses. Acceptance tests have not been executed merely by preparing their specifications.
+- Month 1 foundation work is in progress; G1 remains pending/not passed until its exit evidence is complete and approval is recorded.

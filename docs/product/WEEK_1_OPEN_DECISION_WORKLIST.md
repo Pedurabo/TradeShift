@@ -21,6 +21,8 @@ For each item, record: decision, decision owner, consulted specialists, evidence
 
 ## 2. Decision worklist
 
+**Live review status:** W1-OD-001 is under review. See [W1-OD-001 accountability review](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md). Remaining items are open and will be reviewed in dependency order; preparation briefs do not constitute approvals.
+
 | ID | Priority | Decision required | Proposed accountable role | Consulted roles | Main dependency / blocked work |
 |---|---|---|---|---|---|
 | W1-OD-001 | P0 | Confirm the accountable owners for product decisions, operational policy, security, privacy, legal review and budget/capacity; define who can accept each journey. | Product owner | Delivery lead; relevant specialists | All Week 1 decisions and sign-off |
