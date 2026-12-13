@@ -111,3 +111,8 @@ No pilot category is open for public listings or trading. No supplier or product
 ## 10. Definition of success on 13 June 2027
 
 A pilot-ready, secure and supportable platform—not a fully mature global marketplace. A real buyer can discover a reviewed supplier, inspect a product, watch or replay a demonstration, send an RFQ, receive and compare a quotation, communicate with the supplier and record a purchase decision. Tradeshift staff can support that journey, moderate the platform and audit important actions. Business Hub customers can also manage core services and growth workflows through the same account and organisation foundation.
+
+
+### W1-OD-006 — supplier review outcomes
+
+A review paper is prepared for product-owner decision. It recommends scoped multi-state supplier-review outcomes, a limited public status projection consistent with D-042, private handling of rejection/withdrawal details, clear distinctions between suspension and expiry, correction/appeal/re-review safeguards, and separation from listing moderation. The paper does not amend D-042/D-043 and is not approved policy. Specialist legal/privacy review and operational evidence remain outstanding.

@@ -581,3 +581,12 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Approval is product policy only. It does not approve a supplier, product, category opening, listing, transaction, public badge, technical implementation, paid provisioning or production deployment.
 - Before operational use, complete category-specific evidence matrices; qualified Uganda and relevant supplier/source-jurisdiction legal/trade review; privacy review; reviewer procedures; access/audit controls; and synthetic test cases. W1-OD-006 public supplier-review outcomes and W1-OD-007 listing moderation remain separate decisions.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-006 review paper prepared
+
+- Prepared `docs/product/WEEK_1_W1_OD_006_SUPPLIER_REVIEW_OUTCOMES_PUBLIC_MEANING_REVIEW.md` for product-owner review, grounded in D-020, D-042, D-043, D-049, D-050 and D-053 and the J-02 walkthrough.
+- Recommendation is a scoped multi-state supplier-review model with a restricted public projection; it distinguishes application workflow from public status, supplier review from listing moderation, and suspension from expiry or rejection.
+- The paper proposes neutral scope-limited public wording, privacy-preserving handling of rejected/withdrawn applications, correction/appeal/re-review safeguards, D-043 historical-record protections and explicit specialist/operational evidence requirements.
+- This is a recommendation only; no new status policy or D-ID is approved. Existing D-042/D-043 remain unchanged. W1-OD-006 awaits product-owner decision and specialist review.
+- Week 1 and Month 1 remain in progress; G1 has not passed.

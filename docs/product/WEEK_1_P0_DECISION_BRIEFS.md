@@ -126,25 +126,28 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Blocks:** J-02 expected outcomes, supplier recruitment and public status claims.
 
-## W1-OD-006 â€” Supplier review outcomes and public wording
+## W1-OD-006 — Supplier review outcomes and public wording
 
 **Question:** Which supplier states exist, who can change them, and what may be said publicly?
 
 **Recommended default**
-- Use narrowly worded, evidence-scoped states; avoid a generic unqualified "verified" badge.
-- Public disclosure should state review status, scope/category and last-reviewed date only where approved by policy.
-- Keep supporting documents, internal notes, risk flags and reviewer deliberations private.
-- Separate supplier onboarding status from product/listing publication status.
-- Suspension/unpublication must preserve authorised historical RFQ/quotation records and follow D-043.
-- Provide a traceable clarification, correction or appeal route; preserve the original decision.
+- Adopt a scoped multi-state model, separating internal application states from the limited public status projection.
+- Use “Supplier review completed — [stated scope]” rather than a generic unqualified “Verified” badge; disclose only status, scope/category and last-reviewed date under D-042.
+- Keep supporting evidence, personal data, internal notes, risk flags, complaints, referral details, rejection reasons and appeal submissions private by default.
+- Distinguish pending, needs information, under review/referred, approved in stated scope, rejected/not approved, withdrawn, suspended, expired and appeal/correction/re-review.
+- Rejection is not by itself a finding of fraud or illegality; expiry means the prior review is no longer current; suspension is an interim inactive state, not a final adverse finding.
+- Do not publish rejected/withdrawn applications by default. Public suspension/expiry wording requires necessity and qualified legal/privacy review.
+- Separate supplier review from listing moderation; positive supplier review never publishes a product.
+- Apply D-043 to suspension/unpublication and preserve authorised historical RFQ/quotation records.
+- Provide a traceable correction, appeal and re-review route; preserve original decisions and require a new authorised decision for reinstatement.
 
 **Alternatives:** binary verified/not verified; multi-state review model; evidence-tier labels.
 
-**Why this default:** it aligns with D-020 and D-042 and reduces the risk that a limited document review is mistaken for a quality, regulatory or fulfilment guarantee.
+**Why this default:** it aligns with D-020, D-042, D-043 and D-053, reduces misleading public claims and preserves privacy while giving suppliers a fair route to correct or challenge decisions.
 
-**Evidence required:** state definitions, permitted public wording, transition authority, appeal/notification rules and sample public profile review.
+**Evidence required:** state definitions, public wording, transition matrix, decision authority, appeal/notification rules, legal/privacy review, operational capacity and sample public profile review.
 
-**Blocks:** J-02 acceptance, public supplier claims and suspension/unpublication testing.
+**Blocks:** J-02 acceptance, public supplier claims and suspension/expiry/review testing. See [W1-OD-006 review paper](WEEK_1_W1_OD_006_SUPPLIER_REVIEW_OUTCOMES_PUBLIC_MEANING_REVIEW.md).
 
 ## W1-OD-007 â€” Listing and product moderation
 
