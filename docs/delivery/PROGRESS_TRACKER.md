@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 14 December 2026 — Week 1 execution; D-051/D-052 merged to main through PR #32/#33; W1-OD-005 supplier evidence framework review prepared on a documentation branch.
+**Last reviewed:** 14 December 2026 — Week 1 execution; D-051/D-052 merged through PR #32/#33; W1-OD-005 review paper merged through PR #34 (PR-head Repository CI passed).
 
 ## Governance rules
 
@@ -556,9 +556,18 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 
 ### 14 December 2026 — W1-OD-005 supplier onboarding evidence review preparation
 
-- Prepared `WEEK_1_W1_OD_005_SUPPLIER_ONBOARDING_EVIDENCE_REVIEW.md` on a documentation branch. The review recommends a risk- and category-based evidence framework with a small common supplier baseline, rather than a universal checklist.
+- Prepared `WEEK_1_W1_OD_005_SUPPLIER_ONBOARDING_EVIDENCE_REVIEW.md` with a proposed risk- and category-based evidence framework and a small common supplier baseline. PR #34 merged the review paper and its worklist/P0-brief links into `main`; PR-head Repository CI run `49169157888` completed successfully.
 - The paper covers evidence purpose/applicability, identity and scope matching, source verification, validity, limitations, controlled alternatives, missing/conflicting evidence, re-review triggers, privacy/access controls and required specialist evidence.
-- Linked the review from the P0 decision brief and updated the open decision worklist. W1-OD-005 is **prepared for product-owner review**, not approved; no D-ID is assigned.
+- Linked the review from the P0 decision brief and updated the open decision worklist. W1-OD-005 is **prepared for product-owner review**, not approved; no D-ID is assigned. The merge records the review artefact only, not approval of its recommendations.
 - D-052 priority categories remain validation candidates only. No supplier evidence checklist, supplier approval, category opening, listing, trade activity or legal/compliance determination is authorised.
 - Qualified legal/trade and privacy review, category-specific evidence matrix, reviewer procedure and synthetic test cases remain outstanding. W1-OD-006 public supplier-review outcomes and W1-OD-007 listing moderation remain separate decisions.
 - Week 1 and Month 1 remain in progress; G1 has not passed. No application implementation, paid provisioning, external commitment or production deployment is claimed.
+
+
+### 14 December 2026 — Roadmap and Vision Board reconciliation
+
+- Updated the Vision Board and operative Roadmap with the current Week 1 execution position and references to D-048 through D-052.
+- Recorded W1-OD-005 as a merged review artefact (PR #34), not an approved policy decision. Its product-owner and specialist reviews remain outstanding.
+- Explicitly retained Week 1 and Month 1 as in progress and G1 as pending/not passed. No monthly milestone or gate is marked complete because its full exit criteria have not been evidenced and accepted.
+- The completed items are discrete governance and product-policy decisions/deliverables, not completion of the Week 1 or Month 1 milestones.
+- PR #34 merged at `db6db08623d8fe407e26aaf570f77873d0e10560`; PR-head Repository CI run `49169157888` completed successfully. No separate post-merge push CI result is claimed.
