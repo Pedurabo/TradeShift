@@ -710,3 +710,18 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - D-059 is merged to main through PR #45; exact-head Repository CI run `49172052301` passed. Week 1 and Month 1 remain in progress; G1 has not passed.
 
 - D-060 is product policy only; it opens no category, approves no supplier/RFQ/transaction, establishes no lawful basis or legal compliance, and authorises no implementation, paid provisioning or production deployment.
+
+### 14 December 2026 — W1-OD-013 review prepared
+
+- Prepared `docs/product/WEEK_1_W1_OD_013_QUOTATION_INTEGRITY_COMPARISON_REVIEW.md` and linked it from the P1 decision brief and open decision worklist.
+- Recommendation: immutable submitted quotation versions tied to exact RFQ versions; supplier-private drafts; explicitly scoped private/common clarifications; supplier-stated currency, units and validity; factual side-by-side comparison without automated ranking/scoring; and explicit selected, partial, no-award or cancelled buyer outcomes.
+- Product-owner decision pending. Buyer/supplier samples and usability, finance review, field-level disclosure, legal/privacy/security review, decision-authority rules and synthetic negative tests remain outstanding. No FX provider or conversion policy, retention duration, technical provider or implementation authorised.
+- PR #46 merged D-060 to main at `69f62212440299ed17bd962080115d91943b1521`; exact PR-head Repository CI run `49172479118` and post-merge main run `49172547758` passed. Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-013 approved as D-061
+
+- Product owner approved the quotation integrity and comparison recommendation for the initial controlled pilot. D-061 records immutable submitted quotation versions tied to exact RFQ versions; supplier-private drafts; explicitly scoped private/common clarifications; supplier-stated currency, units and validity; factual comparison without automated ranking/scoring; explicit supplier withdrawal; and explicit selected, partial, no-award, cancelled or pending buyer outcomes.
+- Preserve prior versions and history; no silent currency conversion, inferred charges, unlike-unit normalisation, competitor disclosure or hidden post-deadline repricing. Split awards require explicit scope/quantity allocation. A sourcing outcome is not a contract, PO or payment instruction.
+- Buyer/supplier research and sample quotes, pilot-category field matrix, disclosure controls, finance review, qualified legal/privacy review, security review, decision-authority rules and synthetic negative tests remain prerequisites. No FX provider/conversion policy, retention period or technical architecture selected. No implementation, paid provisioning or production deployment authorised.
+- PR #46 merged D-060 at `69f62212440299ed17bd962080115d91943b1521`; PR-head CI `49172479118` and post-merge CI `49172547758` passed. Week 1 and Month 1 remain in progress; G1 has not passed.
