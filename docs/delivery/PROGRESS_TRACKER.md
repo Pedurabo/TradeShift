@@ -33,7 +33,7 @@
 | Inspect existing GitHub Actions configuration | Complete | Current main root inspection found no .github directory/workflows |
 | Define engineering standards and branch/PR policy | Draft documented; review/configuration pending | `docs/engineering/ENGINEERING_STANDARDS.md`; branch protection and reviewer controls still need approval/configuration and verification |
 | Define CI/CD architecture, quality gates and release controls | Draft documented; review pending | `docs/devops/CI_CD_STRATEGY.md`; no provider or production deployment selected |
-| Implement repository-bootstrap pull-request CI | Implemented on feature branch; validation pending | `.github/workflows/repository-ci.yml`, `scripts/ci/validate_repository.py`, and `tests/ci/test_validate_repository.py`; PR run and failure-path evidence still required |
+| Implement repository-bootstrap pull-request CI | Implemented; positive and negative PR runs evidenced; merge pending | PR #1 run 49126882550 succeeded; isolated negative-test PR #2 run 49126951547 failed at the repository validator as expected and was closed unmerged |
 | Implement Android, browser and backend build/test matrix | Blocked pending architecture and application scaffolds | Approved stack decisions and real component build/test commands |
 | Configure and verify GitHub branch protection/required checks | Not started | GitHub settings evidence; do not assume protections are enabled |
 | Define artifact, staging and production approval controls | Strategy documented; implementation not started | Approved release strategy; protected environments and no production deployment |
@@ -126,4 +126,14 @@ All of the following are required:
 - Added a pull-request and main-branch GitHub Actions workflow with explicit read-only permissions, a SHA-pinned checkout action, disabled persisted checkout credentials, concurrency cancellation and a bounded job timeout.
 - Added a Python standard-library validator for tracked Markdown local links, workflow security guardrails and selected high-confidence credential/private-key patterns.
 - Added unit tests for Markdown target extraction, broken-link detection, action SHA pinning and rejection of the privileged `pull_request_target` trigger. The broken-link test uses a temporary directory so the intentionally invalid sample is not itself committed as a Markdown document.
-- Implementation is on the feature branch only. It has not yet passed a GitHub Actions run, branch protection has not been verified, and no CI capability or milestone is marked operational/complete.
+- PR #1 (https://github.com/Pedurabo/TradeShift/pull/1) triggered GitHub Actions run 49126882550 and passed all steps.
+- A separate temporary PR #2 introduced a deliberately broken local Markdown link. Run 49126951547 failed specifically at the repository-validation step while its unit tests passed; PR #2 was then closed unmerged. This demonstrates the validator's failure path. (https://github.com/Pedurabo/TradeShift/actions/runs/49126951547)
+- The implementation remains on the feature branch pending review/merge. Main branch protection is currently disabled; the GitHub connector could not read the branch-protection endpoint due permissions, but the public branch metadata reports `protected: false`. Repository rulesets query returned an empty list. No CI gate is enforced on main yet.
+- No CI capability or milestone is marked operational/complete until the workflow is merged and required checks are enforced.
+
+
+### 13 December 2026 — Repository CI positive and negative execution evidence
+- PR #1: GitHub Actions run `49126882550` completed successfully. Checkout, Python runtime, validator unit tests, and tracked Markdown/workflow-security/secret-hygiene validation all passed.
+- PR #2: a separate temporary draft PR introduced a deliberately broken local Markdown link. Run `49126951547` completed with failure at the repository validation step; unit tests passed. The PR was closed without merging, so the invalid document was not introduced into `main`.
+- GitHub branch metadata for `main` reports `protected: false`; the repository rulesets endpoint returned an empty list. The branch-protection endpoint itself returned HTTP 403 to the connected integration, so full protection settings could not be read. Required CI checks are not yet enforced as merge controls.
+- The bootstrap pipeline has demonstrated both success and failure behaviour on pull requests. The main PR remains open and unmerged pending review. Application feature freeze remains in force; no milestone is complete.
