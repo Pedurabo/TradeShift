@@ -1,6 +1,6 @@
 # Week 1 — W1-OD-002 organisation roles and responsibility matrix
 
-**Status:** Product-owner review draft; not approved.  
+**Status:** Product-owner approved (D-049); specialist and technical follow-up remains open.  
 **Prepared:** 13 December 2026.  
 **Decision dependency:** D-048 establishes the approval and specialist-accountability model.  
 **Baseline:** `WEEK_1_SCOPE_AND_JOURNEYS.md` ten-role model and D-037–D-047 J-01 business rules.
@@ -97,9 +97,9 @@ This paper does not appoint staff, assign named individuals, establish professio
 
 | Item | Status |
 |---|---|
-| Product-owner review | Pending |
+| Product-owner review | Approved as written, 13 December 2026; D-049 |
 | Security specialist review | Pending |
 | Operations review | Pending |
 | Privacy/legal review | Required where access to personal/supplier evidence is affected |
-| Decision Register ID | Not assigned |
+| Decision Register ID | D-049 |
 | Implementation authority | Not granted |
