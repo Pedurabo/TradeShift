@@ -141,3 +141,8 @@ Review paper prepared on 14 December 2026. Recommendation: central append-only b
 ### W1-OD-011 — RFQ visibility and supplier access
 
 Review paper prepared on 14 December 2026. Recommendation: buyer-directed invitation-only RFQs for the initial controlled pilot. Public supplier discovery remains separate from private RFQ content; only specifically invited, eligible supplier organisations may access the RFQ scope shared with them. No public/open RFQ pool, supplier self-enrolment or disclosure of competing invitees/quotes. A controlled discovery pool is deferred pending separate approval and evidence. Product-owner decision pending; buyer/supplier research, eligibility/disclosure matrices, threat/privacy review, operational procedures and synthetic negative tests remain outstanding.
+
+
+### W1-OD-011 — RFQ visibility and supplier access
+
+Approved as D-059 by the product owner on 14 December 2026. Buyer-directed invitation-only RFQs govern the initial controlled pilot. Public supplier discovery remains separate from private RFQ content; only specifically invited, eligible supplier organisations and their authorised representatives may access their scoped RFQ. Competing invitee identities, invitation/response status, quotations and private clarifications are not disclosed. No public/open RFQ pool or supplier self-enrolment in the pilot. A controlled discovery pool is deferred pending separate approval and evidence. Supplier research/availability, eligibility and disclosure matrices, threat/privacy review, operational procedures and synthetic negative tests remain outstanding. Exact invitation lifecycle and RFQ edit-after-issue rules remain open under W1-OD-012.
