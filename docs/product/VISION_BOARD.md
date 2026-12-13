@@ -161,3 +161,8 @@ Approved as D-061 by the product owner on 14 December 2026. The initial controll
 ### W1-OD-014 — Tradeshift Live event governance
 
 Approved as D-062 on 14 December 2026. Initial controlled-pilot events require an eligible supplier profile and approved listing, designated event-owner approval, separate presenter/moderator responsibilities, invited or eligible attendance, defined conduct and escalation procedures, and non-endorsement wording. Recording/replay remain off by default pending separate W1-OD-015 approval and privacy/legal review. Event playbook, audience rules, moderation capacity, security/privacy review and synthetic tests remain prerequisites. No video provider, implementation or deployment is authorised.
+
+
+### W1-OD-015 — Tradeshift Live recording, consent and replay
+
+Approved as D-063 on 14 December 2026. Recording/replay are disabled by default. Any recording requires prior qualified privacy/legal approval and affirmative consent from all participants whose consent is required, clear notice, visible recording state, refusal/withdrawal support and an unrecorded alternative. Separately approved replay is restricted to authorised participants and purpose; no public links, automatic publication or unrestricted downloads. Storage, access, retention/deletion, participant rights and cross-border processing require review. Consent UX, data-flow, security, retention/deletion design and access tests remain prerequisites. No provider or implementation is selected; no recording is authorised by this policy decision.
