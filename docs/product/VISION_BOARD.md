@@ -136,3 +136,8 @@ Approved as D-057 on 14 December 2026. Policy: case-linked, purpose-limited, lea
 ### W1-OD-010 — audit event catalogue and evidence governance
 
 Review paper prepared on 14 December 2026. Recommendation: central append-only business audit event model, complemented by separately governed security telemetry and diagnostics; cross-journey event catalogue and minimum event envelope; integrity and access segregation; read-only auditor access; review ownership and incident escalation; no sensitive payloads/secrets in logs; and retention/legal-hold rules only after qualified privacy/legal review. Approved as D-058 on 14 December 2026. Event schema, security architecture, access matrix, review procedures, ownership, privacy/legal review and synthetic tests remain outstanding. No technical implementation or provider selection is authorised.
+
+
+### W1-OD-011 — RFQ visibility and supplier access
+
+Review paper prepared on 14 December 2026. Recommendation: buyer-directed invitation-only RFQs for the initial controlled pilot. Public supplier discovery remains separate from private RFQ content; only specifically invited, eligible supplier organisations may access the RFQ scope shared with them. No public/open RFQ pool, supplier self-enrolment or disclosure of competing invitees/quotes. A controlled discovery pool is deferred pending separate approval and evidence. Product-owner decision pending; buyer/supplier research, eligibility/disclosure matrices, threat/privacy review, operational procedures and synthetic negative tests remain outstanding.
