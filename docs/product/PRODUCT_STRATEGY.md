@@ -122,3 +122,44 @@ Track ARR, renewal rate, churn, average revenue per organisation, customer acqui
 AI is an operational assistance layer, not a decorative chatbot. It may draft content, summarise reports, suggest experiments and explain metrics. Recommendations must be grounded in authorised customer data, explainable and subject to human approval before publishing, spending or other consequential actions.
 
 External API access, permissions, costs and terms must be validated before promising automated Meta, Google, WhatsApp or other channel functions.
+
+
+## 12. Global-to-Africa trade strategy
+
+Add a third connected product line alongside Business Hub and Tradeshift Services: **Global Trade**, supported by **Tradeshift Live** and Trade Services.
+
+Positioning: an Africa-focused B2B discovery and trade-coordination platform where international manufacturers, wholesalers and exporters can present products to African buyers. China is the first supplier corridor because it is a priority market hypothesis; supplier access should remain globally open.
+
+### Marketplace participants
+- Suppliers: manufacturers, factories, wholesalers, trading companies and exporters. Supplier type must be explicitly declared and displayed.
+- Buyers: African importers, distributors, retailers, SMEs, construction firms and institutional procurement teams.
+- Tradeshift operations: supplier onboarding/review, content moderation, support, dispute intake and platform administration.
+- Trade-service partners: logistics providers, inspection firms and professional advisers, introduced through controlled referrals initially.
+
+### Core journeys
+1. Supplier applies, identifies its legal entity and supplier type, submits evidence and accepts platform terms.
+2. Tradeshift reviews the submission and assigns a transparent verification status; verification is not an endorsement or guarantee.
+3. Supplier creates product listings with specifications, media, MOQ, indicative price basis, lead time, origin and export capability.
+4. Buyer searches and filters products/suppliers, saves a shortlist and submits an RFQ.
+5. Supplier responds with a dated quotation, Incoterms (where appropriate), currency, MOQ, validity, lead time and exclusions.
+6. Buyer and supplier communicate, clarify terms and record a purchase order or intended transaction.
+7. Parties coordinate payment and shipment independently through approved providers and their own contracts in the MVP; Tradeshift records milestones and documents but does not custody funds.
+8. Buyer may submit feedback after a transaction is evidenced.
+
+### Tradeshift Live
+Live sessions are product demonstrations and trade discovery—not a guarantee of product quality or supplier legitimacy. Each stream should be tied to a verified supplier account, event schedule and one or more product listings. MVP includes scheduled sessions, moderated chat, product cards, RFQ call-to-action, replay/recording subject to consent and provider support. Use a managed video/streaming provider; do not build a proprietary global video CDN in six months.
+
+### Commercial model
+Potential revenues: supplier subscriptions, clearly labelled promoted listings, sponsored live events, premium RFQ/workspace tools, enterprise buyer procurement workspaces and separately scoped sourcing/trade-support services. Do not charge transaction commissions until transaction evidence, refunds, disputes, tax, payment responsibilities and legal obligations are designed. Marketplace pricing is unvalidated and must be tested.
+
+### Strategic differentiation
+Compete on African buyer experience, supplier transparency, structured RFQs, product-linked demonstrations, local support and end-to-end visibility—not on claiming to be the cheapest global directory or replacing specialist logistics/payment providers.
+
+### Trust and safety principles
+- Verification badges describe checks completed and their date/scope; never imply guaranteed quality, solvency or fulfilment.
+- Clearly distinguish factory/manufacturer, trading company, wholesaler and distributor.
+- Moderate listings, streams, chat and prohibited goods.
+- Keep a traceable report, complaint and dispute-intake process.
+- Do not describe a supplier as “verified factory” without the defined evidence and review.
+- No escrow, wallet, custody, trade finance or payment guarantee in the MVP.
+- Legal review is required for marketplace terms, sanctions/export controls, restricted goods, consumer/business protection, privacy, data transfers, tax, AML/KYC responsibilities and cross-border payment flows.
