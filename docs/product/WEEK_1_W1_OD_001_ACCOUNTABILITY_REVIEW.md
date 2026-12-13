@@ -1,6 +1,6 @@
 # Week 1 decision review — W1-OD-001: accountability and approval ownership
 
-**Review status:** In review — proposed model awaiting explicit product-owner approval.  
+**Review status:** Approved as written by the product owner; recorded as D-048 in `docs/DECISIONS.md`.  
 **Week:** 1 (14–20 December 2026).  
 **Source:** `docs/DECISIONS.md` D-001–D-047 and `WEEK_1_OPEN_DECISION_WORKLIST.md`.  
 **Prepared during:** Week 1 working session.
@@ -69,13 +69,13 @@ A decision is not approved merely because a recommendation is written, a meeting
 | Engineering/architecture accountability | Assigned technical lead; named holder TBD | Awaiting confirmation |
 | Delegated approval/spending limits | Not established by this decision | Remains open |
 
-## 7. Explicit approval required
+## 7. Product-owner approval record
 
-The product owner must confirm whether to:
-- **Approve** the proposed governance model as written;
-- **Approve with amendments**, identifying the changes; or
-- **Defer/reject**, recording the reason and what work remains blocked.
+**Outcome:** Approved as written.  
+**Approver:** Product owner.  
+**Approval date:** 13 December 2026.  
+**Decision Register:** D-048 in `docs/DECISIONS.md`.
 
-Until that confirmation is received, W1-OD-001 remains **under review**, not approved. Do not add a new approved D-ID to `docs/DECISIONS.md` yet.
+The approval confirms the proposed governance model and approval boundaries. It does not appoint named role holders or specialists, establish delegated spending limits, create company/board appointments or professional engagements, or authorise implementation or deployment.
 
-**Acceptance boundary:** this review establishes no named appointments, employment relationships, board/company appointments, legal delegation, professional qualification, spending authority, technical/provider selection, implementation permission or gate completion.
+**Acceptance boundary:** this approved review establishes no named appointments, employment relationships, board/company appointments, legal delegation, professional qualification, spending authority, technical/provider selection, implementation permission or gate completion.
