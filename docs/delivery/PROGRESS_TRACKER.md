@@ -316,3 +316,13 @@ Evidence:
 - Updated the J-01 walkthrough to replace stale open questions with the approved business outcomes and to clarify that saved lists are Should-have, not launch-critical MVP.
 - J-01 remains in progress. No technical implementation, detailed permission matrix, legal determination, service level, budget, paid provisioning or deployment is authorised by these decisions.
 - Week 1 begins 14 December 2026; this approval on 13 December is preparation and does not complete the Week 1 deliverable, Month 1 or G1.
+
+
+### 13 December 2026 — J-02 supplier onboarding walkthrough drafted
+
+- Expanded the J-02 journey into a reviewable supplier onboarding, evidence-review and product-publication walkthrough.
+- Clarified the separation between supplier review and product-listing moderation; documented candidate actors, organisation context, baseline flow, records, privacy/role boundaries, exceptions, acceptance-evidence expectations and open product-owner/specialist questions.
+- Status: draft only. Supplier categories, evidence standards, verification providers, review outcomes, expiry/appeal policy, publication rules, retention/legal requirements and technical design remain unresolved.
+- No supplier verification, legal determination, test execution, application implementation, provider selection, paid provisioning or deployment is claimed or authorised.
+- PR #11 (J-01 acceptance-test specification) is open and its PR-head repository CI passed; it has not been merged. This J-02 draft is prepared separately from main and does not depend on PR #11 being merged.
+- Week 1 begins 14 December 2026. This preparation on 13 December does not complete Week 1, Month 1 or G1.
