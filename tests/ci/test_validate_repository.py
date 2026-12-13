@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "ci"))
 
 from validate_repository import (
+    MAX_TEXT_FILE_SIZE,
     markdown_targets,
     validate_markdown_links,
     validate_tracked_secrets,
@@ -36,6 +37,39 @@ class MarkdownTargetTests(unittest.TestCase):
     def test_ignores_image_destinations(self):
         self.assertEqual(
             markdown_targets("![Logo](assets/logo.png)"),
+            [],
+        )
+
+    def test_extracts_reference_style_links(self):
+        content = "[Roadmap][plan]\n[plan]: docs/ROADMAP.md\n"
+        self.assertEqual(markdown_targets(content), ["docs/ROADMAP.md"])
+
+    def test_extracts_collapsed_reference_links(self):
+        content = "[Roadmap][]\n[Roadmap]: docs/ROADMAP.md\n"
+        self.assertEqual(markdown_targets(content), ["docs/ROADMAP.md"])
+
+    def test_extracts_shortcut_reference_links(self):
+        content = "[Roadmap]\n[Roadmap]: docs/ROADMAP.md\n"
+        self.assertEqual(markdown_targets(content), ["docs/ROADMAP.md"])
+
+    def test_ignores_links_inside_fenced_code_blocks(self):
+        content = (
+            "A real [link](docs/real.md)\n"
+            "```markdown\n"
+            "[example](docs/not-real.md)\n"
+            "```\n"
+            "~~~\n"
+            "[another](docs/not-real-2.md)\n"
+            "~~~\n"
+        )
+        self.assertEqual(
+            markdown_targets(content),
+            ["docs/real.md"],
+        )
+
+    def test_ignores_escaped_link_openers(self):
+        self.assertEqual(
+            markdown_targets(r"\[not a link](missing.md)"),
             [],
         )
 
@@ -209,11 +243,12 @@ class SecretDetectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
             candidate = root / "large.txt"
-            candidate.write_text("A" * 1_000_001, encoding="utf-8")
+            candidate.write_text("A" * (MAX_TEXT_FILE_SIZE + 1), encoding="utf-8")
 
             errors = validate_tracked_secrets(root, [Path("large.txt")])
 
         self.assertTrue(any("skipped secret scan" in error for error in errors))
+        self.assertTrue(any(str(MAX_TEXT_FILE_SIZE) in error for error in errors))
 
 
 if __name__ == "__main__":

@@ -33,82 +33,174 @@ MAX_TEXT_FILE_SIZE = 1_000_000
 
 
 def markdown_targets(content: str) -> list[str]:
-    """Extract inline Markdown link destinations, excluding image syntax."""
+    """Extract supported inline and reference Markdown destinations.
+
+    This is deliberately bounded; it is not a complete CommonMark parser.
+    """
+    lines = content.splitlines()
+    visible_lines: list[str] = []
+    fence_char: str | None = None
+    fence_length = 0
+
+    # Remove fenced code blocks before inspecting Markdown links.
+    for line in lines:
+        fence = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+
+        if fence_char is None:
+            if fence:
+                marker = fence.group(1)
+                fence_char = marker[0]
+                fence_length = len(marker)
+                visible_lines.append("")
+            else:
+                visible_lines.append(line)
+            continue
+
+        if fence:
+            marker = fence.group(1)
+            remainder = fence.group(2)
+            if (
+                marker[0] == fence_char
+                and len(marker) >= fence_length
+                and not remainder.strip()
+            ):
+                fence_char = None
+                fence_length = 0
+
+        visible_lines.append("")
+
+    text = "\n".join(visible_lines)
+
+    # Collect supported reference definitions and remove their lines.
+    references: dict[str, str] = {}
+    definition_pattern = re.compile(
+        r"^ {0,3}\[([^\]]+)\]:[ \t]*(<[^>\n]*>|[^\s]+)"
+        r"(?:[ \t]+.*)?[ \t]*$",
+        re.MULTILINE,
+    )
+
+    def normalise_label(label: str) -> str:
+        return " ".join(label.split()).casefold()
+
+    for match in definition_pattern.finditer(text):
+        label = normalise_label(match.group(1))
+        destination = match.group(2)
+        if destination.startswith("<") and destination.endswith(">"):
+            destination = destination[1:-1]
+        references[label] = destination
+
+    text = definition_pattern.sub("", text)
+
     targets: list[str] = []
     index = 0
 
-    while index < len(content):
-        opening = content.find("[", index)
-        if opening < 0:
-            break
-
-        # Skip image syntax.
-        if opening > 0 and content[opening - 1] == "!":
-            index = opening + 1
-            continue
-
-        closing = opening + 1
+    def find_closing_bracket(position: int) -> int:
         escaped = False
-
-        while closing < len(content):
-            char = content[closing]
+        while position < len(text):
+            char = text[position]
             if escaped:
                 escaped = False
             elif char == "\\":
                 escaped = True
             elif char == "]":
-                break
-            closing += 1
+                return position
+            position += 1
+        return -1
 
-        if closing >= len(content):
+    while index < len(text):
+        opening = text.find("[", index)
+        if opening < 0:
             break
 
-        if closing + 1 >= len(content) or content[closing + 1] != "(":
-            index = closing + 1
+        # An odd number of preceding backslashes escapes the opener.
+        slash_count = 0
+        check = opening - 1
+        while check >= 0 and text[check] == "\\":
+            slash_count += 1
+            check -= 1
+
+        if slash_count % 2:
+            index = opening + 1
             continue
 
-        cursor = closing + 2
-        depth = 0
-        escaped = False
-        destination: list[str] = []
+        # Image destinations are outside this validator's link scope.
+        if opening > 0 and text[opening - 1] == "!":
+            index = opening + 1
+            continue
 
-        while cursor < len(content):
-            char = content[cursor]
+        closing = find_closing_bracket(opening + 1)
+        if closing < 0:
+            break
 
-            if escaped:
-                destination.append(char)
-                escaped = False
-            elif char == "\\":
-                escaped = True
-            elif char == "(":
-                depth += 1
-                destination.append(char)
-            elif char == ")":
-                if depth == 0:
-                    break
-                depth -= 1
-                destination.append(char)
-            else:
-                destination.append(char)
+        label = text[opening + 1:closing]
+        after = closing + 1
 
-            cursor += 1
+        # Inline link: [label](destination)
+        if after < len(text) and text[after] == "(":
+            cursor = after + 1
+            depth = 0
+            escaped = False
+            angle = False
 
-        if cursor < len(content):
-            value = "".join(destination).strip()
+            while cursor < len(text):
+                char = text[cursor]
 
-            if value.startswith("<") and ">" in value:
-                value = value[1:value.index(">")]
-            else:
-                value = value.split(maxsplit=1)[0] if value else ""
+                if escaped:
+                    escaped = False
+                elif char == "\\":
+                    escaped = True
+                elif char == "<" and depth == 0:
+                    angle = True
+                elif char == ">" and angle:
+                    angle = False
+                elif not angle and char == "(":
+                    depth += 1
+                elif not angle and char == ")":
+                    if depth == 0:
+                        break
+                    depth -= 1
 
-            if value:
-                targets.append(value)
+                cursor += 1
 
-            index = cursor + 1
-        else:
-            index = closing + 1
+            if cursor < len(text):
+                value = text[after + 1:cursor].strip()
+
+                if value.startswith("<"):
+                    end_angle = value.find(">")
+                    if end_angle >= 0:
+                        value = value[1:end_angle]
+                else:
+                    value = re.split(r"\s+['\"]", value, maxsplit=1)[0]
+
+                if value:
+                    targets.append(value)
+
+                index = cursor + 1
+                continue
+
+        # Full or collapsed reference: [label][reference]
+        if after < len(text) and text[after] == "[":
+            reference_end = find_closing_bracket(after + 1)
+
+            if reference_end >= 0:
+                reference_label = text[after + 1:reference_end] or label
+                destination = references.get(normalise_label(reference_label))
+
+                if destination:
+                    targets.append(destination)
+
+                index = reference_end + 1
+                continue
+
+        # Shortcut reference: [label]
+        destination = references.get(normalise_label(label))
+        if destination:
+            targets.append(destination)
+
+        index = closing + 1
 
     return targets
+
 def validate_markdown_links(root: Path, markdown_files: list[Path]) -> list[str]:
     errors: list[str] = []
     repository_root = root.resolve()

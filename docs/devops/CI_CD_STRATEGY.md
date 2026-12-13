@@ -291,3 +291,41 @@ This section supersedes earlier historical status statements that PR #1 is open/
 - Android, browser, backend, shared-contract and database CI jobs are not yet implemented. Artifact publication, SBOM/provenance, staging and production release automation remain incomplete.
 - Production deployment remains disabled and unauthorised. No paid infrastructure or production credentials are approved by this status update.
 - Earlier PR-pending/freeze statements are retained only as historical session records; they are not current status.
+
+
+## Repository validator — guarantees and limitations
+
+The repository-bootstrap validator is a bounded repository-hygiene check.
+A passing result means only that the checks implemented by the validator
+passed for the tracked files visible to the current checkout.
+
+### Scope of the checks
+
+- It checks supported local Markdown link targets and reports missing or
+  repository-escaping destinations.
+- It applies conservative structural and security checks to GitHub Actions
+  workflow files, including permission and action-reference guardrails.
+- It scans eligible tracked text files for a limited set of recognised
+  credential and private-key patterns.
+- It uses a configured maximum text-file size. Files outside the scan limit
+  must not be treated as having passed secret scanning.
+
+### Limitations
+
+- It is not a complete YAML parser and does not validate every GitHub Actions
+  schema rule, expression, trigger combination or execution behaviour.
+- It does not implement the complete CommonMark or GitHub Flavored Markdown
+  specifications. Uncovered syntax and extensions may remain undetected.
+- It does not verify external URLs, anchors, destination permissions or
+  whether a link is useful to a reader.
+- Secret detection is a limited pattern scan, not comprehensive secret
+  discovery. It may miss credentials in unsupported formats, encoded or
+  split values, binary files, or files outside the scan limit.
+- It does not replace GitHub secret scanning, push protection, dependency
+  scanning, code scanning, peer review, threat modelling or security testing.
+- It does not test application behaviour, tenant isolation, authentication,
+  authorisation, database migrations, runtime security or production readiness.
+
+A successful validator run must not be described as a complete security
+audit, complete Markdown/YAML validation, or completion of application
+CI/CD.
