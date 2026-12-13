@@ -1,6 +1,6 @@
 ﻿# W1-OD-004 — Pilot product categories and restricted-category boundaries
 
-**Status:** Prepared for product-owner review; no category selection or policy approval has been made.
+**Status:** In review; initial destination market approved as D-051. Pilot category selection and the remaining category-boundary policy are not yet approved.
 **Date prepared:** 14 December 2026.
 **Decision owner:** Product owner.
 **Consulted roles:** Trade operations; legal/compliance adviser; buyer/supplier research lead; onboarding and moderation leads.
@@ -38,7 +38,11 @@ Candidate categories for discovery only—not approved catalogue scope—are:
 
 These candidates must still be screened for product-specific restrictions, safety requirements, intellectual-property concerns, labelling and destination-market requirements. No candidate is presumed low-risk or lawful in every jurisdiction.
 
-## 3. Category evaluation scorecard
+## 3. Confirmed initial destination market — D-051
+
+The product owner approved Uganda as the sole initial destination market for the first controlled Global Trade pilot on 14 December 2026. China remains the priority initial supplier-recruitment corridor under D-014; supplier participation is not restricted to China. No other destination market is in the initial pilot scope. Expansion requires separate market validation, qualified legal/trade review and product-owner approval. This market decision does not select product categories or establish that any product or transaction is lawful.
+
+## 4. Category evaluation scorecard
 
 Score each candidate from 0 to 5 using documented evidence. A higher score should represent a more favourable pilot proposition.
 
@@ -56,7 +60,7 @@ A high aggregate score must not override a legal prohibition, sanctions concern,
 
 The proposed weights and any numerical acceptance threshold are recommendations for review, not approved policy.
 
-## 4. Proposed category boundary model
+## 5. Proposed category boundary model
 
 ### A. Ordinary-category consideration
 
@@ -104,7 +108,7 @@ The platform must not create an exception merely because a supplier requests one
 
 Any legally required restriction or additional category must be incorporated following qualified specialist review.
 
-## 5. Alternatives considered
+## 6. Alternatives considered
 
 | Option | Benefits | Risks and drawbacks |
 |---|---|---|
@@ -114,7 +118,7 @@ Any legally required restriction or additional category must be incorporated fol
 
 **Recommendation:** the small, evidence-led pilot. A broad catalogue should not be the default for the first controlled pilot.
 
-## 6. Screening and escalation principles
+## 7. Screening and escalation principles
 
 Before a product category or listing is accepted:
 
@@ -129,19 +133,19 @@ Before a product category or listing is accepted:
 
 A platform review must not be presented as a guarantee of product quality, regulatory compliance, safe use, delivery or successful customs clearance.
 
-## 7. Product-owner questions
+## 8. Product-owner questions
 
 The following questions require explicit answers before the decision can be finalised:
 
 1. Which two or three candidate categories should be prioritised for buyer and supplier validation?
 2. Should enhanced-review categories be excluded entirely from the first pilot, or may a narrowly defined subset be considered after specialist clearance?
 3. Should the proposed prohibited-category boundary be adopted as the initial policy baseline, subject to legal review?
-4. Which destination markets are genuinely in scope for the first pilot?
+4. Uganda is confirmed as the sole initial destination market under D-051; any proposed expansion requires a separate decision.
 5. What minimum evidence must exist before a category is opened for supplier recruitment?
 6. Who will own category screening, escalation and periodic review operationally?
 7. What evidence threshold should be met before a category can be recommended for pilot inclusion?
 
-## 8. Required specialist reviews
+## 9. Required specialist reviews
 
 **Trade operations**
 - Assess supplier availability, fulfilment complexity, quality disputes and support capacity.
@@ -159,7 +163,7 @@ The following questions require explicit answers before the decision can be fina
 
 Specialist review must be evidenced. This paper does not claim that any such review has already occurred.
 
-## 9. Dependencies and impact
+## 10. Dependencies and impact
 
 This decision affects:
 
@@ -172,7 +176,7 @@ This decision affects:
 
 Do not open a category for public listings or make supplier/customer commitments solely because this recommendation paper exists.
 
-## 10. Explicit non-decisions
+## 11. Explicit non-decisions
 
 This review does not:
 
@@ -185,13 +189,13 @@ This review does not:
 - select screening vendors or other technology providers;
 - authorise paid provisioning, production deployment or real customer-data processing.
 
-## 11. Approval record
+## 12. Approval record
 
-**Decision status:** Awaiting product-owner review.
+**Decision status:** Partially decided; W1-OD-004 remains open.
 
-**Product-owner outcome:** Not yet recorded.
+**Product-owner outcome:** Uganda approved as the sole initial destination market under D-051 on 14 December 2026. Pilot product categories, enhanced-review treatment, prohibited-category baseline and remaining evidence/operational thresholds are not yet approved.
 
-**Formal Decision Register ID:** Not assigned.
+**Formal Decision Register ID:** D-051 applies only to the initial destination market. No final category-selection decision ID has been assigned.
 
 On explicit approval, the approved outcome must be recorded in `docs/DECISIONS.md`, the worklist, this review paper, the P0 brief and the progress tracker. Any conditions and outstanding specialist actions must remain visible.
 
