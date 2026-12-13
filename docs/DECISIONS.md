@@ -83,3 +83,11 @@ D-009's earlier Next.js/React/TypeScript/Prisma implementation proposal is super
 
 Month 1 (foundation and validation) is the next scheduled stage and begins 14 December 2026. This governance update does not declare any roadmap milestone or exit gate complete. Record completion only after implementation or validation evidence satisfies the corresponding exit gate.
 
+
+
+### Engineering freeze and DevOps-first delivery — 13 December 2026
+
+| D-030 | Application development freeze | Pause application feature and product implementation while the engineering standards and CI/CD foundation are designed and established. Only repository governance, engineering standards, automated quality/security checks, and CI/CD work are in scope during this freeze. Resume application implementation only after the product owner approves the engineering foundation and the required CI gates are operational. |
+| D-031 | DevOps-first integration strategy | Establish automated continuous integration before application feature development. Use pull-request validation, reproducible builds, automated tests, security/quality checks, artifact traceability and controlled release approvals. Continuous delivery must remain non-production by default; staging and production deployment require separately approved environments, credentials, gates and explicit authorisation. |
+| D-032 | CI/CD technology | GitHub Actions is the proposed CI/CD orchestration because the authoritative source is GitHub. Confirm the exact workflow, runners, action versions, build matrix and any additional tooling against the approved Android/browser/backend architecture before implementation. No hosting, backend or deployment provider is selected by this decision. |
+| D-033 | Engineering quality gates | No change is eligible for integration unless its applicable formatting/lint, static analysis, type/compile, unit/integration, security and build checks pass. Tests must be repeatable, isolated, and run against controlled test data; secrets must be stored in approved secret stores and never committed. Required status checks and branch protections must be verified in GitHub rather than assumed. |
