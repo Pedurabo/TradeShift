@@ -21,7 +21,7 @@ For each item, record: decision, decision owner, consulted specialists, evidence
 
 ## 2. Decision worklist
 
-**Live review status:** W1-OD-001 is under review. See [W1-OD-001 accountability review](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md). Remaining items are open and will be reviewed in dependency order; preparation briefs do not constitute approvals.
+**Live review status:** W1-OD-001 is **approved** as D-048. See [W1-OD-001 accountability review](WEEK_1_W1_OD_001_ACCOUNTABILITY_REVIEW.md). W1-OD-002 is next; remaining items stay open until individually reviewed and approved.
 
 | ID | Priority | Decision required | Proposed accountable role | Consulted roles | Main dependency / blocked work |
 |---|---|---|---|---|---|
