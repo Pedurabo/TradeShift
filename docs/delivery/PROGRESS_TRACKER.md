@@ -470,3 +470,15 @@ Evidence:
 - No acceptance tests were executed, no implementation or paid provisioning occurred, and no customer commitment or production deployment is claimed.
 - Week 1 begins 14 December 2026; Month 1 remains not started and G1 has not passed.
 - Local `main` synchronisation remains unverified; the preservation stash remains untouched.
+
+
+## Current-state reconciliation — 13 December 2026 (P2 readiness preparation)
+
+- PR #24 merged P1 decision briefs W1-OD-011–023. GitHub `main` was verified at `6f93d11afbdc8bac186583e0c4dcc97f3f93365c`.
+- PR #24 PR-head Repository validation passed (run `49161027166`, job `151229716034`). No separate post-merge push workflow run for the PR #24 merge SHA was returned at this review.
+- Prepared `WEEK_1_P2_DECISION_BRIEFS.md` for W1-OD-024–027, covering pilot participant evidence, budget/staffing re-cost, provider due diligence and company/brand/legal/trade readiness.
+- Linked P2 briefs from the open decision worklist and consolidated Week 1 review package.
+- All 27 W1-OD items now have a proposed decision brief or evidence-planning brief. None has been approved through this work; all remain open pending product-owner and relevant specialist review.
+- No acceptance tests were executed, no budget approved, no provider selected/provisioned, no company or brand permission asserted, and no external customer commitment or deployment made.
+- Week 1 begins 14 December 2026; Month 1 remains not started and G1 has not passed.
+- Local `main` synchronisation remains unverified; the preservation stash remains untouched.
