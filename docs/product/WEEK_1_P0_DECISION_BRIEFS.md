@@ -1,4 +1,4 @@
-﻿# Week 1 â€” P0 decision briefs
+# Week 1 â€” P0 decision briefs
 
 **Status:** Recommendation papers for product-owner review; no decisions are approved by this document.  
 **Prepared:** 13 December 2026.  
@@ -97,6 +97,13 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Blocks:** supplier recruitment scope, evidence standards and G1 category selection.
 
+
+**Product-owner outcome — 14 December 2026 (D-052):**
+- Priority categories for validation: non-electrical household/general-use goods; packaging and ordinary business/office supplies.
+- Basic textiles/apparel remain a reserve candidate.
+- Enhanced-review and prohibited-category approaches are approved as interim product-policy baselines subject to qualified specialist review.
+- This is not category launch approval. Buyer/supplier evidence, category-specific evidence requirements, operational-capacity assessment and legal/trade review remain prerequisites.
+- Uganda is the sole initial destination market under D-051; China remains the priority supplier-recruitment corridor under D-014.
 ## W1-OD-005 â€” Supplier onboarding evidence framework
 
 **Question:** What evidence is required from suppliers and how is it reviewed, refreshed and scoped?

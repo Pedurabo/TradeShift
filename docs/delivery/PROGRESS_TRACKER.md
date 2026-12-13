@@ -537,6 +537,18 @@ Evidence:
 | W1-OD-001 | Approved as D-048 | Decision recorded and merged; specialist follow-up remains tracked. |
 | W1-OD-002 | Approved as D-049 | Responsibility matrix decision recorded and merged; specialist follow-up remains tracked. |
 | W1-OD-003 | Approved as D-050 | Ownership and tenant-isolation policy recorded and merged; specialist review and implementation evidence remain outstanding. |
-| W1-OD-004 | Review prepared; product-owner decision pending | Review paper prepared; candidate categories are not selected. Buyer/supplier evidence and qualified legal/compliance review remain required. |
+| W1-OD-004 | Partially decided — D-051 and D-052 | Uganda initial destination market recorded under D-051. D-052 approves two category priorities for validation, basic textiles/apparel as reserve, and interim enhanced-review/prohibited-category baselines. Buyer/supplier evidence, operational assessment and qualified specialist review remain outstanding; no category is open for listings or trading. |
 
-W1-OD-004 preparation does not authorise category opening, supplier recruitment commitments, listings, transactions or production changes. No formal Decision Register ID is assigned until explicit product-owner approval.
+W1-OD-004's partial decisions (D-051 and D-052) do not authorise category opening, supplier recruitment commitments, listings, transactions or production changes. The remaining evidence and specialist-review actions stay open; no category may be opened until the stated prerequisites and a further product-owner decision are recorded.
+
+### 14 December 2026 — W1-OD-004 partially decided (D-052)
+
+- Product owner approved non-electrical household/general-use goods and packaging/ordinary business-office supplies as the two priority categories for buyer-demand and supplier-availability validation.
+- Basic textiles/apparel are retained as a reserve candidate, not a current priority.
+- Product owner approved the enhanced-review and prohibited-category approaches as interim product-policy baselines, subject to qualified specialist review and refinement.
+- D-052 records the category priorities and interim boundary baseline; D-051 continues to record Uganda as the sole initial destination market and D-014 the China supplier-recruitment priority.
+- W1-OD-004 remains open for buyer-demand evidence, supplier pipeline evidence, category-specific evidence requirements, operational-capacity assessment and qualified legal/trade review.
+- No category is authorised for public listings or trading. No individual product/supplier, transaction, customer commitment, paid provisioning or production deployment is approved.
+- Week 1 remains in progress; Month 1 remains in progress; G1 has not passed.
+- Next: complete evidence and specialist review, then return any required amendments or final category-opening recommendation for product-owner decision.
+
