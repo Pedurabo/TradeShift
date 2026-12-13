@@ -226,6 +226,28 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 ---
 
+## W1-OD-010 — Audit event catalogue and evidence governance
+
+**Live review:** Prepared in [WEEK_1_W1_OD_010_AUDIT_EVENT_CATALOGUE_REVIEW.md](WEEK_1_W1_OD_010_AUDIT_EVENT_CATALOGUE_REVIEW.md). Product-owner decision pending.
+
+**Question:** Which events must be recorded, protected, reviewed and retained across membership, supplier review, moderation, RFQ/quotes, service approvals, privileged changes and restricted-data access?
+
+**Recommended default**
+- Adopt a central, append-only business audit event model, complemented by separately governed security telemetry and operational diagnostics.
+- Catalogue identity/membership/context changes; supplier evidence and review outcomes; listing moderation/publication; RFQ, invitations, quotation versions and buyer decisions; restricted-content access; Live event moderation/consent/replay access; service quote/project/deliverable approvals; staff privilege changes; audit-log access; retention/legal-hold changes; backup/restore and incident actions.
+- Capture event ID/schema version, event/action/outcome, actor and delegated role/context, tenant/organisation/participants, target object/version, case/workflow/correlation reference, trusted timestamps, source, reason/approval reference and bounded access/change scope.
+- Record metadata and stable source/version references, not full message bodies, documents, credentials, secrets or unnecessary personal data.
+- Make events append-only to ordinary application roles; corrections are new attributable events. Protect integrity, segregate write/read authority, log audit-log searches/exports and periodically verify integrity.
+- Keep business audit, security telemetry and diagnostic logs separate by purpose, access and retention. Auditor access remains read-only.
+- Assign review ownership, escalation, investigation, evidence preservation, cadence and alert thresholds.
+- Set retention, deletion and legal-hold rules only after qualified Uganda and relevant cross-border privacy/legal review.
+
+**Alternatives:** event-specific logs only; central business audit model; central audit plus separately governed security telemetry and diagnostics (recommended).
+
+**Evidence required:** cross-journey event catalogue, versioned schema, access/integrity design, privacy/legal retention review, audit access matrix, review/incident procedures, alert ownership and synthetic tamper/access/leakage/retention/restore tests.
+
+**Blocks:** evidence architecture, J-01/J-06 completion, incident review and G1 security design acceptance. See [W1-OD-010 review](WEEK_1_W1_OD_010_AUDIT_EVENT_CATALOGUE_REVIEW.md).
+
 ## Cross-P0 dependency chain
 
 1. W1-OD-001 establishes decision and specialist accountability.
@@ -250,7 +272,7 @@ These items can be reviewed in parallel where appropriate, but downstream permis
 | W1-OD-007 | Approved (D-055) | Product owner approved mandatory pre-publication human moderation for every new listing during the initial controlled pilot; supplier review and listing approval remain separate | Qualified legal/trade and privacy review, category evidence matrices, moderation capacity/authority, notices, state-transition procedures, audit/access controls and synthetic tests remain prerequisites | 14 Dec 2026 | [Approved listing moderation policy](WEEK_1_W1_OD_007_LISTING_MODERATION_POLICY_REVIEW.md) |
 | W1-OD-008 | Approved (D-056) | Named, individually attributable, purpose-limited, assignment-scoped and time-bounded staff grants; explicit non-self approval, role separation, conflict controls, recertification and revocation | Role/permission and approver matrices, HR/employment and privacy/security review, procedures, audit design, revocation evidence and synthetic tests remain prerequisites | 14 Dec 2026 | [Approved staff role lifecycle review](WEEK_1_W1_OD_008_STAFF_ROLE_LIFECYCLE_REVIEW.md) |
 | W1-OD-009 | Approved (D-057) | Case-linked, purpose-limited, least-privilege staff content access; independent approval for defined sensitive classes and exports; tenant/party boundaries; attributable audit; no impersonation; expiry on case closure or assignment end | Data classification, record/field/attachment access matrix, qualified privacy/legal and security review, procedures, audit monitoring and synthetic negative tests remain prerequisites | 14 Dec 2026 | [Approved sensitive-content access review](WEEK_1_W1_OD_009_STAFF_SENSITIVE_CONTENT_ACCESS_REVIEW.md) |
-| W1-OD-010 | Open | Not recorded | Not recorded | â€” | â€” |
+| W1-OD-010 | Approved (D-058) | Product owner | Qualified privacy/legal, security architecture and audit/control review remain outstanding | 14 Dec 2026 | [Approved audit event catalogue](WEEK_1_W1_OD_010_AUDIT_EVENT_CATALOGUE_REVIEW.md) |
 
-**Acceptance boundary:** these recommendations are review aids only. W1-OD-001, W1-OD-002, W1-OD-005, W1-OD-006 and W1-OD-007 have been approved as D-048, D-049, D-053, D-054 and D-055 respectively. W1-OD-008 and W1-OD-009 are approved as D-056 and D-057. Other items remain open. D-053 establishes the supplier evidence framework; D-054 establishes supplier review outcomes and public-disclosure safeguards; D-055 establishes mandatory pre-publication human moderation for initial-pilot listings. These policy approvals do not complete specialist review, operational readiness or acceptance testing, approve suppliers/products/categories/listings/transactions, establish legal compliance or authorise technical implementation.
+**Acceptance boundary:** these recommendations are review aids only. W1-OD-001, W1-OD-002, W1-OD-005, W1-OD-006 and W1-OD-007 have been approved as D-048, D-049, D-053, D-054 and D-055 respectively. W1-OD-008, W1-OD-009 and W1-OD-010 are approved as D-056, D-057 and D-058. Other items remain open. D-053 establishes the supplier evidence framework; D-054 establishes supplier review outcomes and public-disclosure safeguards; D-055 establishes mandatory pre-publication human moderation for initial-pilot listings. These policy approvals do not complete specialist review, operational readiness or acceptance testing, approve suppliers/products/categories/listings/transactions, establish legal compliance or authorise technical implementation.
 

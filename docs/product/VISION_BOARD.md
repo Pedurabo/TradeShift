@@ -131,3 +131,8 @@ Approved as D-056 on 14 December 2026: named, individually attributable, purpose
 ### W1-OD-009 — staff access to sensitive content
 
 Approved as D-057 on 14 December 2026. Policy: case-linked, purpose-limited, least-privilege staff access to sensitive messages, quotations, supplier evidence and trade documents; independent approval for defined sensitive classes and exports; strict tenant/party boundaries; attributable audit; no staff impersonation or silent intervention; and access expiry when the case or assignment ends. The policy does not grant staff access or authorise implementation. Qualified privacy/legal and security review, data classification, access matrix, procedures, audit monitoring and synthetic negative tests remain outstanding. No staff access or implementation is authorised by the review paper.
+
+
+### W1-OD-010 — audit event catalogue and evidence governance
+
+Review paper prepared on 14 December 2026. Recommendation: central append-only business audit event model, complemented by separately governed security telemetry and diagnostics; cross-journey event catalogue and minimum event envelope; integrity and access segregation; read-only auditor access; review ownership and incident escalation; no sensitive payloads/secrets in logs; and retention/legal-hold rules only after qualified privacy/legal review. Approved as D-058 on 14 December 2026. Event schema, security architecture, access matrix, review procedures, ownership, privacy/legal review and synthetic tests remain outstanding. No technical implementation or provider selection is authorised.
