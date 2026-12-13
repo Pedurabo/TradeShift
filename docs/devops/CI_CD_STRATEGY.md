@@ -177,3 +177,6 @@ Execution evidence:
 - Main currently reports `protected: false`, and the repository rulesets query returned no rulesets. Required checks are therefore not yet enforced for merges. The connected GitHub integration was denied access to the detailed branch-protection endpoint (HTTP 403); configure and verify this through repository Settings with an administrator account.
 
 The bootstrap workflow is functioning on a PR, but it is not yet an enforced merge gate and does not constitute full application CI. PR #1 remains unmerged pending review. Do not enable production deployment or resume application feature development on the strength of this bootstrap pipeline alone.
+
+
+The evidence-record update on PR #1 also passed a subsequent workflow execution: run `49127071010` completed successfully against head commit `b37729f8f1440cdd5d1a0ef4f39b14a496f5f1f7`. PR #1 remains open and unmerged pending product-owner review.
