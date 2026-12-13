@@ -80,3 +80,38 @@ Use separate development, staging and production environments. Apply database mi
 - Complex multi-region infrastructure.
 - Fully autonomous AI publishing or ad-spend decisions.
 - Unlimited included agency work.
+
+
+## Global Trade and live-commerce architecture
+
+Extend the same modular monolith with bounded modules for:
+- supplier-profiles and supplier-verification;
+- product-catalogue and category-taxonomy;
+- buyer-workspaces and supplier-following;
+- RFQ and quotation management;
+- buyer-supplier conversations and moderation;
+- purchase-orders and trade-milestones;
+- trade-documents and file access;
+- live-events, stream-provider integration and replay metadata;
+- marketplace discovery, ranking and sponsored-placement disclosure;
+- trade-support and dispute intake.
+
+### Integration boundaries
+- Live video: integrate a managed provider behind a provider adapter. Persist provider IDs, event status, access policy, recording consent and metadata; do not persist provider secrets in client code. Confirm provider geographic availability, recording controls, moderation, data-processing terms, pricing and concurrency limits before selection.
+- Payments: use a licensed/approved provider for any payment collection. MVP should link or record externally completed payments where lawful and operationally safe; Tradeshift does not hold funds, operate escrow or guarantee settlement.
+- Logistics: begin with directory/referral and manual milestone updates. Do not promise real-time freight prices, customs calculations or shipment tracking without contracted data integrations.
+- Translation/currency: show original quote currency and clearly labelled indicative conversions with timestamp/source; do not treat estimates as binding FX quotes.
+- Messaging: in-platform messaging with reporting, rate limits and audit/moderation controls. WhatsApp/email may be notification or assisted-contact channels only after provider/API permission review.
+
+### Marketplace security
+- Separate buyer and supplier organisation roles and capabilities.
+- Enforce tenant ownership and object-level permissions for every product, RFQ, quotation, conversation, order and document.
+- Public product data must be deliberately published; drafts, private prices and buyer RFQs remain private.
+- Supplier verification evidence is restricted to authorised reviewers; publish only status, scope and date.
+- Protect streams with authenticated host controls, scheduled access, moderation tools and abuse reporting.
+- Scan and validate uploads; apply file size/type limits and signed, short-lived access URLs.
+- Record moderation actions, verification decisions, changes to quote/order terms and admin access.
+- Prevent spam, scraping, fake engagement, listing manipulation and unauthorised stream access.
+
+### Operational requirements
+Use background jobs for notifications, stream webhooks, media processing and expiry reminders. Make webhook handling idempotent. Apply observability to stream start/failure, provider callbacks, RFQ response time, listing moderation and payment references. Document provider outage and fallback procedures.
