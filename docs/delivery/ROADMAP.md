@@ -17,7 +17,29 @@ Deliver one unified platform for SMEs and enterprise customers, with four connec
 - No paid provisioning, production deployment or external commercial commitment without separate explicit approval.
 - A task is complete only with evidence. A gate passes only when every exit criterion is demonstrated and accepted.
 
-## 2. Month 1 — Validation, architecture and delivery control
+## 2. Current execution status — 14 December 2026
+
+Week 1 is in progress; this is a delivery snapshot, not a change to the six-month sequence or a claim that Month 1 is complete.
+
+**Completed and recorded product-policy deliverables**
+- D-048: decision accountability and approval ownership.
+- D-049: ten-role responsibility matrix at product-policy level.
+- D-050: object ownership and tenant-isolation policy.
+- D-051: Uganda approved as the sole initial destination market.
+- D-052: non-electrical household/general-use goods and packaging/ordinary business-office supplies prioritised for validation; basic textiles/apparel retained as a reserve candidate; interim enhanced-review/prohibited-category baseline recorded.
+- Repository documentation review packages for these decisions have been merged to `main`; these approvals do not constitute implementation or specialist sign-off.
+
+**Prepared, not approved**
+- W1-OD-005 supplier onboarding evidence framework review merged through PR #34. The proposed risk- and category-based framework remains subject to product-owner review and qualified legal/trade, privacy and operational review.
+
+**Still open**
+- Buyer-demand and supplier-availability evidence; category-specific evidence requirements and capacity assessment.
+- Specialist review and further product-owner decision before any category may open.
+- Remaining Week 1 decisions, Month 1 architecture/security, legal, provider, budget and discovery evidence.
+
+**Milestone status:** Week 1 and Month 1 are in progress. No monthly milestone or gate is marked complete. G1 is pending/not passed; its full exit criteria and product-owner approval remain required.
+
+## 4. Month 1 — Validation, architecture and delivery control
 **14 December 2026 – 13 January 2027**
 
 ### Week 1 — Governance, scope and journeys (14–20 December)
@@ -89,7 +111,7 @@ G1 requires:
 
 G1 remains not passed until every criterion is evidenced and product-owner approval is recorded. Incomplete work carries forward transparently; security/legal work is not compressed to preserve dates.
 
-## 3. Month 2 — Secure platform and role-based workspaces
+## 4. Month 2 — Secure platform and role-based workspaces
 **14 January – 13 February 2027**
 - **Week 5 (14–20 Jan):** establish approved repository/application scaffolds, Android project and browser foundation; backend foundation only after framework approval; verify reproducible local commands and add component CI incrementally.
 - **Week 6 (21–27 Jan):** implement selected identity integration, registration/sign-in, organisation creation, invitations and membership lifecycle.
@@ -99,7 +121,7 @@ G1 remains not passed until every criterion is evidenced and product-owner appro
 
 G2 requires tenant-isolation tests for implemented entities, denied cross-organisation access, segregated/audited staff privileges, working Android/browser foundations, applicable CI lint/tests/builds and documented backup/environment separation.
 
-## 4. Month 3 — Supplier verification, catalogue and discovery
+## 5. Month 3 — Supplier verification, catalogue and discovery
 **14 February – 13 March 2027**
 - **Week 9 (14–20 Feb):** supplier application, organisation profile, declared supplier types and onboarding state.
 - **Week 10 (21–27 Feb):** restricted evidence upload, reviewer queue, verification checks, scoped decisions, expiry/recheck and status history.
@@ -109,7 +131,7 @@ G2 requires tenant-isolation tests for implemented entities, denied cross-organi
 
 G3 requires a reviewed supplier listing journey, accurate scope/date verification language, private evidence protection, mobile-usable discovery and tested moderation/takedown.
 
-## 5. Month 4 — Buyer sourcing, RFQs, quotations and messaging
+## 6. Month 4 — Buyer sourcing, RFQs, quotations and messaging
 **14 March – 13 April 2027**
 - **Week 13 (14–20 Mar):** buyer onboarding, procurement profiles, supplier follows and shortlists.
 - **Week 14 (21–27 Mar):** structured RFQs, private attachments, invitations, deadlines and access policies.
@@ -119,7 +141,7 @@ G3 requires a reviewed supplier listing journey, accurate scope/date verificatio
 
 G4 requires end-to-end RFQ-to-quote-to-decision, tenant/privacy tests for RFQs/quotes/messages/attachments, auditable quote versions and functioning abuse/support processes.
 
-## 6. Month 5 — Tradeshift Live, trade coordination and Business Hub
+## 7. Month 5 — Tradeshift Live, trade coordination and Business Hub
 **14 April – 13 May 2027**
 - **Week 17 (14–20 Apr):** selected managed video adapter, event proposal/scheduling/approval and access controls.
 - **Week 18 (21–27 Apr):** host controls, moderated chat, product cards, RFQ calls-to-action, consent and replay policy.
@@ -129,7 +151,7 @@ G4 requires end-to-end RFQ-to-quote-to-decision, tenant/privacy tests for RFQs/q
 
 G5 requires a controlled live demo on supported devices/networks, documented fallback, enforced consent/retention, auditable PO/document access and no unapproved regulated functionality.
 
-## 7. Month 6 — Security, controlled pilot and launch decision
+## 8. Month 6 — Security, controlled pilot and launch decision
 **14 May – 13 June 2027**
 - **Week 21 (14–20 May):** security review/remediation for authorisation, IDOR, tenancy, uploads, rate limits, secrets, dependencies, abuse and provider callbacks.
 - **Week 22 (21–27 May):** performance/load, accessibility, Android/browser coverage, lower-bandwidth use and failure handling.
@@ -139,11 +161,11 @@ G5 requires a controlled live demo on supported devices/networks, documented fal
 
 G6 requires passing critical security/tenant tests, no unmitigated critical/high defect, evidenced restore, named support/moderation/incident owners, accepted pilot onboarding/terms, accurate supplier claims, one complete sourcing journey, one live demo and product-owner approval with legal blockers cleared.
 
-## 8. Cross-cutting workstreams
+## 9. Cross-cutting workstreams
 
 Run throughout: product validation and pilot recruitment; Business Hub; Global Trade; security/privacy/audit; Android and browser parity; CI and test automation; legal/commercial/provider/budget validation; support, moderation, monitoring and operational readiness.
 
-## 9. Critical path
+## 10. Critical path
 
 1. Legal scope and roles → identity/tenancy/RBAC → private workflows.
 2. Supplier verification → profile → reviewed listing → discovery.
@@ -153,7 +175,7 @@ Run throughout: product validation and pilot recruitment; Business Hub; Global T
 6. Moderation/support → safe pilot.
 7. Backup/restore and security evidence → pilot go/no-go.
 
-## 10. Scope priorities and schedule recovery
+## 11. Scope priorities and schedule recovery
 
 **Must-have:** tenancy/RBAC, supplier onboarding/review, listings/search, RFQ, quotations, messaging, moderated managed live demo, trade records, support, audit and backup/restore.
 
