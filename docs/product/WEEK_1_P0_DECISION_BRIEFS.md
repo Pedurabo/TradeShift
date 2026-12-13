@@ -1,0 +1,240 @@
+# Week 1 — P0 decision briefs
+
+**Status:** Recommendation papers for product-owner review; no decisions are approved by this document.  
+**Prepared:** 13 December 2026.  
+**Related worklist:** `WEEK_1_OPEN_DECISION_WORKLIST.md` W1-OD-001–W1-OD-010.
+
+## How to read these briefs
+
+Each brief states a recommended default to accelerate review. These are proposals only. The product owner must accept, amend, reject or defer each recommendation and record the outcome in `docs/DECISIONS.md`. Specialist review remains necessary where stated. The recommendations do not authorise implementation, external commitments, provider selection or production use.
+
+---
+
+## W1-OD-001 — Decision accountability and approval ownership
+
+**Question:** Who is accountable for product decisions, operational policy, security, privacy, legal review, budget/capacity and journey acceptance?
+
+**Recommended default**
+- Product owner is accountable for product scope, priorities, cross-journey policy and formal acceptance of product decisions.
+- A named delivery lead maintains the delivery plan, dependencies, evidence and status but does not substitute for product approval.
+- Each specialist domain has an explicitly named adviser/owner: security, privacy, legal/company-secretarial, finance/tax, trade operations and service delivery.
+- Operational owners accept the runbooks and service procedures in their remit.
+- No person is presumed appointed until the project owner confirms the name, authority and availability.
+
+**Alternatives:** one person informally handles all decisions; distributed decisions without a final approver; product owner plus named specialist/operational owners.
+
+**Why this default:** it preserves one accountable product authority while requiring specialist review and preventing silent delegation of legal/security/financial judgements.
+
+**Evidence required:** named owner/role list, authority boundaries, decision/approval matrix and acknowledgement from each accountable owner.
+
+**Blocks:** all P0 policy decisions, journey acceptance and G1 owner/capacity evidence.
+
+**Specialist review:** governance and company-secretarial advice as appropriate. No corporate appointment is inferred.
+
+## W1-OD-002 — Organisation roles and responsibility matrix
+
+**Question:** Which organisation and staff roles can perform each consequential action across J-01–J-06?
+
+**Recommended default**
+- Keep buyer, supplier and staff identities/roles as distinct contexts; no role inheritance merely because an email address or person is shared.
+- Use explicit organisation membership plus active organisation context for customer actions.
+- Separate requester, commercial approver and deliverable reviewer where duties differ.
+- Keep onboarding reviewer, moderator, support, platform administrator and auditor responsibilities distinct.
+- Require explicit delegated authority for each consequential action; platform administration alone grants no commercial, supplier-verification or moderation authority.
+- Define a deny-by-default matrix at action/object level before implementation.
+
+**Alternatives:** broad organisation-admin powers; role bundles with overlapping responsibilities; granular action-level permissions.
+
+**Why this default:** the platform handles private supplier evidence and commercial RFQ/quotation data; role confusion creates cross-organisation and separation-of-duty risk.
+
+**Evidence required:** reviewed role/action matrix with actor, object, organisation scope, action, conditions, approval and audit event; specialist security review.
+
+**Blocks:** permission design, J-01–J-06 access tests and safe staff operations.
+
+## W1-OD-003 — Object ownership and tenant isolation
+
+**Question:** How are records owned and isolated across organisations, users and staff cases?
+
+**Recommended default**
+- Every private business object has an explicit owning organisation and authorised actor scope.
+- User-created personal objects are separately owned by that user and must not become organisation-wide by accident.
+- Staff access is a separate, case/assignment/purpose-scoped grant, not a bypass of organisation boundaries.
+- Apply the same authorisation policy to direct IDs, list/search, attachments, exports, notifications, background jobs and audit views.
+- Wrong organisation context must fail closed and require explicit context switching; never silently transfer or expose records.
+- Preserve authorised historical access according to approved suspension and retention rules.
+
+**Alternatives:** organisation-only ownership; user-only ownership; mixed ownership with explicit object classes.
+
+**Why this default:** J-01 through J-06 create different object types and actor relationships; a single unqualified owner field will not capture every access rule.
+
+**Evidence required:** domain ownership catalogue, data-flow/access diagrams, threat model, negative cross-tenant test plan and security review.
+
+**Blocks:** architecture/domain contracts and all meaningful isolation acceptance tests.
+
+## W1-OD-004 — Pilot product categories and restricted-category boundaries
+
+**Question:** Which categories are included in the first controlled pilot, and which goods/services require exclusion or enhanced review?
+
+**Recommended default**
+- Do not choose categories by convenience alone. Score candidate categories against buyer demand, supplier availability, evidence verifiability, fulfilment risk, legal/restricted-goods exposure, operational support burden and budget.
+- Select a small, explicitly bounded pilot set only after buyer/supplier discovery and legal screening.
+- Maintain a prohibited/restricted category policy and escalation path before public listing.
+- Do not claim that a category is safe/legal merely because it is technically supported.
+
+**Alternatives:** one category; a small multi-category pilot; broad catalogue with manual moderation.
+
+**Why this default:** the initial China-focused supplier recruitment and Africa-focused buyer experience require category-level evidence and risk evaluation.
+
+**Evidence required:** weighted category scorecard, interview evidence, supplier pipeline, restricted-goods/legal review and product-owner approval.
+
+**Blocks:** supplier recruitment scope, evidence standards and G1 category selection.
+
+## W1-OD-005 — Supplier onboarding evidence framework
+
+**Question:** What evidence is required from suppliers and how is it reviewed, refreshed and scoped?
+
+**Recommended default**
+- Use category- and risk-specific evidence requirements rather than one universal document checklist.
+- Define evidence type, issuing authority/source, identity/entity match, scope, issue/expiry date, verification method, reviewer and review timestamp.
+- Allow a documented alternative or clarification path where an expected document is unavailable, but do not silently treat missing evidence as verified.
+- Minimise collection and restrict access to authorised reviewers; public profiles expose only approved status/scope/date metadata.
+- Require re-review when evidence expires, scope changes or credible concerns arise.
+- Separate evidence review from product-listing moderation.
+
+**Alternatives:** fixed universal checklist; tiered evidence levels; category-specific checklists with controlled exceptions.
+
+**Why this default:** supplier categories and jurisdictions differ; over-collection creates privacy risk while under-specified checks can mislead buyers.
+
+**Evidence required:** category evidence matrix, reviewer procedure, exception criteria, sample synthetic cases and privacy/legal review.
+
+**Blocks:** J-02 expected outcomes, supplier recruitment and public status claims.
+
+## W1-OD-006 — Supplier review outcomes and public wording
+
+**Question:** Which supplier states exist, who can change them, and what may be said publicly?
+
+**Recommended default**
+- Use narrowly worded, evidence-scoped states; avoid a generic unqualified "verified" badge.
+- Public disclosure should state review status, scope/category and last-reviewed date only where approved by policy.
+- Keep supporting documents, internal notes, risk flags and reviewer deliberations private.
+- Separate supplier onboarding status from product/listing publication status.
+- Suspension/unpublication must preserve authorised historical RFQ/quotation records and follow D-043.
+- Provide a traceable clarification, correction or appeal route; preserve the original decision.
+
+**Alternatives:** binary verified/not verified; multi-state review model; evidence-tier labels.
+
+**Why this default:** it aligns with D-020 and D-042 and reduces the risk that a limited document review is mistaken for a quality, regulatory or fulfilment guarantee.
+
+**Evidence required:** state definitions, permitted public wording, transition authority, appeal/notification rules and sample public profile review.
+
+**Blocks:** J-02 acceptance, public supplier claims and suspension/unpublication testing.
+
+## W1-OD-007 — Listing and product moderation
+
+**Question:** What can be published, edited, restricted, unpublished or restored, and by whom?
+
+**Recommended default**
+- Require an explicit moderation decision before a new supplier product becomes publicly discoverable.
+- Separate supplier verification from product/listing approval.
+- Define prohibited content and category restrictions, minimum listing fields, evidence links, reasons for edit/rejection and re-review path.
+- Moderation actions are attributable, reasoned and reversible only through a controlled new decision; preserve content and decision history.
+- High-impact or contested cases may require second-person review under an approved threshold.
+- Do not allow automated AI output to publish or make final moderation decisions without human approval.
+
+**Alternatives:** pre-publication review for every listing; risk-tiered review; limited supplier self-publication with post-publication moderation.
+
+**Why this default:** early pilot volume should be manageable, and public catalogue trust is a core marketplace control.
+
+**Evidence required:** moderation policy, prohibited-content list, reviewer/moderator authority, appeal process, sample decisions and negative access tests.
+
+**Blocks:** public catalogue launch, J-02 publication tests and moderation operations.
+
+## W1-OD-008 — Staff role lifecycle and separation of duties
+
+**Question:** Who grants staff privileges, how are conflicts handled, and how is access removed?
+
+**Recommended default**
+- Require an accountable role approver, recorded business justification, role scope and effective date for every staff grant.
+- Use assignment-scoped access and periodic recertification; remove access promptly when assignment ends or staff leaves/changes role.
+- Require conflict declaration and reassignment where a staff member has a personal, commercial or organisational conflict.
+- Separate reviewer, moderator, support, administrator and auditor powers by default.
+- Require second-person approval for specifically defined high-impact actions after a risk-based policy is agreed.
+- Do not introduce emergency/break-glass access until its need, approval, time limit and independent review are approved.
+
+**Alternatives:** broad standing staff roles; role-based bundles with periodic review; just-in-time assignment-scoped grants.
+
+**Why this default:** the staff workflow handles supplier evidence and customer commercial records; overbroad permanent access is difficult to justify and audit.
+
+**Evidence required:** staff role matrix, approver list, assignment lifecycle, conflict procedure, revocation test and audit review procedure.
+
+**Blocks:** J-06 staff acceptance and safe support/review operations.
+
+## W1-OD-009 — Staff access to sensitive content
+
+**Question:** When may support or operational staff inspect private messages, quotations, supplier evidence or trade documents?
+
+**Recommended default**
+- Require a legitimate, recorded case or assigned review purpose.
+- Limit access to the minimum records and time needed for the task.
+- Require additional approval for especially sensitive evidence or cross-party content where the approved matrix says so.
+- Log access, denied attempts, downloads/exports and changes; ensure notifications do not expose content to unintended recipients.
+- Remove access when the case closes or assignment ends, subject to an approved retention/audit requirement.
+- Do not permit staff impersonation or silent alteration of customer/supplier decisions.
+
+**Alternatives:** support-wide read access; case-scoped access; case-scoped access with additional approval for defined sensitive classes.
+
+**Why this default:** support needs enough context to help, but broad access creates confidentiality and insider-risk exposure.
+
+**Evidence required:** sensitive-data class list, case-purpose rules, approval thresholds, access logs and negative tests for unrelated records.
+
+**Blocks:** support operations, staff permission design and privacy/security acceptance.
+
+## W1-OD-010 — Audit event catalogue and evidence governance
+
+**Question:** Which events must be recorded, protected, reviewed and retained?
+
+**Recommended default**
+- Record authentication/role and membership changes, access grants/denials to sensitive records, supplier review decisions, moderation, RFQ/quotation submission and version changes, commercial approvals, service scope changes, deliverable decisions, privileged administration, escalations and audit findings.
+- Capture actor, action, target, organisation/context, timestamp, outcome and reason/reference where appropriate; avoid storing unnecessary sensitive content in logs.
+- Protect audit records from operational users' unilateral alteration and audit access to the logs themselves.
+- Keep auditor access read-only; record findings separately from operational source records.
+- Define retention and legal-hold periods only after qualified legal/privacy review.
+- Establish review ownership and a process to investigate gaps or suspicious activity.
+
+**Alternatives:** event-specific logs only; central audit event model; central audit model plus separate security telemetry.
+
+**Why this default:** D-037–D-047 and all six journeys rely on demonstrable accountability; logs must be useful without becoming a secondary repository of sensitive documents.
+
+**Evidence required:** event catalogue, sample event schema proposal, integrity/access design, retention approval, reviewer ownership and audit scenario mapping.
+
+**Blocks:** evidence architecture, J-01/J-06 completion and G1 security design approval.
+
+---
+
+## Cross-P0 dependency chain
+
+1. W1-OD-001 establishes decision and specialist accountability.
+2. W1-OD-002 and W1-OD-003 establish actor/object/organisation boundaries.
+3. W1-OD-008 and W1-OD-009 establish staff privilege and sensitive-data access constraints.
+4. W1-OD-010 defines evidence required to prove those controls.
+5. W1-OD-004 establishes pilot category scope.
+6. W1-OD-005 through W1-OD-007 define supplier evidence, public status and listing moderation for those categories.
+
+These items can be reviewed in parallel where appropriate, but downstream permission design and acceptance tests must reflect the approved outcomes.
+
+## Review record
+
+| Worklist ID | Outcome | Product-owner decision | Specialist review | Date | Decision Register ID / evidence |
+|---|---|---|---|---|---|
+| W1-OD-001 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-002 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-003 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-004 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-005 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-006 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-007 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-008 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-009 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-010 | Open | Not recorded | Not recorded | — | — |
+
+**Acceptance boundary:** these recommendations are review aids only. They do not amend D-001–D-047, appoint owners, establish legal compliance, approve a technical architecture, authorise implementation or demonstrate acceptance-test success.
