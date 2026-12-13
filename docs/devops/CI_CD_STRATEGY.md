@@ -210,3 +210,33 @@ The subsequent tracker evidence update is also on the PR branch; it is subject t
 Evidence:
 - https://github.com/Pedurabo/TradeShift/actions/runs/49128912966
 - https://github.com/Pedurabo/TradeShift/pull/1
+
+### 13 December 2026 — Expanded validator hardening (local evidence; remote CI pending)
+
+The repository validator and its tests have been expanded on `ci/repository-bootstrap`.
+
+Implemented checks and regression coverage:
+- Inline Markdown link extraction, including nested parentheses and angle-bracket destinations, while excluding image destinations.
+- Repository traversal protection and detection of missing local link targets.
+- Explicit workflow permission mappings, required top-level `contents: read`, and rejection of write permissions at top-level or job-level scope.
+- Rejection of `pull_request_target` and `write-all`.
+- Detection of common dot-notation and bracket-notation secret references, and serialized `secrets` context expressions.
+- Full 40-character SHA pinning for external workflow actions.
+- Detection of selected private-key and token patterns in tracked text files.
+- Binary files are skipped by the text scanner; oversized text files are reported rather than silently skipped.
+
+Local verification:
+- 22 unit tests passed.
+- Repository validation passed: 17 Markdown files, 1 workflow file and 20 tracked files inspected.
+- `git diff --check` passed.
+
+Validation boundaries:
+- Workflow inspection uses lightweight regular expressions and indentation checks; it is not a complete YAML parser.
+- Markdown validation covers inline links, not all reference-style Markdown, HTML links or every valid Markdown construct.
+- Secret detection uses selected patterns and size limits. It is not a substitute for a dedicated secret-scanning service.
+- Binary detection is based on a NUL-byte check and is not a comprehensive file-type classifier.
+
+Remote status:
+- These changes remain local and uncommitted at this entry. A fresh GitHub Actions run against the revised implementation is still required.
+- PR #1 remains open and unmerged. Do not treat local validation as remote CI evidence.
+- This work does not complete full application CI/CD, Month 1 or G1. Application feature development remains frozen pending the approved DevOps/CI-CD workstream review.

@@ -21,6 +21,24 @@ class MarkdownTargetTests(unittest.TestCase):
             ["docs/ROADMAP.md"],
         )
 
+    def test_extracts_nested_parentheses(self):
+        self.assertEqual(
+            markdown_targets("[Guide](docs/guide_(advanced).md)"),
+            ["docs/guide_(advanced).md"],
+        )
+
+    def test_extracts_angle_bracket_destination(self):
+        self.assertEqual(
+            markdown_targets("[Guide](<docs/my guide.md>)"),
+            ["docs/my guide.md"],
+        )
+
+    def test_ignores_image_destinations(self):
+        self.assertEqual(
+            markdown_targets("![Logo](assets/logo.png)"),
+            [],
+        )
+
     def test_detects_missing_local_link(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
@@ -38,9 +56,7 @@ class MarkdownTargetTests(unittest.TestCase):
             outside.write_text("outside", encoding="utf-8")
 
             document = root / "index.md"
-            document.write_text(
-                "[Outside](../outside.md)", encoding="utf-8"
-            )
+            document.write_text("[Outside](../outside.md)", encoding="utf-8")
             errors = validate_markdown_links(root, [Path("index.md")])
 
         self.assertTrue(any("link escapes repository" in error for error in errors))
@@ -94,8 +110,22 @@ jobs:
   issues: read
 """
         errors = validate_workflow_security(workflow, "missing.yml")
+        self.assertTrue(any("contents: read" in error for error in errors))
+
+    def test_rejects_malformed_permission_entry(self):
+        workflow = """permissions:
+  contents: read
+  packages: admin
+"""
+        errors = validate_workflow_security(workflow, "malformed.yml")
+        self.assertTrue(any("malformed" in error for error in errors))
+
+    def test_rejects_inline_permissions_mapping(self):
+        workflow = """permissions: read-all
+"""
+        errors = validate_workflow_security(workflow, "inline.yml")
         self.assertTrue(
-            any("contents: read" in error for error in errors)
+            any("explicit mapping block" in error for error in errors)
         )
 
     def test_rejects_unpinned_action_and_privileged_trigger(self):
@@ -110,7 +140,7 @@ steps:
         self.assertTrue(any("pull_request_target" in error for error in errors))
         self.assertTrue(any("not pinned" in error for error in errors))
 
-    def test_rejects_exposed_repository_secrets(self):
+    def test_rejects_dot_notation_secret_expression(self):
         workflow = """permissions:
   contents: read
 steps:
@@ -118,6 +148,30 @@ steps:
 """
         errors = validate_workflow_security(workflow, "unsafe.yml")
         self.assertTrue(any("secrets must not be exposed" in error for error in errors))
+
+    def test_rejects_bracket_notation_secret_expression(self):
+        workflow = """permissions:
+  contents: read
+steps:
+  - run: echo ${{ secrets['DEPLOY_TOKEN'] }}
+"""
+        errors = validate_workflow_security(workflow, "unsafe.yml")
+        self.assertTrue(any("secrets must not be exposed" in error for error in errors))
+
+    def test_rejects_serialized_secrets_context(self):
+        workflow = """permissions:
+  contents: read
+steps:
+  - run: echo ${{ toJSON(secrets) }}
+"""
+        errors = validate_workflow_security(workflow, "unsafe.yml")
+        self.assertTrue(any("secrets must not be exposed" in error for error in errors))
+
+    def test_rejects_write_all_permissions(self):
+        workflow = """permissions: write-all
+"""
+        errors = validate_workflow_security(workflow, "unsafe.yml")
+        self.assertTrue(any("write-all" in error for error in errors))
 
 
 class SecretDetectionTests(unittest.TestCase):
@@ -141,6 +195,25 @@ class SecretDetectionTests(unittest.TestCase):
             errors = validate_tracked_secrets(root, [Path("sample.txt")])
 
         self.assertEqual(errors, [])
+
+    def test_skips_binary_file(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            candidate = root / "image.bin"
+            candidate.write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00binary-data")
+
+            errors = validate_tracked_secrets(root, [Path("image.bin")])
+
+        self.assertEqual(errors, [])
+    def test_reports_oversized_text_file(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            candidate = root / "large.txt"
+            candidate.write_text("A" * 1_000_001, encoding="utf-8")
+
+            errors = validate_tracked_secrets(root, [Path("large.txt")])
+
+        self.assertTrue(any("skipped secret scan" in error for error in errors))
 
 
 if __name__ == "__main__":

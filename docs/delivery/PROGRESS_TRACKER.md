@@ -180,3 +180,16 @@ All of the following are required:
 Evidence:
 - CI run: https://github.com/Pedurabo/TradeShift/actions/runs/49128912966
 - Pull request: https://github.com/Pedurabo/TradeShift/pull/1
+
+### 13 December 2026 — Expanded repository validator hardening (local verification)
+
+- Expanded the repository validator's regression suite from 12 to 22 tests.
+- Markdown link extraction now handles nested parentheses and angle-bracket destinations and excludes image destinations.
+- Workflow guardrails now test explicit permission mappings, prohibit write permissions, require top-level `contents: read`, reject `pull_request_target`, detect common secret-context expression forms, and require full SHA pins for external actions.
+- Secret-pattern scanning now skips detected binary files, reports oversized text files that exceed the 1 MB scan limit, and reports inspection errors rather than silently ignoring unreadable text files.
+- Local unit tests: 22 passed.
+- Full repository validation passed: 17 Markdown files, 1 workflow file and 20 tracked files inspected.
+- `git diff --check` passed. Windows LF-to-CRLF conversion warnings were informational.
+- These are local results only. The changes have not yet been committed or pushed, and no GitHub Actions result exists for this revised implementation.
+- The workflow permission and Markdown checks remain lightweight pattern-based checks, not full YAML or Markdown parsers. Secret detection is a limited pattern scan, not comprehensive secret scanning.
+- PR #1 remains open and unmerged. No roadmap milestone or gate is marked complete. Application feature development remains frozen.
