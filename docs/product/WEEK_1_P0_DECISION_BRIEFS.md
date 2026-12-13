@@ -169,25 +169,25 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Blocks:** public catalogue launch, J-02 publication tests and moderation operations. See [W1-OD-007 listing moderation review](WEEK_1_W1_OD_007_LISTING_MODERATION_POLICY_REVIEW.md).
 
-## W1-OD-008 â€” Staff role lifecycle and separation of duties
+## W1-OD-008 — Staff role lifecycle and separation of duties
 
 **Question:** Who grants staff privileges, how are conflicts handled, and how is access removed?
 
 **Recommended default**
-- Require an accountable role approver, recorded business justification, role scope and effective date for every staff grant.
-- Use assignment-scoped access and periodic recertification; remove access promptly when assignment ends or staff leaves/changes role.
-- Require conflict declaration and reassignment where a staff member has a personal, commercial or organisational conflict.
-- Separate reviewer, moderator, support, administrator and auditor powers by default.
-- Require second-person approval for specifically defined high-impact actions after a risk-based policy is agreed.
-- Do not introduce emergency/break-glass access until its need, approval, time limit and independent review are approved.
+- Require named, individually attributable, purpose-limited staff access. Every grant records business need, role, assignment scope, approver, effective date and review/expiry point.
+- Use assignment-scoped access; no shared accounts or standing access merely because someone is staff or a platform administrator.
+- Require explicit approval for every role grant; no self-approval. High-impact grants and defined high-impact actions require independent second-person approval.
+- Separate onboarding reviewer, moderator, support, platform administrator and auditor powers under D-046/D-049; multiple roles require documented need and conflict assessment.
+- Require conflict declaration, recusal/reassignment and restricted handling of conflict records.
+- Apply risk-based periodic recertification; temporary grants expire; role/scope changes require reassessment; no silent renewal.
+- Promptly suspend or revoke access when assignment/business need ends, employment/contract changes, approval expires, or compromise/misuse is suspected. Confirm removal across application, sessions, tokens, groups and connected tools.
+- Do not enable emergency/break-glass access without a separate decision and safeguards.
 
-**Alternatives:** broad standing staff roles; role-based bundles with periodic review; just-in-time assignment-scoped grants.
+**Alternatives:** broad standing roles; role bundles with periodic review; named assignment-scoped, time-bounded grants (recommended); just-in-time access as a possible later control.
 
-**Why this default:** the staff workflow handles supplier evidence and customer commercial records; overbroad permanent access is difficult to justify and audit.
+**Evidence required:** staff role/combination matrix, approver and role-owner matrix, joiner/mover/leaver procedure, review intervals and capacity, conflict/recusal procedure, revocation evidence, training/confidentiality prerequisites, audit procedure and synthetic negative tests.
 
-**Evidence required:** staff role matrix, approver list, assignment lifecycle, conflict procedure, revocation test and audit review procedure.
-
-**Blocks:** J-06 staff acceptance and safe support/review operations.
+**Blocks:** J-06 staff acceptance and safe support/review operations. See [W1-OD-008 staff role lifecycle review](WEEK_1_W1_OD_008_STAFF_ROLE_LIFECYCLE_REVIEW.md).
 
 ## W1-OD-009 â€” Staff access to sensitive content
 
