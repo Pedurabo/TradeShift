@@ -23,9 +23,9 @@ The application feature freeze in Decision D-030 remains in force. This document
 
 - Use short-lived branches for changes; do not develop directly on `main`.
 - Recommended branch names: `feat/<issue>-<short-description>`, `fix/<issue>-<short-description>`, `docs/<short-description>`, `ci/<short-description>`, and `chore/<short-description>`.
-- Open a pull request (PR) to `main) for every change.
+- Open a pull request (PR) to `main` for every change.
 - Keep PRs focused, reviewable and small enough to understand. Split unrelated work.
-- Rebase or update a branch from current `main) before merge where required; resolve conflicts deliberately.
+- Rebase or update a branch from current `main` before merge where required; resolve conflicts deliberately.
 - Do not force-push shared branches. Do not bypass required checks or review controls.
 - Prefer squash merging to keep the integration history readable, subject to repository configuration and product-owner approval.
 - Branch protection and required status checks must be inspected and verified in GitHub. This document does not claim that protection is already enabled.
