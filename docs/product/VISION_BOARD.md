@@ -126,3 +126,8 @@ Approved as D-055 on 14 December 2026: mandatory pre-publication human moderatio
 ### W1-OD-008 — staff role lifecycle and separation of duties
 
 Approved as D-056 on 14 December 2026: named, individually attributable, purpose-limited, assignment-scoped and time-bounded staff grants; explicit non-self approval; separation of onboarding review, listing moderation, support, platform administration and audit; independent second-person approval for high-impact privileges/actions; conflict declarations and recusal; risk-based recertification; prompt suspension/revocation with access-path removal verification; fresh approval before reinstatement; and no emergency/break-glass access without a separate decision. This approval grants no individual access and appoints no staff. Role/permission and approver matrices, HR/employment and privacy/security review, operating procedures, audit design, revocation evidence and synthetic tests remain outstanding before operational use.
+
+
+### W1-OD-009 — staff access to sensitive content
+
+Approved as D-057 on 14 December 2026. Policy: case-linked, purpose-limited, least-privilege staff access to sensitive messages, quotations, supplier evidence and trade documents; independent approval for defined sensitive classes and exports; strict tenant/party boundaries; attributable audit; no staff impersonation or silent intervention; and access expiry when the case or assignment ends. The policy does not grant staff access or authorise implementation. Qualified privacy/legal and security review, data classification, access matrix, procedures, audit monitoring and synthetic negative tests remain outstanding. No staff access or implementation is authorised by the review paper.

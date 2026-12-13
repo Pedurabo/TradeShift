@@ -179,25 +179,30 @@ Each brief states a recommended default to accelerate review. These are proposal
 
 **Boundary:** D-056 is product policy only. It appoints no staff, establishes no employment or statutory authority, grants no access, selects no identity provider or technical IAM design, and does not authorise implementation, paid provisioning or production deployment. See [W1-OD-008 staff role lifecycle review](WEEK_1_W1_OD_008_STAFF_ROLE_LIFECYCLE_REVIEW.md).
 
-## W1-OD-009 â€” Staff access to sensitive content
+## W1-OD-009 — Staff access to sensitive content
 
-**Question:** When may support or operational staff inspect private messages, quotations, supplier evidence or trade documents?
+**Live review:** Prepared in [WEEK_1_W1_OD_009_STAFF_SENSITIVE_CONTENT_ACCESS_REVIEW.md](WEEK_1_W1_OD_009_STAFF_SENSITIVE_CONTENT_ACCESS_REVIEW.md). Product-owner decision pending.
+
+**Question:** When may support or operational staff inspect private messages, quotations, supplier evidence, customer records and trade documents?
 
 **Recommended default**
-- Require a legitimate, recorded case or assigned review purpose.
-- Limit access to the minimum records and time needed for the task.
-- Require additional approval for especially sensitive evidence or cross-party content where the approved matrix says so.
-- Log access, denied attempts, downloads/exports and changes; ensure notifications do not expose content to unintended recipients.
-- Remove access when the case closes or assignment ends, subject to an approved retention/audit requirement.
-- Do not permit staff impersonation or silent alteration of customer/supplier decisions.
+- Require a recorded case/task, legitimate operational purpose, named requester and explicitly bounded record/field/attachment scope before access.
+- Apply least privilege and time-bounded access; a case assignment does not authorise every related record or bypass tenant/party boundaries.
+- Require independent non-self approval for defined sensitive classes, cross-party content, bulk access and downloads/exports.
+- Preserve separation between onboarding review, moderation, support, platform administration and audit under D-046/D-056; technical administrator status alone grants no routine content access.
+- Prohibit staff impersonation, silent alteration of customer content/decisions and unrecorded commercial intervention.
+- Audit successful/denied access, purpose, case, requester, approver, target, scope, viewing/download/export and expiry/revocation without copying sensitive content into logs.
+- Minimise notifications and prevent disclosure of private content in previews or to unintended recipients.
+- End access on case closure, assignment end, eligibility change or expiry, whichever comes first; extensions require fresh approval.
+- Do not enable emergency/break-glass content access without a separate decision.
 
-**Alternatives:** support-wide read access; case-scoped access; case-scoped access with additional approval for defined sensitive classes.
+**Alternatives:** support-wide read access; case-linked least-privilege access; case-linked access with independent approval for defined sensitive classes (recommended).
 
-**Why this default:** support needs enough context to help, but broad access creates confidentiality and insider-risk exposure.
+**Why this default:** it allows staff to resolve legitimate operational issues without creating broad insider access or bypassing D-050 ownership, tenant and participant scopes.
 
-**Evidence required:** sensitive-data class list, case-purpose rules, approval thresholds, access logs and negative tests for unrelated records.
+**Evidence required:** data-classification and record/field/attachment matrix; case-purpose and approver rules; qualified privacy/legal review; security architecture and audit review; staff procedures; monitoring ownership; and synthetic negative tests for wrong tenant/party, unrelated cases, expired grants, unauthorised attachments, exports, impersonation, notification leakage and access after closure.
 
-**Blocks:** support operations, staff permission design and privacy/security acceptance.
+**Blocks:** staff permission design, support operations, sensitive-data handling and privacy/security acceptance. See [W1-OD-009 review](WEEK_1_W1_OD_009_STAFF_SENSITIVE_CONTENT_ACCESS_REVIEW.md).
 
 ## W1-OD-010 â€” Audit event catalogue and evidence governance
 
@@ -243,9 +248,9 @@ These items can be reviewed in parallel where appropriate, but downstream permis
 | W1-OD-005 | Approved (D-053) | Product owner approved framework and safeguards | Qualified legal/trade and privacy review outstanding; category matrices and operational controls still required | 14 Dec 2026 | [Approved supplier evidence framework](WEEK_1_W1_OD_005_SUPPLIER_ONBOARDING_EVIDENCE_REVIEW.md) |
 | W1-OD-006 | Approved (D-054) | Product owner approved scoped multi-state supplier-review outcomes and limited public-disclosure safeguards | Legal/trade and privacy review, operational capacity, validity/appeal parameters, expiry effects and synthetic transition tests remain outstanding | 14 Dec 2026 | [Approved supplier review outcomes policy](WEEK_1_W1_OD_006_SUPPLIER_REVIEW_OUTCOMES_PUBLIC_MEANING_REVIEW.md) |
 | W1-OD-007 | Approved (D-055) | Product owner approved mandatory pre-publication human moderation for every new listing during the initial controlled pilot; supplier review and listing approval remain separate | Qualified legal/trade and privacy review, category evidence matrices, moderation capacity/authority, notices, state-transition procedures, audit/access controls and synthetic tests remain prerequisites | 14 Dec 2026 | [Approved listing moderation policy](WEEK_1_W1_OD_007_LISTING_MODERATION_POLICY_REVIEW.md) |
-| W1-OD-008 | Open | Not recorded | Not recorded | â€” | â€” |
-| W1-OD-009 | Open | Not recorded | Not recorded | â€” | â€” |
+| W1-OD-008 | Approved (D-056) | Named, individually attributable, purpose-limited, assignment-scoped and time-bounded staff grants; explicit non-self approval, role separation, conflict controls, recertification and revocation | Role/permission and approver matrices, HR/employment and privacy/security review, procedures, audit design, revocation evidence and synthetic tests remain prerequisites | 14 Dec 2026 | [Approved staff role lifecycle review](WEEK_1_W1_OD_008_STAFF_ROLE_LIFECYCLE_REVIEW.md) |
+| W1-OD-009 | Approved (D-057) | Case-linked, purpose-limited, least-privilege staff content access; independent approval for defined sensitive classes and exports; tenant/party boundaries; attributable audit; no impersonation; expiry on case closure or assignment end | Data classification, record/field/attachment access matrix, qualified privacy/legal and security review, procedures, audit monitoring and synthetic negative tests remain prerequisites | 14 Dec 2026 | [Approved sensitive-content access review](WEEK_1_W1_OD_009_STAFF_SENSITIVE_CONTENT_ACCESS_REVIEW.md) |
 | W1-OD-010 | Open | Not recorded | Not recorded | â€” | â€” |
 
-**Acceptance boundary:** these recommendations are review aids only. W1-OD-001, W1-OD-002, W1-OD-005, W1-OD-006 and W1-OD-007 have been approved as D-048, D-049, D-053, D-054 and D-055 respectively. Other items remain open. D-053 establishes the supplier evidence framework; D-054 establishes supplier review outcomes and public-disclosure safeguards; D-055 establishes mandatory pre-publication human moderation for initial-pilot listings. These policy approvals do not complete specialist review, operational readiness or acceptance testing, approve suppliers/products/categories/listings/transactions, establish legal compliance or authorise technical implementation.
+**Acceptance boundary:** these recommendations are review aids only. W1-OD-001, W1-OD-002, W1-OD-005, W1-OD-006 and W1-OD-007 have been approved as D-048, D-049, D-053, D-054 and D-055 respectively. W1-OD-008 and W1-OD-009 are approved as D-056 and D-057. Other items remain open. D-053 establishes the supplier evidence framework; D-054 establishes supplier review outcomes and public-disclosure safeguards; D-055 establishes mandatory pre-publication human moderation for initial-pilot listings. These policy approvals do not complete specialist review, operational readiness or acceptance testing, approve suppliers/products/categories/listings/transactions, establish legal compliance or authorise technical implementation.
 

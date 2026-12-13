@@ -641,3 +641,23 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 - Role/permission and approver matrices, joiner/mover/leaver procedures, risk-based intervals and capacity, conflict procedures, HR/employment and privacy/security review, audit procedures, revocation evidence and synthetic acceptance tests remain prerequisites before operational use.
 - D-056 is being recorded through PR #42; merge and current-head CI status must be verified before treating the repository record as merged.
 - Week 1 and Month 1 remain in progress; G1 has not passed.
+
+
+### 14 December 2026 — W1-OD-008 approved and merged; W1-OD-009 review prepared
+
+- PR #42 recorded product-owner approval of W1-OD-008 as D-056 and merged to `main` at `749349bc2551a999aebe66bc8df9aa0f30b1c49e`; exact PR-head Repository CI run `49170836236` completed successfully.
+- D-056 is now recorded in the Decision Register and linked policy artefacts. The approval does not grant individual access, appoint staff or authorise implementation, paid provisioning or production deployment.
+- Prepared `docs/product/WEEK_1_W1_OD_009_STAFF_SENSITIVE_CONTENT_ACCESS_REVIEW.md` and linked it from the P0 decision brief and open decision worklist.
+- W1-OD-009 recommends case-linked, purpose-limited, least-privilege staff access; independent approval for defined sensitive classes and exports; strict tenant/party boundaries; auditable access; no impersonation or silent intervention; and access expiry on case closure or assignment end.
+- W1-OD-009 awaits product-owner decision. Data classification, record/field/attachment access matrix, qualified privacy/legal and security review, operating procedures, audit monitoring and synthetic negative tests remain prerequisites.
+- Week 1 and Month 1 remain in progress; G1 has not passed. No application implementation, paid provisioning, external commitment or production deployment is authorised.
+
+
+### 14 December 2026 — W1-OD-009 approved as D-057
+
+- Product owner approved the W1-OD-009 staff sensitive-content access policy as D-057 on 14 December 2026.
+- The approved baseline requires case-linked, purpose-limited, least-privilege staff access; independent approval for defined sensitive classes, cross-party content, bulk access and downloads/exports; strict tenant/party boundaries; attributable audit; no impersonation or silent intervention; and expiry on case closure, assignment end, eligibility change or approved time limit.
+- D-057 is product policy only. It grants no staff access, establishes no lawful basis or statutory retention period, and authorises no external disclosure, technical implementation, paid provisioning or production deployment.
+- Data classification, record/field/attachment access matrix, qualified Uganda and relevant cross-border privacy/legal review, security architecture and audit review, staff procedures, monitoring ownership and synthetic negative tests remain prerequisites.
+- PR #43's initial review-paper head `e495f424953b57c7af2cbb1bb209fe9e044b01e8` passed Repository CI run `49171133246`. The approval-record updates require a fresh exact-head CI run before merge.
+- Week 1 and Month 1 remain in progress; G1 has not passed.
