@@ -1,6 +1,6 @@
 # W1-OD-010 — Audit event catalogue and evidence governance review
 
-**Status:** Recommendation for product-owner review; not an approved decision.  
+**Status:** Approved as D-058 by the product owner on 14 December 2026.  
 **Prepared:** 14 December 2026.  
 **Related decisions:** D-037–D-057, especially D-043, D-046, D-049, D-050, D-056 and D-057.  
 **Affected journeys:** J-01–J-06; cross-cutting security, support, commercial accountability and gate evidence.
@@ -80,4 +80,4 @@ Use controlled event names, stable identifiers, schema versioning and documented
 
 This is a product-policy recommendation only. It does not select a database, event bus, logging vendor, SIEM, cloud provider, cryptographic mechanism or retention duration. It does not establish a lawful basis, satisfy statutory compliance, appoint an auditor or operational owner, approve technical implementation, paid provisioning or production deployment.
 
-**Product-owner decision requested:** approve, amend, reject or defer the central append-only business audit event model, minimum event envelope, separation of audit/telemetry/diagnostics, read-only auditor access, and privacy/legal/retention safeguards.
+**Decision — D-058:** The product owner approved the central append-only business audit event model, minimum event envelope, separation of audit/telemetry/diagnostics, read-only auditor access, integrity protections and privacy/legal/retention safeguards on 14 December 2026. The approval remains subject to all prerequisites and boundaries stated above.
