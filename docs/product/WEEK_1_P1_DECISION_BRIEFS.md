@@ -40,6 +40,8 @@ Recommendations below are proposed defaults to make review concrete. They must b
 
 ## W1-OD-013 — Quotation revisions, clarifications and comparison
 
+**Live review:** Prepared in [WEEK_1_W1_OD_013_QUOTATION_INTEGRITY_COMPARISON_REVIEW.md](WEEK_1_W1_OD_013_QUOTATION_INTEGRITY_COMPARISON_REVIEW.md). Product-owner decision pending.
+
 **Question:** How are supplier quotes revised and compared, and how does a buyer record an award/no-award?
 
 **Recommended default:**
@@ -56,7 +58,7 @@ Recommendations below are proposed defaults to make review concrete. They must b
 
 **Evidence/approval:** Sample quotes across pilot categories; buyer/supplier review; finance/legal review of currency and quotation wording; decision authority rules.
 
-**Blocks:** J-03 clarification, comparison, selection and audit acceptance.
+**Blocks:** J-03 clarification, comparison, selection and audit acceptance. The detailed review recommends immutable submitted quote versions, scoped clarifications, supplier-stated currency/units/validity, factual non-ranking comparison and explicit selected/partial/no-award outcomes.
 
 ## W1-OD-014 — Tradeshift Live event governance
 
