@@ -56,7 +56,7 @@
 
 ## Month 1 — Validate, design and establish foundations
 **Dates:** 14 December 2026 – 13 January 2027  
-**Status:** Not started (formal window begins 14 December).
+**Status:** In progress. The formal Month 1 window has begun; Week 1 decision approvals are not evidence of Month 1 completion or G1 passage.
 
 | Work item | Status | Required evidence |
 |---|---|---|
