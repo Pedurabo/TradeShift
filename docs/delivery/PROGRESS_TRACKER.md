@@ -886,3 +886,38 @@ Three synthetic regression cases cover unconfirmed availability, missing conflic
 - B5-D merged runner 1.3.0 controlled release staging/promotion with explicit approval metadata, hash verification, tamper rejection and no-overwrite controls (PR #73).
 - Exact-head and post-merge Repository CI passed for the implementation PRs. The CI release workflow used disposable synthetic fixtures only.
 - No real evidence release was created; no local evidence files were changed, uploaded or committed. Week 1 and G1 remain open and not passed.
+
+
+## 14 December 2026 — adviser identifier reconciliation documentary closure
+
+**Status: CLOSED — COMPLETED DOCUMENTARY TASK.** This closure is limited to reconciliation of adviser candidate identifiers and preservation of the associated research classification. It is not individual adviser due diligence, professional vetting or appointment evidence.
+
+Verified local closure package:
+`artifacts/week1-evidence/working/adviser-reconciliation-closure-20261214-110147/`
+
+The package contains:
+- `documentary-closure-record.csv`
+- `organisational-research-classification.csv`
+- `closure-report.md`
+- `closure-integrity-manifest.txt`
+
+The user-run verification confirmed four closure artefacts were created; the closure record and three-row classification reloaded with the expected values; the output hashes rechecked; and all six source/derived input files remained unchanged.
+
+| Organisation | Sourcing candidate | Reconciliation outcome | Evidence classification |
+|---|---|---|---|
+| KPMG Uganda | ADV-004 | Corrected from the original official-source record's ADV-003 identifier; correction COR-ADV-001 | Organisational research only |
+| PwC Uganda | ADV-003 | No official-source finding in this batch | No finding in this batch |
+| SGS Uganda Limited | ADV-011 | Identifier agrees | Organisational research only |
+| Bureau Veritas Uganda | ADV-012 | Identifier agrees | Organisational research only |
+
+The three official-source findings establish only organisation-level presence/programme/service information as recorded in the source research. No individual adviser has been shown to have completed qualification verification, conflict checks, reference checks, availability assessment or suitability review. No adviser was contacted or appointed. No fees, procurement, external commitments or spending were authorised.
+
+**Scope and governance remain unchanged:**
+- Adviser identifier reconciliation: CLOSED — documentary task complete.
+- W1-EV-001: OPEN — confirmation evidence outstanding.
+- Week 1: OPEN — NOT ACCEPTED.
+- Month 1: IN PROGRESS.
+- G1: NOT PASSED.
+- Product Owner approval of the Week 1 exit review: PENDING.
+
+The closure package is a local ignored workspace artefact and is not represented as committed evidence. This repository entry records the verified disposition and local evidence location; it does not promote the local package into a released evidence set. No application implementation, product acceptance test, owner appointment, GitHub deployment or production change resulted from this task.
