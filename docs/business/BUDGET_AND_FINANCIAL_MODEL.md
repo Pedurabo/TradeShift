@@ -116,3 +116,7 @@ Obtain written provider quotations and model fixed, variable and per-event costs
 If the validated budget cannot support all workstreams, prioritise the secure marketplace core (supplier onboarding, product listings, RFQ, quotations, messaging, moderation and audit). Use a limited managed-video pilot or defer Tradeshift Live rather than compromise tenancy, trust, legal review, security or restore testing.
 
 No budget amount, provider price, customer count or revenue forecast is approved by this note.
+
+## D-073 — approved re-cost assessment
+
+A full six-month bottom-up re-cost and delivery-capacity assessment is approved. Produce minimum controlled-pilot, base-roadmap and higher-cost/expanded-scope scenarios. Separate one-time, recurring, usage-variable/per-event, taxes/fees, contingency and FX. Map costs to deliverables, months, dependencies, roles, quantities, rates, source/confidence and cash timing. Include legal, privacy/security, identity, infrastructure, video/moderation, supplier evidence, QA, support and conditional payment/FX costs. Distinguish quotes, estimates and unknowns; separate cash from unpaid labour and model capacity by role/skill/availability. Present baseline, increase, phased-scope and additional-resource options. Scope changes require separate approval and preserve security, tenant isolation, verification, RFQ integrity and restore controls. Assessment only; no spending, hiring, contracts, provider, provisioning or deployment authorised.
