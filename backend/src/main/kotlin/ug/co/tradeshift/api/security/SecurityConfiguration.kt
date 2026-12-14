@@ -17,6 +17,7 @@ class SecurityConfiguration {
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.STATELESS) }
             .authorizeHttpRequests { auth ->
                 auth.requestMatchers("/actuator/health").permitAll()
+                auth.requestMatchers(HttpMethod.GET, "/api/v1/public/**").permitAll()
                 auth.requestMatchers(HttpMethod.GET, "/api/v1/**").authenticated()
                 auth.anyRequest().denyAll()
             }
