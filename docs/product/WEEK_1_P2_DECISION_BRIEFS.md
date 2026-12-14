@@ -87,7 +87,7 @@
 | W1-OD-024 | Approved — framework only | Product owner | Research/market lead; trade operations; W1-OD-004 category-risk prerequisites | 14 December 2026 | D-072; PR #60 pending merge |
 | W1-OD-025 | Approved — assessment framework only | Product owner | Finance/tax; delivery capacity; relevant specialists | 14 December 2026 | D-073 |
 | W1-OD-026 | Approved — evaluation framework only | Product owner | Architecture/engineering; security; privacy/legal; finance | 14 December 2026 | D-074; PR pending |
-| W1-OD-027 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-027 | Approved — readiness framework only | Product owner | Qualified Ugandan legal/company-secretarial; global brand owner; tax; privacy/security; trade specialists | 14 December 2026 | D-075; PR pending |
 
 **Acceptance boundary:** this document defines evidence and evaluation approaches only. It does not select pilot participants/categories, approve a budget, choose/provision providers, incorporate a company, grant brand permission, establish legal compliance or authorise external commitments.
 
@@ -105,3 +105,43 @@ Approved 14 December 2026. Re-cost the full six-month roadmap using three scenar
 ## W1-OD-026 — Provider evaluation and due diligence (D-074 approved)
 
 Approved 14 December 2026. Use category-specific mandatory pass/fail gates plus evidence-weighted scorecards for identity/authentication, hosting/infrastructure, database/data access, storage/backup/recovery, managed video/moderation, notifications/email and payments/FX only if in scope. Mandatory security, privacy, data-location/transfer, legal/contractual, data ownership/access, incident support, portability/exit and operational controls cannot be offset by a high weighted score. Assess functional/architecture fit, integration, interoperability, reliability, support, observability, maintainability, lock-in/exit cost and total cost including usage/overages. Compare at least two credible candidates per category where feasible; document exceptions. Record evidence sources/dates/confidence, distinguish vendor claims from verified facts, estimates and unknowns, and capture risks/conflicts. Use synthetic/non-personal data unless separately approved. Preserve provider-neutral interfaces where proportionate. Obtain qualified legal/privacy/security/finance/architecture review before any selection or commitment. Required outputs: category requirements, candidate rationale, gate results, scorecards, due-diligence register, architecture/exit analysis, cost estimates, risk register and product-owner decision. Evaluation only: no provider selection, account, terms acceptance, data submission, contract, spending, paid subscription, provisioning, production integration or deployment authorised.
+
+
+## W1-OD-027 — Company, brand, legal and cross-border trade readiness (D-075 approved)
+
+Approved 14 December 2026. Apply a legal-readiness and external-commitment control framework before public representation, customer/supplier commitments or pilot operation. Obtain qualified Ugandan legal/company-secretarial advice on legal form, ownership, beneficial ownership, director/secretary eligibility, registration and statutory obligations. The proposed three directors and one company secretary remain planning assumptions, not incorporation or appointment evidence. Obtain written global Tradeshift brand-owner guidance and any required permission before representing the regional concept as an authorised affiliate, branch or official entity; review trademark, logo, software, content and IP ownership/licensing. Obtain qualified review of platform/customer/supplier/service terms, liability, disclaimers, supplier-review wording, quotation/PO semantics, disputes/cancellation and IP. Obtain privacy/security advice on personal-data processing, cross-border transfers, recording/consent, retention/deletion, incident response and provider arrangements. Obtain tax advice and category/corridor-specific import/export, restricted-goods, sanctions and export-control review. Maintain a jurisdiction-specific legal-risk register with adviser, evidence, risk, action, owner and deadline; unresolved matters are not compliance conclusions. Require written professional advice and scoped legal-readiness sign-off before the relevant activity. Required evidence: professional advice, actual entity/ownership documents if completed, written brand permission, reviewed terms, privacy/data-transfer/security review, tax and trade advice, risk register and sign-off. D-075 approves assessment/release controls only: no incorporation, appointments, brand permission, final terms, compliance determination, spending, public launch, pilot operation or external commitments authorised.
+
+
+## W1-OD-027 approval record — D-075
+
+Approved 14 December 2026. Apply the company, brand, commercial, privacy/security, tax and trade legal-readiness framework described above. Obtain qualified written advice and evidence for the specific jurisdiction, entity, category, corridor and activity. Maintain an auditable legal-risk register and require scoped legal-readiness sign-off before external representation, public launch, customer/supplier commitments or pilot operation. This is not a legal opinion or compliance determination and does not authorise incorporation, appointments, brand permission, final terms, spending, launch, pilot or external commitments.
+
+
+# W1-OD-027 — Company, brand, legal and cross-border trade readiness
+
+**Decision:** D-075 — approved by the product owner, 14 December 2026.  
+**Status:** Readiness assessment and release-control framework only. No legal clearance or external commitment is approved.
+
+## Company and governance
+Obtain qualified Ugandan legal and company-secretarial advice on legal form, ownership, beneficial ownership, director and secretary eligibility, registration and statutory obligations. Verify actual company and governance records. The proposed three-director/one-company-secretary structure is a planning assumption, not evidence of incorporation or appointment.
+
+## Brand and intellectual property
+Obtain written guidance and any required permission from the global Tradeshift brand owner before representing the regional concept as an authorised affiliate, branch or official entity. Review trademark, logo, software, content and other IP ownership and licensing.
+
+## Customer, supplier and service terms
+Obtain qualified review of platform terms, customer/supplier responsibilities, liability boundaries, disclaimers, supplier-review wording, quotation and purchase-order semantics, service terms, dispute/cancellation handling and IP treatment. Ensure product records and public wording do not imply guarantees, payment completion or legal conclusions they cannot establish.
+
+## Privacy and security
+Obtain specialist review of personal-data processing, cross-border transfers, recording and consent, retention/deletion, incident response and provider arrangements. Align the review with D-056–D-058 and D-070. Technical safeguards are not themselves proof of legal compliance.
+
+## Tax and trade
+Obtain qualified tax advice on registration, invoicing, applicable taxes and reporting. Assess import/export obligations, restricted goods, sanctions and export-control exposure for the actual pilot categories and corridors. Legal review must be specific to the relevant activity and jurisdiction.
+
+## Legal-risk register and release gates
+For each open issue record question, jurisdiction, qualified adviser, evidence/source and date, risk, required action, accountable owner, target date, status and activity blocked pending resolution. Unresolved questions are not compliance conclusions. Record scoped sign-off and supporting evidence before releasing corresponding activity. No public representation as an authorised Tradeshift entity before brand permission and entity status are verified. No customer/supplier commitment or pilot operation before relevant company, terms, privacy, tax and category/corridor issues are cleared by qualified advisers. Sign-off applies only to its stated entity, jurisdiction, activity, category, corridor and evidence version; material changes require reassessment.
+
+## Required evidence
+Written legal/company-secretarial advice; actual company and ownership records if incorporated; written global brand permission where required; reviewed customer/supplier/service terms; privacy, data-transfer and security review; tax advice and category/corridor trade review; legal-risk register and scoped readiness sign-off.
+
+## Boundaries
+D-075 approves assessment and release controls only. It does not incorporate a company, appoint directors/secretary, grant brand permission, approve final terms, establish legal compliance, authorise expenditure, public launch, pilot operation or external commercial commitments. Product-owner approval does not replace qualified legal, tax, privacy, security or trade advice.
