@@ -37,3 +37,18 @@ jobs:
 
       - name: Validate tracked Markdown links, workflow security and secret hygiene
         run: python3 scripts/ci/validate_repository.py
+
+      - name: Execute Week 1 evidence batch runner with synthetic fixtures
+        shell: pwsh
+        run: |
+          $fixture = Join-Path $env:RUNNER_TEMP 'tradeshift-week1-evidence-fixture'
+          New-Item -ItemType Directory -Path (Join-Path $fixture 'docs/product') -Force | Out-Null
+          Copy-Item 'docs/product/J0*_ACCEPTANCE_TEST_SPEC.md' (Join-Path $fixture 'docs/product') -Force
+          & 'scripts/week1/Invoke-Week1EvidenceBatch.ps1' -RepositoryRoot $fixture
+          $manifestPath = Join-Path $fixture 'artifacts/week1-evidence/manifest.json'
+          if (-not (Test-Path -LiteralPath $manifestPath)) { throw 'Evidence runner did not produce manifest.json' }
+          $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+          if ($manifest.AcceptanceScenarios -lt 1) { throw 'No acceptance scenarios were parsed' }
+          if ($manifest.HarnessPass -ne 8) { throw 'Synthetic governance harness did not pass all eight checks' }
+          if ($manifest.GateStatus -notlike 'NOT PASSED*') { throw 'Runner must fail closed and keep G1 not passed' }
+          Write-Host ("Parsed {0} scenarios; {1} harness checks passed; {2} evidence gaps." -f $manifest.AcceptanceScenarios,$manifest.HarnessPass,$manifest.EvidenceGaps)
