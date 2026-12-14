@@ -74,12 +74,14 @@ function Seed-Csv([string]$Path,[object[]]$Rows,[string[]]$Headers) {
  if($templateHeaders.Count -ne @($templateHeaders | Select-Object -Unique).Count -or @($templateHeaders | Where-Object {[string]::IsNullOrWhiteSpace($_)}).Count -gt 0) {
   throw "Canonical CSV template has duplicate or empty columns: $([System.IO.Path]::GetFileName($Path))"
  }
- if((Compare-Object @($Headers | Sort-Object) @($templateHeaders | Sort-Object)).Count -gt 0) {
+ $headerDifferences=@(Compare-Object -ReferenceObject $Headers -DifferenceObject $templateHeaders)
+ if($headerDifferences.Count -gt 0) {
   throw "Runner seed schema does not match canonical template: $([System.IO.Path]::GetFileName($Path))"
  }
  if($Rows.Count -gt 0) {
   $rowHeaders=@($Rows[0].PSObject.Properties.Name)
-  if((Compare-Object @($rowHeaders | Sort-Object) @($templateHeaders | Sort-Object)).Count -gt 0) {
+  $rowDifferences=@(Compare-Object -ReferenceObject $rowHeaders -DifferenceObject $templateHeaders)
+  if($rowDifferences.Count -gt 0) {
    throw "Runner seed fields do not match canonical template: $([System.IO.Path]::GetFileName($Path))"
   }
   $orderedRows=@($Rows | Select-Object -Property $templateHeaders)
