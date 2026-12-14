@@ -182,6 +182,133 @@ function InvokeHarness {
     return @($r)
 }
 
+function GetDependencyRows($Backlog) {
+    $ids=@{}
+    foreach($item in $Backlog){$ids[(Val $item 'Id')]= $item}
+    $rows=New-Object System.Collections.Generic.List[object]
+    $missing=@()
+    $remaining=@{}
+    $dependents=@{}
+    foreach($item in $Backlog) {
+        $id=Val $item 'Id'
+        $deps=@((Val $item 'DependsOn') -split ';' | ForEach-Object {$_.Trim()} | Where-Object {$_})
+        $remaining[$id]=0
+        foreach($dep in $deps) {
+            if(-not $ids.ContainsKey($dep)){$missing+=($id+' -> '+$dep)}
+            else {
+                $remaining[$id]++
+                if(-not $dependents.ContainsKey($dep)){$dependents[$dep]=New-Object System.Collections.Generic.List[string]}
+                $dependents[$dep].Add($id)
+            }
+        }
+        $unmet=@($deps | Where-Object {$ids.ContainsKey($_) -and (Val $ids[$_] 'Status') -notmatch '^(Complete|Accepted)
+    $g=New-Object System.Collections.Generic.List[object]
+    foreach($o in $Owners){if((Val $o 'Status') -notmatch '^(Confirmed|Active)$' -or (Val $o 'Name') -match '^(TBD|)$'){$g.Add([pscustomobject]@{Type='Owner';Item=(Val $o 'Role');Status='Unconfirmed';Required='Named person, authority, availability, conflicts and due date'})}}
+    foreach($e in $Evidence){if((Val $e 'Status') -notmatch '^(Verified|Reviewed|Accepted)$' -or [string]::IsNullOrWhiteSpace((Val $e 'Source'))){$g.Add([pscustomobject]@{Type=(Val $e 'Stream');Item=(Val $e 'Id')+' '+(Val $e 'Description');Status=(Val $e 'Status' 'Not started');Required=(Val $e 'Required')})}}
+    foreach($p in $Providers){if((Val $p 'Category') -match 'conditional scope only'){continue};foreach($gate in @('Security','Privacy','LegalContract','DataOwnership','Resilience','BackupRecovery','PortabilityExit','Support')){if((Val $p $gate 'Unknown') -ne 'Pass'){$g.Add([pscustomobject]@{Type='Provider gate';Item=(Val $p 'Category')+'/'+$gate;Status=(Val $p $gate 'Unknown');Required='Evidence and qualified review; unknown is not pass'})}}}
+    foreach($l in $Legal){if((Val $l 'Status') -notmatch '^(Cleared|Accepted)$' -or [string]::IsNullOrWhiteSpace((Val $l 'WrittenAdviceRef'))){$g.Add([pscustomobject]@{Type='Legal review';Item=(Val $l 'ReviewId')+'/'+(Val $l 'Topic');Status=(Val $l 'Status' 'Not started');Required='Qualified written advice, scope, jurisdiction and open issues'})}}
+    if($Market.Count -eq 0){$g.Add([pscustomobject]@{Type='Market';Item='Buyer/supplier discovery';Status='No research rows';Required='Dated consented research with traceable sources/confidence'})}
+    if($Budget.Count -eq 0){$g.Add([pscustomobject]@{Type='Budget';Item='Three-scenario re-cost';Status='No cost rows';Required='Itemised cost, source, date, confidence, cash timing and capacity'})}
+    foreach($risk in $Risks){if([string]::IsNullOrWhiteSpace((Val $risk 'Owner')) -or (Val $risk 'Status') -eq 'Open'){$g.Add([pscustomobject]@{Type='Risk';Item=(Val $risk 'Id')+' '+(Val $risk 'Description');Status=(Val $risk 'Status');Required='Named owner, mitigation, due date and evidence-backed disposition'})}}
+    return @($g)
+}
+
+function ExportRows([string]$Name,[object[]]$Rows) {
+    $p=Join-Path $script:Reports $Name
+    if($Rows.Count -gt 0){$Rows | Export-Csv -LiteralPath $p -NoTypeInformation -Encoding UTF8}else{'NoRows' | Set-Content -LiteralPath $p -Encoding UTF8}
+    return $p
+}
+
+try {
+    if(-not(Test-Path -LiteralPath $RepositoryRoot)){throw "Repository root not found: $RepositoryRoot"}
+    Log "Repository root: $RepositoryRoot"
+    InitializeInputs
+    if($InitializeOnly){Log 'Initialization complete; no evidence or gate status changed.';exit 0}
+
+    $owners=ReadCsv 'owners.csv';$evidence=ReadCsv 'evidence-register.csv';$backlog=ReadCsv 'prioritized-backlog.csv'
+    $risks=ReadCsv 'risk-register.csv';$providers=ReadCsv 'provider-assessments.csv';$legal=ReadCsv 'legal-reviews.csv'
+    $market=ReadCsv 'market-research.csv';$budget=ReadCsv 'budget-lines.csv'
+    $trace=@(GetTraceability)
+    if($trace.Count -eq 0){throw 'No J01-J06 acceptance scenarios parsed; verify all six specification files.'}
+    $harness=@()
+    if(-not $SkipSyntheticTests) {
+        $harness=@(InvokeHarness)
+        $harness | Export-Csv -LiteralPath (Join-Path $script:Tests 'synthetic-governance-harness.csv') -NoTypeInformation -Encoding UTF8
+        $harness | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $script:Tests 'synthetic-governance-harness.json') -Encoding UTF8
+    }
+    $gaps=@(GetGaps $owners $evidence $providers $legal $market $budget $risks)
+    $dependencies=@(GetDependencyRows $backlog)
+    $dependencyPath=ExportRows 'dependency-register.csv' $dependencies
+    $tracePath=ExportRows 'acceptance-test-traceability.csv' $trace
+    $backlogPath=ExportRows 'prioritized-backlog.csv' $backlog
+    $riskPath=ExportRows 'risk-dependency-register.csv' $risks
+    $gapPath=ExportRows 'evidence-gap-register.csv' $gaps
+
+    $lines=New-Object System.Collections.Generic.List[string]
+    $lines.Add('# Week 1 evidence package');$lines.Add('')
+    $lines.Add(('Generated: {0}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss K'))
+    $lines.Add('**Week 1: IN PROGRESS — NOT ACCEPTED. Month 1/G1: NOT PASSED.**');$lines.Add('')
+    $lines.Add(('- Named owners confirmed: {0}/{1}.' -f @($owners | Where-Object {(Val $_ 'Status') -match '^(Confirmed|Active)$' -and (Val $_ 'Name') -notmatch '^(TBD|)$'}).Count,$owners.Count))
+    $lines.Add(('- Risks open: {0}/{1}.' -f @($risks | Where-Object {(Val $_ 'Status') -notmatch '^(Closed|Accepted)$'}).Count,$risks.Count))
+    $lines.Add(('- J01-J06 scenarios mapped: {0}.' -f $trace.Count))
+    $lines.Add(('- Synthetic governance harness: {0} passed, {1} failed.' -f @($harness | Where-Object {$_.Result -eq 'PASS'}).Count,@($harness | Where-Object {$_.Result -eq 'FAIL'}).Count))
+    $lines.Add(('- Evidence gaps: {0}.' -f $gaps.Count));$lines.Add('')
+    $lines.Add('> Harness tests validate synthetic control examples and this evidence workflow only. They do not execute TradeShift application functionality and are not product acceptance evidence.');$lines.Add('')
+    $lines.Add('## Prioritised backlog');$lines.Add('')
+    $lines.Add('| Priority | ID | Journey | Work | Owner role | Status | Dependencies |');$lines.Add('|---|---|---|---|---|---|---|')
+    foreach($item in ($backlog | Sort-Object @{Expression={switch($_.Priority){'P0'{0};'P1'{1};default{2}}}},Id)){$lines.Add(('| {0} | {1} | {2} | {3} | {4} | {5} | {6} |' -f $item.Priority,$item.Id,$item.Journey,$item.Work,$item.OwnerRole,$item.Status,$item.DependsOn))}
+    $lines.Add('');$lines.Add('## G1 criteria');$lines.Add('')
+    $lines.Add('| Criterion | Status | Closure evidence |');$lines.Add('|---|---|---|')
+    $lines.Add('| MVP scope and exclusions signed off | Not demonstrated | Versioned scope and explicit product-owner sign-off |')
+    $lines.Add('| Costed plan, owners and capacity | Not demonstrated | Three-scenario cost/cash model and named role capacity |')
+    $lines.Add('| Buyer/supplier discovery and pilot categories | Not demonstrated | Research, category evidence, capacity and separate opening decision |')
+    $lines.Add('| Legal/provider risks owned and mitigated | Not demonstrated | Qualified advice, provider gates, named owners and mitigations |')
+    $lines.Add('| Architecture/security design approved | Not demonstrated | Domain design, identity/tenancy/RBAC, data flows and threat model |')
+    $lines.Add('| No critical unlawful/unsafe pilot issue | Not demonstrated | Evidence-backed disposition and qualified specialist review |')
+    $lines.Add('');$lines.Add('## Manual completion steps');$lines.Add('')
+    $lines.Add('1. Confirm real people, authority, availability and conflicts in input/owners.csv.')
+    $lines.Add('2. Record actual consented buyer/supplier research in input/market-research.csv.')
+    $lines.Add('3. Enter sourced quotes or labelled estimates in input/budget-lines.csv; planning allocations are not quotes.')
+    $lines.Add('4. Complete each mandatory provider gate in input/provider-assessments.csv; Unknown/Fail blocks selection.')
+    $lines.Add('5. Record qualified scoped legal advice in input/legal-reviews.csv; do not self-certify compliance.')
+    $lines.Add('6. Assign risk owners and evidence; update backlog only when acceptance evidence exists.')
+    $lines.Add('7. Execute product acceptance tests only in an approved non-production app environment.')
+    $lines.Add('8. Submit the package for explicit product-owner accept/defer/rework; G1 remains separate.')
+    $lines.Add('');$lines.Add('## Guardrails');$lines.Add('')
+    $lines.Add('- No category opening, supplier approval, provider selection, account creation, contract, expenditure, provisioning, customer commitment or deployment is authorised.')
+    $lines.Add('- No legal, tax, privacy, security or regulatory compliance determination is made.')
+    $lines.Add('- Synthetic fixtures contain no real personal, supplier, buyer or commercial data.')
+    $lines.Add('- Existing input CSVs are preserved on reruns. Review generated files before sharing or committing.')
+    $lines.Add('');$lines.Add('**Result: Week 1 not accepted; G1 not passed.**')
+    $report=Join-Path $script:Reports 'WEEK_1_EVIDENCE_PACKAGE.md'
+    [System.IO.File]::WriteAllText($report,($lines -join [Environment]::NewLine),[System.Text.Encoding]::UTF8)
+    $manifest=[pscustomobject]@{GeneratedAt=(Get-Date).ToString('o');RunnerVersion='1.0.0';OwnerRows=$owners.Count;EvidenceRows=$evidence.Count;BacklogRows=$backlog.Count;RiskRows=$risks.Count;MarketRows=$market.Count;BudgetRows=$budget.Count;ProviderRows=$providers.Count;LegalRows=$legal.Count;AcceptanceScenarios=$trace.Count;HarnessPass=@($harness | Where-Object {$_.Result -eq 'PASS'}).Count;EvidenceGaps=$gaps.Count;GateStatus='NOT PASSED - evidence and product-owner acceptance required';Outputs=@($tracePath,$backlogPath,$riskPath,$dependencyPath,$gapPath,$report)}
+    $manifest | ConvertTo-Json -Depth 15 | Set-Content -LiteralPath (Join-Path $script:Root 'manifest.json') -Encoding UTF8
+    $script:Log | Set-Content -LiteralPath (Join-Path $script:Root 'run.log') -Encoding UTF8
+    Log ("Mapped {0} acceptance scenarios; identified {1} evidence gaps." -f $trace.Count,$gaps.Count)
+    Log 'Synthetic harness is not product acceptance evidence. Week 1 remains open; G1 is NOT PASSED.'
+    if(@($harness | Where-Object {$_.Result -eq 'FAIL'}).Count -gt 0){exit 2}
+    exit 0
+}
+catch { Log $_.Exception.Message 'ERROR'; $script:Log | Set-Content -LiteralPath (Join-Path $script:Root 'run.log') -Encoding UTF8; throw }
+})
+        $rows.Add([pscustomobject]@{WorkItemId=$id;DependsOn=($deps -join ';');DependencyStatus=$(if($missing -contains $id){'Invalid reference'}elseif($unmet.Count -gt 0){'Blocked by prerequisites'}elseif($deps.Count -eq 0){'No prerequisite'}else{'Prerequisites complete'});UnmetDependencies=($unmet -join ';');Status=(Val $item 'Status')})
+    }
+    $queue=New-Object System.Collections.Generic.Queue[string]
+    foreach($id in $remaining.Keys){if($remaining[$id] -eq 0){$queue.Enqueue($id)}}
+    $visited=0
+    while($queue.Count -gt 0) {
+        $current=$queue.Dequeue();$visited++
+        if($dependents.ContainsKey($current)){
+            foreach($child in $dependents[$current]){$remaining[$child]--;if($remaining[$child] -eq 0){$queue.Enqueue($child)}}
+        }
+    }
+    $cycle=($visited -ne $Backlog.Count)
+    if($missing.Count -gt 0){throw ('Backlog contains missing dependency IDs: '+($missing -join ', '))}
+    if($cycle){throw 'Backlog dependency graph contains a cycle; resolve it before execution.'}
+    return @($rows)
+}
+
 function GetGaps($Owners,$Evidence,$Providers,$Legal,$Market,$Budget,$Risks) {
     $g=New-Object System.Collections.Generic.List[object]
     foreach($o in $Owners){if((Val $o 'Status') -notmatch '^(Confirmed|Active)$' -or (Val $o 'Name') -match '^(TBD|)$'){$g.Add([pscustomobject]@{Type='Owner';Item=(Val $o 'Role');Status='Unconfirmed';Required='Named person, authority, availability, conflicts and due date'})}}
@@ -225,7 +352,7 @@ try {
 
     $lines=New-Object System.Collections.Generic.List[string]
     $lines.Add('# Week 1 evidence package');$lines.Add('')
-    $lines.Add(('Generated: {0}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss K)'))
+    $lines.Add(('Generated: {0}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss K'))
     $lines.Add('**Week 1: IN PROGRESS — NOT ACCEPTED. Month 1/G1: NOT PASSED.**');$lines.Add('')
     $lines.Add(('- Named owners confirmed: {0}/{1}.' -f @($owners | Where-Object {(Val $_ 'Status') -match '^(Confirmed|Active)$' -and (Val $_ 'Name') -notmatch '^(TBD|)$'}).Count,$owners.Count))
     $lines.Add(('- Risks open: {0}/{1}.' -f @($risks | Where-Object {(Val $_ 'Status') -notmatch '^(Closed|Accepted)$'}).Count,$risks.Count))
