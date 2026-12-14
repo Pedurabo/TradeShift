@@ -163,7 +163,7 @@ function Get-Traceability {
    }
   }
  }
- return @($rows)
+ return $rows.ToArray()
 }
 
 function Invoke-SyntheticHarness {
@@ -191,7 +191,7 @@ function Invoke-SyntheticHarness {
  Add-HarnessResult 'HARNESS-007' 'Unknown provider mandatory gates fail closed' (-not $eligible) 'Unknown gates do not produce an eligible provider.'
  $source='';$verified=-not [string]::IsNullOrWhiteSpace($source)
  Add-HarnessResult 'HARNESS-008' 'Evidence without source cannot be verified' (-not $verified) 'Blank source remains unverified.'
- return @($results)
+ return $results.ToArray()
 }
 
 function Get-DependencyRows($Backlog) {
@@ -259,7 +259,7 @@ function Get-EvidenceGaps($Owners,$Evidence,$Providers,$Legal,$Market,$Budget,$R
    $gaps.Add([pscustomobject]@{Type='Risk';Item=(Get-Field $risk 'Id')+' '+(Get-Field $risk 'Description');Status=(Get-Field $risk 'Status');Required='Named owner, mitigation, due date and evidence-backed disposition'})
   }
  }
- return @($gaps)
+ return $gaps.ToArray()
 }
 
 function Export-ReportCsv([string]$Name,[object[]]$Rows) {
