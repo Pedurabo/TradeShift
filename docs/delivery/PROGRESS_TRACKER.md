@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 14 December 2026 — PR #64 (D-075) merged; Week 1 decision register reconciled through D-075. Week 1 and Month 1 remain in progress; G1 is not passed. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
+**Last reviewed:** 14 December 2026 — PR #67 merged; consolidated PowerShell Week 1 evidence runner and CI regression test are active. Week 1 decision register reconciled through D-075. Week 1 and Month 1 remain in progress; G1 is not passed. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
 
 ## Governance rules
 
@@ -810,3 +810,15 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 ## Week 1 decision/evidence reconciliation — 14 December 2026
 
 The product-owner decision register has been reconciled across W1-OD-001–027 against the operative roadmap and progress tracker. All 27 items have an outcome recorded: 26 approved policy/framework decisions and W1-OD-004 partially decided (market and category priorities for validation only). This is a decision-status statement, not a claim that their prerequisites or acceptance criteria are complete. The per-item status, remaining evidence, Week 1 exit checklist and G1 gate matrix are maintained in [WEEK_1_DECISION_AND_GATE_RECONCILIATION.md](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md). Week 1 and Month 1 remain in progress; no gate has passed.
+
+
+## Week 1 evidence automation — 14 December 2026
+
+**Status:** Merged and CI-verified through [PR #67](https://github.com/Pedurabo/TradeShift/pull/67), merge commit `2819c272a2087d3fe72192b02538d5efd144af4b`.
+
+- One PowerShell entry point creates/preserves owner, evidence, backlog, risk, market, budget, provider and legal input registers; maps J01–J06 acceptance scenarios to decision references; validates the backlog dependency DAG; and generates evidence-gap and G1 reports.
+- Repository CI runs the script against disposable synthetic fixtures. The merged exact-head and post-merge runs passed. The fixture parsed 165 acceptance scenarios, passed 8 synthetic governance-harness checks and identified 92 gaps in blank fixture inputs.
+- These harness checks are automation regression tests only, not product acceptance tests. The 92 blank-fixture gaps are not a real-world failure count.
+- Run locally using the instructions in [WEEK_1_EVIDENCE_BATCH_RUNNER.md](../engineering/WEEK_1_EVIDENCE_BATCH_RUNNER.md). Generated evidence workspace files are local artefacts; preserve and review them before sharing or committing.
+- The runner does not invent owner names, market results, quotations, provider approvals or legal advice. It does not authorise category opening, provider selection, spending, provisioning, external commitments or deployment.
+- **Week 1 remains in progress; G1 remains not passed.**
