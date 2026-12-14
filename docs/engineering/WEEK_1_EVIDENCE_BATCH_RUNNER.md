@@ -1,0 +1,88 @@
+# Week 1 evidence batch runner
+
+**Entry point:** scripts/week1/Invoke-Week1EvidenceBatch.ps1  
+**Method:** Approved dependency-aware batch workflow; deterministic automation; version-controlled inputs; synthetic regression checks; human approval remains authoritative.  
+**Status:** Automation implementation proposed in PR; not a Week 1 completion claim.
+
+## Purpose
+
+One PowerShell entry point prepares and validates the Week 1 evidence workspace across all six journeys. It creates reusable registers, maps the existing J01-J06 acceptance scenarios to decision references, validates the backlog dependency graph, runs synthetic governance-harness checks and produces a consolidated evidence report.
+
+It does not invent names, research results, supplier facts, provider approvals, legal opinions, cost quotations or operational capacity. It does not execute TradeShift product functionality.
+
+## Requirements
+
+- Windows PowerShell 5.1 or PowerShell 7+.
+- A local checkout of Pedurabo/TradeShift containing the six J01-J06 acceptance specifications.
+- No external PowerShell modules or paid services are required.
+
+## Run
+
+From the repository root:
+
+~~~powershell
+# Initialise the input registers only; preserves existing files.
+.\scripts\week1\Invoke-Week1EvidenceBatch.ps1 -InitializeOnly
+
+# Run the complete batch: parse journey tests, validate dependencies,
+# run synthetic governance checks and generate the evidence package.
+.\scripts\week1\Invoke-Week1EvidenceBatch.ps1
+
+# Explicit repository path when launched from another directory.
+.\scripts\week1\Invoke-Week1EvidenceBatch.ps1 -RepositoryRoot 'D:\work\TradeShift'
+
+# Rebuild reports without running the synthetic harness.
+.\scripts\week1\Invoke-Week1EvidenceBatch.ps1 -SkipSyntheticTests
+~~~
+
+The runner defaults to artifacts/week1-evidence/. Generated inputs and reports are local working artefacts; review and selectively commit only evidence that is appropriate for the repository. Do not commit personal data, confidential supplier/buyer data, credentials or unredacted legal advice.
+
+## Batch outputs
+
+| Path | Purpose |
+|---|---|
+| input/owners.csv | Named operational and specialist owner confirmation; names begin as TBD. |
+| input/prioritized-backlog.csv | P0 work items, journeys, acceptance criteria, owners and dependencies. |
+| input/risk-register.csv | Consolidated risk, severity, mitigation, owner and evidence fields. |
+| input/evidence-register.csv | Market, category, budget, capacity, provider, legal, security, operations and QA evidence requests. |
+| input/market-research.csv | Actual buyer/supplier discovery records and source/confidence. |
+| input/budget-lines.csv | Three-scenario cost inputs, quote/estimate provenance, cash timing and FX/tax assumptions. |
+| input/provider-assessments.csv | Provider candidate evidence and mandatory pass/fail gates. Unknown is not pass. |
+| input/legal-reviews.csv | Jurisdiction, qualified adviser, written advice, applicability and open issues. |
+| reports/acceptance-test-traceability.csv | Every scenario parsed from the six authoritative journey test specifications. |
+| reports/prioritized-backlog.csv | Batch backlog export. |
+| reports/risk-dependency-register.csv | Risk register export. |
+| reports/dependency-register.csv | Dependency graph, unmet prerequisites and invalid/cyclic dependency detection. |
+| reports/evidence-gap-register.csv | Missing owner, source, provider gate, legal review and risk closure evidence. |
+| reports/WEEK_1_EVIDENCE_PACKAGE.md | Consolidated Week 1 review package and G1 evidence checklist. |
+| test-results/synthetic-governance-harness.csv | Deterministic synthetic control checks. |
+| manifest.json, run.log | Run metadata and diagnostic trail. |
+
+## Execution and status rules
+
+- Existing CSV inputs are never overwritten by template initialisation. Back up the evidence workspace before manual bulk edits.
+- A name is not confirmed until the person, role, authority boundary, availability, conflict check and confirmation evidence are recorded.
+- A market interview or supplier directory entry is not independently verified supply or demand.
+- A budget estimate is not a quotation; a quotation is not spending authority. The old USD 5,500 planning estimate is not treated as a validated budget for the expanded roadmap.
+- Provider mandatory gates are category-specific. Security, privacy, legal/contractual suitability, data ownership, resilience, recovery, portability/exit and support must be evidenced. An unknown or failed mandatory gate blocks selection; weighted scores cannot override it.
+- Legal and privacy reviews require qualified, scoped advice. The runner does not interpret law or declare compliance.
+- J01-J06 specifications are parsed as test designs. Every product scenario remains Not executed in the traceability export until an approved non-production product test is actually run and its evidence/reviewer recorded.
+- The eight harness checks validate synthetic control examples and fail-closed evidence rules. They do not test the application, provider integrations, identity, tenancy, APIs, UI or production behaviour.
+- G1 is always reported as NOT PASSED by this runner. Only the product owner can accept Week 1, and G1 remains a separate six-criterion gate.
+
+## CI integration
+
+Repository CI executes the runner in a disposable fixture directory containing copies of the six acceptance specifications. It verifies that scenarios are parsed, all eight synthetic harness checks pass and the generated manifest keeps the gate closed. The fixture run is a regression test of the automation, not product acceptance evidence.
+
+## Safe operating sequence
+
+1. Initialise and review the CSV templates.
+2. Confirm named people and specialist advisers outside the script, then record their confirmation and authority.
+3. Gather actual buyer/supplier research with appropriate consent and traceable sources.
+4. Populate sourced budget lines, provider due-diligence evidence and qualified legal review outcomes.
+5. Assign risk owners and update dependency/backlog status only when evidence exists.
+6. Run the batch again; resolve missing dependencies, evidence gaps and any harness failures.
+7. Execute product acceptance tests in an approved non-production application environment; attach test logs and defects.
+8. Submit the evidence package for explicit product-owner accept/defer/rework. Do not advance phases or declare G1 passed merely because the script completed.
+
+No provider account, contract, expenditure, paid provisioning, category opening, supplier approval, customer commitment, production deployment or public launch is authorised by this automation.
