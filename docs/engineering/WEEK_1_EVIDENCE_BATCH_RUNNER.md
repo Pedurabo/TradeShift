@@ -35,7 +35,9 @@ From the repository root:
 .\scripts\week1\Invoke-Week1EvidenceBatch.ps1 -SkipSyntheticTests
 ~~~
 
-The runner defaults to artifacts/week1-evidence/. Generated inputs and reports are local working artefacts; review and selectively commit only evidence that is appropriate for the repository. Do not commit personal data, confidential supplier/buyer data, credentials or unredacted legal advice.
+The runner defaults to `artifacts/week1-evidence/`. On a new workspace it loads the eight canonical header-only schemas from `docs/engineering/evidence-templates/week1/`, then writes the runner's deterministic seed rows in canonical column order. Existing input files are preserved byte-for-byte and are never overwritten by template updates. Generated inputs and reports are local working artefacts; review and selectively release only evidence that is appropriate for the repository. Do not commit personal data, confidential supplier/buyer data, credentials or unredacted legal advice.
+
+The manifest records runner version, the source checkout commit SHA, workspace-relative input/output paths, and SHA-256 hashes for every input CSV and generated report/test output. It does not record machine-specific absolute paths. The diagnostic log redacts the configured repository and workspace roots. Hashes provide integrity fingerprints, not proof that evidence is true, complete, approved or independently verified.
 
 ## Batch outputs
 
@@ -67,12 +69,12 @@ The runner defaults to artifacts/week1-evidence/. Generated inputs and reports a
 - Provider mandatory gates are category-specific. Security, privacy, legal/contractual suitability, data ownership, resilience, recovery, portability/exit and support must be evidenced. An unknown or failed mandatory gate blocks selection; weighted scores cannot override it.
 - Legal and privacy reviews require qualified, scoped advice. The runner does not interpret law or declare compliance.
 - J01-J06 specifications are parsed as test designs. Every product scenario remains Not executed in the traceability export until an approved non-production product test is actually run and its evidence/reviewer recorded.
-- The eight harness checks validate synthetic control examples and fail-closed evidence rules. They do not test the application, provider integrations, identity, tenancy, APIs, UI or production behaviour.
+- The eleven harness checks validate synthetic control examples and fail-closed evidence rules. They do not test the application, provider integrations, identity, tenancy, APIs, UI or production behaviour.
 - G1 is always reported as NOT PASSED by this runner. Only the product owner can accept Week 1, and G1 remains a separate six-criterion gate.
 
 ## CI integration
 
-Repository CI executes the runner in a disposable fixture directory containing copies of the six acceptance specifications. On the merged run it parsed 165 scenarios, passed all eight synthetic harness checks, generated 92 evidence-gap rows from blank fixture inputs and kept the gate closed. The 92 gaps are expected blank-fixture results, not a count of failed real-world activities. The fixture run is a regression test of the automation, not product acceptance evidence.
+Repository CI executes the runner in a disposable fixture directory containing copies of the six acceptance specifications. On the merged run it parsed 165 scenarios, passed all eleven synthetic harness checks, generated 92 evidence-gap rows from blank fixture inputs and kept the gate closed. The 92 gaps are expected blank-fixture results, not a count of failed real-world activities. The fixture run is a regression test of the automation, not product acceptance evidence.
 
 ## Safe operating sequence
 
@@ -103,3 +105,13 @@ The runner now distinguishes an appointment from complete confirmation evidence.
 A named person with appointment status Confirmed/Active remains counted as appointed even if one or more confirmation fields are incomplete. The evidence-gap register lists the missing fields and reports that appointment as incomplete rather than treating it as fully confirmed. Existing CSVs are preserved; a missing ConflictCheck column is treated as missing evidence, not as a pass.
 
 The synthetic harness now includes three regression cases: named owner with unconfirmed availability, missing conflict check, and missing evidence reference. Repository CI requires all 11 harness checks and all three owner-validation regressions to pass. These remain automation tests, not product acceptance evidence.
+
+
+## Canonical template and provenance behaviour — runner 1.2.0
+
+- All eight CSV schemas are loaded from the version-controlled canonical template directory; the runner no longer maintains independent fallback header definitions.
+- Seed rows are projected into canonical column order before export. In particular, `owners.csv` now places `ConflictCheck` last, matching the approved schema.
+- Empty registers are copied from the header-only canonical template.
+- Existing local inputs are preserved without rewriting, migration or header reordering. Schema changes require a separate reviewed migration.
+- The manifest records `RunnerVersion`, `SourceCommitSha`, workspace-relative `Inputs`/`Outputs`, and SHA-256 digests in `Inputs` and `OutputHashes`.
+- Logs redact the configured repository and evidence-workspace roots. Hashes establish file integrity only; they do not establish evidence truth or acceptance.

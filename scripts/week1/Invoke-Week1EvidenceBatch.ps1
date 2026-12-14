@@ -7,7 +7,12 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-$script:Root = Join-Path $RepositoryRoot $OutputPath
+$script:RepositoryRoot = [System.IO.Path]::GetFullPath($RepositoryRoot)
+$RepositoryRoot = $script:RepositoryRoot
+$script:SourceRepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
+$script:TemplateDir = Join-Path $script:SourceRepositoryRoot 'docs/engineering/evidence-templates/week1'
+$script:RunnerVersion = '1.2.0'
+$script:Root = Join-Path $script:RepositoryRoot $OutputPath
 $script:InputDir = Join-Path $script:Root 'input'
 $script:ReportDir = Join-Path $script:Root 'reports'
 $script:TestDir = Join-Path $script:Root 'test-results'
@@ -18,8 +23,42 @@ $script:SpecFiles = @(
  'J05_ACCEPTANCE_TEST_SPEC.md','J06_ACCEPTANCE_TEST_SPEC.md'
 )
 
+function Get-WorkspaceRelativePath([string]$Path) {
+ $fullPath=[System.IO.Path]::GetFullPath($Path)
+ $rootPrefix=$script:Root.TrimEnd([char[]]@('\','/'))+[System.IO.Path]::DirectorySeparatorChar
+ if(-not $fullPath.StartsWith($rootPrefix,[System.StringComparison]::OrdinalIgnoreCase)) {
+  throw "Path is outside the evidence workspace: $Path"
+ }
+ return $fullPath.Substring($rootPrefix.Length).Replace('\','/')
+}
+function Get-FileHashRecords([string[]]$Paths) {
+ $records=New-Object System.Collections.Generic.List[object]
+ foreach($path in $Paths) {
+  if(-not(Test-Path -LiteralPath $path -PathType Leaf)){throw "Expected file for hashing was not found: $path"}
+  $records.Add([pscustomobject]@{
+   Path=(Get-WorkspaceRelativePath $path)
+   Sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+  })
+ }
+ return $records.ToArray()
+}
+function Get-SourceCommitSha {
+ try {
+  $commit = & git -C $script:SourceRepositoryRoot rev-parse HEAD 2>$null
+  if($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace(($commit -join '').Trim())) {
+   return ($commit -join '').Trim()
+  }
+ } catch {}
+ return $null
+}
 function Write-Log([string]$Message,[string]$Level='INFO') {
- $line='{0} [{1}] {2}' -f (Get-Date -Format 'yyyy-MM-ddTHH:mm:ssK'),$Level,$Message
+ $safeMessage=$Message
+ foreach($localRoot in @($script:Root,$script:RepositoryRoot,$script:SourceRepositoryRoot)) {
+  if(-not [string]::IsNullOrWhiteSpace($localRoot)) {
+   $safeMessage=$safeMessage.Replace($localRoot,'<local-path>')
+  }
+ }
+ $line='{0} [{1}] {2}' -f (Get-Date -Format 'yyyy-MM-ddTHH:mm:ssK'),$Level,$safeMessage
  $script:LogLines.Add($line); Write-Host $line
 }
 function Ensure-Dir([string]$Path) {
@@ -27,9 +66,30 @@ function Ensure-Dir([string]$Path) {
 }
 function Seed-Csv([string]$Path,[object[]]$Rows,[string[]]$Headers) {
  if(Test-Path -LiteralPath $Path){Write-Log "Preserving existing input $Path";return}
- if($Rows.Count -gt 0){$Rows | Export-Csv -LiteralPath $Path -NoTypeInformation -Encoding UTF8}
- else{($Headers -join ',') | Set-Content -LiteralPath $Path -Encoding UTF8}
- Write-Log "Created input template $Path"
+ $templatePath=Join-Path $script:TemplateDir ([System.IO.Path]::GetFileName($Path))
+ if(-not(Test-Path -LiteralPath $templatePath -PathType Leaf)){throw "Canonical CSV template is missing: $([System.IO.Path]::GetFileName($Path))"}
+ $headerLine=Get-Content -LiteralPath $templatePath -TotalCount 1
+ if([string]::IsNullOrWhiteSpace($headerLine)){throw "Canonical CSV template has no header: $([System.IO.Path]::GetFileName($Path))"}
+ $templateHeaders=@($headerLine.Split(','))
+ if($templateHeaders.Count -ne @($templateHeaders | Select-Object -Unique).Count -or @($templateHeaders | Where-Object {[string]::IsNullOrWhiteSpace($_)}).Count -gt 0) {
+  throw "Canonical CSV template has duplicate or empty columns: $([System.IO.Path]::GetFileName($Path))"
+ }
+ $headerDifferences=@(Compare-Object -ReferenceObject $Headers -DifferenceObject $templateHeaders)
+ if($headerDifferences.Count -gt 0) {
+  throw "Runner seed schema does not match canonical template: $([System.IO.Path]::GetFileName($Path))"
+ }
+ if($Rows.Count -gt 0) {
+  $rowHeaders=@($Rows[0].PSObject.Properties.Name)
+  $rowDifferences=@(Compare-Object -ReferenceObject $rowHeaders -DifferenceObject $templateHeaders)
+  if($rowDifferences.Count -gt 0) {
+   throw "Runner seed fields do not match canonical template: $([System.IO.Path]::GetFileName($Path))"
+  }
+  $orderedRows=@($Rows | Select-Object -Property $templateHeaders)
+  $orderedRows | Export-Csv -LiteralPath $Path -NoTypeInformation -Encoding UTF8
+ } else {
+  Copy-Item -LiteralPath $templatePath -Destination $Path
+ }
+ Write-Log "Created input from canonical template: $([System.IO.Path]::GetFileName($Path))"
 }
 function Read-Csv([string]$Name) {
  $path=Join-Path $script:InputDir $Name
@@ -380,13 +440,27 @@ try {
  $lines.Add('');$lines.Add('**Result: Week 1 not accepted; G1 not passed.**')
  $reportPath=Join-Path $script:ReportDir 'WEEK_1_EVIDENCE_PACKAGE.md'
  [System.IO.File]::WriteAllText($reportPath,($lines -join [Environment]::NewLine),[System.Text.Encoding]::UTF8)
+ $outputFiles=@($tracePath,$backlogPath,$riskPath,$dependencyPath,$gapPath,$reportPath)
+ if(-not $SkipSyntheticTests) {
+  $outputFiles+=@(
+   (Join-Path $script:TestDir 'synthetic-governance-harness.csv'),
+   (Join-Path $script:TestDir 'synthetic-governance-harness.json')
+  )
+ }
+ $inputFiles=@(Get-ChildItem -LiteralPath $script:InputDir -File -Filter '*.csv' | Sort-Object Name | ForEach-Object {$_.FullName})
+ $inputHashes=@(Get-FileHashRecords $inputFiles)
+ $outputHashes=@(Get-FileHashRecords $outputFiles)
+ $sourceCommitSha=Get-SourceCommitSha
  $manifest=[pscustomobject]@{
-  GeneratedAt=(Get-Date).ToString('o');RunnerVersion='1.1.0';OwnerRows=$owners.Count;AppointedOwners=$appointedOwners;ConfirmedOwners=$confirmedOwners;OwnerConfirmationGaps=$ownerConfirmationGaps
+  GeneratedAt=(Get-Date).ToString('o');RunnerVersion=$script:RunnerVersion;SourceCommitSha=$sourceCommitSha
+  OwnerRows=$owners.Count;AppointedOwners=$appointedOwners;ConfirmedOwners=$confirmedOwners;OwnerConfirmationGaps=$ownerConfirmationGaps
   EvidenceRows=$evidence.Count;BacklogRows=$backlog.Count;RiskRows=$risks.Count;OpenRisks=$openRisks
   MarketRows=$market.Count;BudgetRows=$budget.Count;ProviderRows=$providers.Count;LegalRows=$legal.Count
   AcceptanceScenarios=$trace.Count;HarnessPass=$harnessPass;HarnessFail=$harnessFail;OwnerValidationRegressionPass=@($harness | Where-Object {$_.TestId -in @('HARNESS-009','HARNESS-010','HARNESS-011') -and $_.Result -eq 'PASS'}).Count;EvidenceGaps=$gaps.Count
   GateStatus='NOT PASSED - evidence and product-owner acceptance required'
-  Outputs=@($tracePath,$backlogPath,$riskPath,$dependencyPath,$gapPath,$reportPath)
+  Inputs=$inputHashes
+  Outputs=@($outputFiles | ForEach-Object {Get-WorkspaceRelativePath $_})
+  OutputHashes=$outputHashes
  }
  $manifest | ConvertTo-Json -Depth 15 | Set-Content -LiteralPath (Join-Path $script:Root 'manifest.json') -Encoding UTF8
  Write-Log ("Mapped {0} acceptance scenarios; identified {1} evidence gaps." -f $trace.Count,$gaps.Count)
