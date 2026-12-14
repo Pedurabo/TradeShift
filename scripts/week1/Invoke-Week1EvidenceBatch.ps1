@@ -197,7 +197,7 @@ function Invoke-SyntheticHarness {
  $availabilityCase=$validOwner | Select-Object *
  $availabilityCase.Availability='Unconfirmed'
  $availabilityIssues=@(Get-OwnerConfirmationIssues $availabilityCase)
- Add-HarnessResult 'HARNESS-009' 'Named appointed owner with unconfirmed availability remains incomplete' (($availabilityCase.Name -eq 'Synthetic Named Owner') -and ($availabilityCase.Status -eq 'Confirmed') -and ($availabilityIssues -contains 'Availability')) 'Synthetic appointed owner is retained; unconfirmed availability is a gap.'
+ Add-HarnessResult 'HARNESS-009' 'Named appointed Product Owner remains appointed with incomplete confirmation evidence' (($availabilityCase.Name -eq 'Synthetic Named Owner') -and ($availabilityCase.Status -eq 'Confirmed') -and ($availabilityIssues -contains 'Availability') -and ((Get-OwnerGapStatus $availabilityCase $availabilityIssues) -eq 'Appointed; confirmation evidence incomplete')) 'Appointment status is preserved while incomplete confirmation evidence remains a gap.'
  $conflictCase=$validOwner | Select-Object *
  $conflictCase.ConflictCheck=''
  $conflictIssues=@(Get-OwnerConfirmationIssues $conflictCase)
@@ -260,14 +260,21 @@ function Get-OwnerConfirmationIssues($Owner) {
  return $issues.ToArray()
 }
 
+function Get-OwnerGapStatus($Owner,[string[]]$Issues) {
+ $name=Get-Field $Owner 'Name'
+ $named= -not [string]::IsNullOrWhiteSpace($name) -and $name -notmatch '(?i)^\s*(TBD|TO BE DETERMINED)(\b|$)'
+ $appointed=$named -and (Get-Field $Owner 'Status') -match '^(?i:Confirmed|Active)$'
+ if($appointed -and $Issues.Count -gt 0){return 'Appointed; confirmation evidence incomplete'}
+ if($Issues.Count -eq 0){return 'Fully confirmed'}
+ return 'Unconfirmed; appointment/confirmation incomplete'
+}
+
 function Get-EvidenceGaps($Owners,$Evidence,$Providers,$Legal,$Market,$Budget,$Risks) {
  $gaps=New-Object System.Collections.Generic.List[object]
  foreach($o in $Owners) {
   $ownerIssues=@(Get-OwnerConfirmationIssues $o)
   if($ownerIssues.Count -gt 0) {
-   $named= -not [string]::IsNullOrWhiteSpace((Get-Field $o 'Name')) -and (Get-Field $o 'Name') -notmatch '(?i)^\s*(TBD|TO BE DETERMINED)(\b|$)'
-   $appointed=$named -and (Get-Field $o 'Status') -match '^(?i:Confirmed|Active)$'
-   $ownerStatus=if($appointed){'Appointed; confirmation evidence incomplete'}else{'Unconfirmed; appointment/confirmation incomplete'}
+   $ownerStatus=Get-OwnerGapStatus $o $ownerIssues
    $gaps.Add([pscustomobject]@{Type='Owner';Item=(Get-Field $o 'Role');Status=$ownerStatus;Required=('Complete: '+($ownerIssues -join ', '));MissingFields=($ownerIssues -join ';')})
   }
  }
@@ -386,7 +393,7 @@ try {
  Write-Log 'Synthetic harness is not product acceptance evidence. Week 1 remains open; G1 is NOT PASSED.'
  $script:LogLines | Set-Content -LiteralPath (Join-Path $script:Root 'run.log') -Encoding UTF8
  if($harnessFail -gt 0){throw 'One or more synthetic governance harness tests failed.'}
- if($harness.Count -ne 11){throw ('Expected 11 synthetic governance checks; found '+$harness.Count)}
+ if(-not $SkipSyntheticTests -and $harness.Count -ne 11){throw ('Expected 11 synthetic governance checks; found '+$harness.Count)}
 }
 catch {
  Write-Log $_.Exception.Message 'ERROR'
