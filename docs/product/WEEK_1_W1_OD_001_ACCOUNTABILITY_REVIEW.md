@@ -79,3 +79,12 @@ A decision is not approved merely because a recommendation is written, a meeting
 The approval confirms the proposed governance model and approval boundaries. It does not appoint named role holders or specialists, establish delegated spending limits, create company/board appointments or professional engagements, or authorise implementation or deployment.
 
 **Acceptance boundary:** this approved review establishes no named appointments, employment relationships, board/company appointments, legal delegation, professional qualification, spending authority, technical/provider selection, implementation permission or gate completion.
+
+
+## 8. Founder authority clarification — D-077 (14 December 2026)
+
+The founder has explicitly confirmed sole and final project authority. This resolves the project-level decision-authority question without requiring eleven separate appointments. The founder is the single accountable owner for project decisions, priorities, delivery coordination and interim functional accountability unless a delegation is recorded.
+
+The earlier table in section 6 is superseded to the extent it suggests that named functional role holders or specialist appointments are prerequisites to recognising the founder's authority. Those positions are not presumed appointed. Specialist advisers remain external professional contributors whose engagement and written advice are required only where the relevant evidence or legal/professional standard requires them; they do not acquire project decision authority.
+
+The founder's authority does not itself prove capacity, technical competence in every specialist discipline, independent review, legal compliance or operational readiness. Capacity is tracked under W1-EV-009; qualified advice and independent assurance remain under W1-EV-007 and the relevant evidence records. No product acceptance or gate is passed by D-077.
