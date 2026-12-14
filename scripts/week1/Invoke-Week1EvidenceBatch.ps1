@@ -3,7 +3,10 @@ param(
     [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path,
     [string]$OutputPath = 'artifacts/week1-evidence',
     [switch]$InitializeOnly,
-    [switch]$SkipSyntheticTests
+    [switch]$SkipSyntheticTests,
+    [switch]$CreateReleaseDraft,
+    [switch]$PromoteRelease,
+    [string]$ReleaseId
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -11,7 +14,8 @@ $script:RepositoryRoot = [System.IO.Path]::GetFullPath($RepositoryRoot)
 $RepositoryRoot = $script:RepositoryRoot
 $script:SourceRepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $script:TemplateDir = Join-Path $script:SourceRepositoryRoot 'docs/engineering/evidence-templates/week1'
-$script:RunnerVersion = '1.2.0'
+$script:RunnerVersion = '1.3.0'
+. (Join-Path $PSScriptRoot 'Week1EvidenceRelease.ps1')
 $script:Root = Join-Path $script:RepositoryRoot $OutputPath
 $script:InputDir = Join-Path $script:Root 'input'
 $script:ReportDir = Join-Path $script:Root 'reports'
@@ -372,6 +376,10 @@ function Export-ReportCsv([string]$Name,[object[]]$Rows) {
 }
 
 try {
+ if($CreateReleaseDraft -and $PromoteRelease){throw 'Choose either CreateReleaseDraft or PromoteRelease, not both.'}
+ if(($CreateReleaseDraft -or $PromoteRelease) -and $InitializeOnly){throw 'Release operations cannot be combined with InitializeOnly.'}
+ if(($CreateReleaseDraft -or $PromoteRelease) -and $SkipSyntheticTests){throw 'Release operations require the full synthetic regression run.'}
+ if(($CreateReleaseDraft -or $PromoteRelease) -and [string]::IsNullOrWhiteSpace($ReleaseId)){throw 'ReleaseId is required for release operations.'}
  if(-not(Test-Path -LiteralPath $RepositoryRoot)){throw "Repository root not found: $RepositoryRoot"}
  Write-Log "Repository root: $RepositoryRoot"
  Initialize-Workspace
@@ -468,6 +476,8 @@ try {
  $script:LogLines | Set-Content -LiteralPath (Join-Path $script:Root 'run.log') -Encoding UTF8
  if($harnessFail -gt 0){throw 'One or more synthetic governance harness tests failed.'}
  if(-not $SkipSyntheticTests -and $harness.Count -ne 11){throw ('Expected 11 synthetic governance checks; found '+$harness.Count)}
+ if($CreateReleaseDraft){New-Week1EvidenceReleaseDraft -WorkspaceRoot $script:Root -RepositoryRoot $script:RepositoryRoot -ReleaseId $ReleaseId -RunnerVersion $script:RunnerVersion}
+ if($PromoteRelease){Publish-Week1EvidenceRelease -WorkspaceRoot $script:Root -RepositoryRoot $script:RepositoryRoot -ReleaseId $ReleaseId}
 }
 catch {
  Write-Log $_.Exception.Message 'ERROR'

@@ -52,7 +52,7 @@ jobs:
           if ($manifest.HarnessPass -ne 11) { throw 'Synthetic governance harness did not pass all eleven checks' }
           if ($manifest.OwnerValidationRegressionPass -ne 3) { throw 'Owner confirmation regression cases did not all pass' }
           if ($manifest.GateStatus -notlike 'NOT PASSED*') { throw 'Runner must fail closed and keep G1 not passed' }
-          if ($manifest.RunnerVersion -ne '1.2.0') { throw 'Unexpected evidence runner version' }
+          if ($manifest.RunnerVersion -ne '1.3.0') { throw 'Unexpected evidence runner version' }
           if ($manifest.SourceCommitSha.Length -ne 40 -or $manifest.SourceCommitSha -notmatch '^[0-9a-f]+') { throw 'Manifest must record the checked-out source commit SHA' }
           if (@($manifest.Inputs).Count -lt 8) { throw 'Manifest must hash all canonical input CSV files' }
           if (@($manifest.OutputHashes).Count -lt 8) { throw 'Manifest must hash generated reports and synthetic outputs' }
@@ -64,3 +64,62 @@ jobs:
             if ([System.IO.Path]::IsPathRooted($output) -or $output -match '(^|/)\.\.(?:/|$)') { throw 'Manifest output paths must be workspace-relative' }
           }
           Write-Host ("Parsed {0} scenarios; {1} harness checks passed ({2} owner-validation regressions); {3} evidence gaps; {4} input and {5} output hashes." -f $manifest.AcceptanceScenarios,$manifest.HarnessPass,$manifest.OwnerValidationRegressionPass,$manifest.EvidenceGaps,@($manifest.Inputs).Count,@($manifest.OutputHashes).Count)
+          $tamperId = 'W1-20261214-CI001'
+          & 'scripts/week1/Invoke-Week1EvidenceBatch.ps1' -RepositoryRoot $fixture -CreateReleaseDraft -ReleaseId $tamperId
+          $tamperStage = Join-Path $fixture "artifacts/week1-evidence/release-staging/$tamperId"
+          $tamperApprovalPath = Join-Path $tamperStage 'approval.json'
+          $tamperApproval = Get-Content -LiteralPath $tamperApprovalPath -Raw | ConvertFrom-Json
+          if ($tamperApproval.Decision -ne 'NOT APPROVED') { throw 'Release draft must start unapproved' }
+          $unapprovedBlocked = $false
+          try {
+            & 'scripts/week1/Invoke-Week1EvidenceBatch.ps1' -RepositoryRoot $fixture -PromoteRelease -ReleaseId $tamperId
+          } catch {
+            if ($_.Exception.Message -like '*Approval decision must be APPROVED FOR VERSION CONTROL*') { $unapprovedBlocked = $true } else { throw }
+          }
+          if (-not $unapprovedBlocked) { throw 'Unapproved release promotion was not blocked' }
+          Add-Content -LiteralPath (Join-Path $tamperStage 'input/owners.csv') -Value 'TAMPERED,CONTENT'
+          $tamperApproval.Decision = 'APPROVED FOR VERSION CONTROL'
+          $tamperApproval.Reviewer = 'Synthetic CI reviewer'
+          $tamperApproval.ApprovalReference = 'SYNTHETIC-CI-ONLY'
+          $tamperApproval.ApprovalDate = '2026-12-14'
+          $tamperApproval.SensitivityReview = 'PASSED'
+          $tamperApproval.SecretsReview = 'PASSED'
+          $tamperApproval.ScopeReview = 'PASSED'
+          $tamperApproval | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $tamperApprovalPath -Encoding UTF8
+          $tamperBlocked = $false
+          try {
+            & 'scripts/week1/Invoke-Week1EvidenceBatch.ps1' -RepositoryRoot $fixture -PromoteRelease -ReleaseId $tamperId
+          } catch {
+            if ($_.Exception.Message -like '*Staged release content hash mismatch*') { $tamperBlocked = $true } else { throw }
+          }
+          if (-not $tamperBlocked) { throw 'Tampered staged content was not rejected' }
+
+          $releaseId = 'W1-20261214-CI002'
+          & 'scripts/week1/Invoke-Week1EvidenceBatch.ps1' -RepositoryRoot $fixture -CreateReleaseDraft -ReleaseId $releaseId
+          $stage = Join-Path $fixture "artifacts/week1-evidence/release-staging/$releaseId"
+          $approvalPath = Join-Path $stage 'approval.json'
+          $approval = Get-Content -LiteralPath $approvalPath -Raw | ConvertFrom-Json
+          $approval.Decision = 'APPROVED FOR VERSION CONTROL'
+          $approval.Reviewer = 'Synthetic CI reviewer'
+          $approval.ApprovalReference = 'SYNTHETIC-CI-ONLY'
+          $approval.ApprovalDate = '2026-12-14'
+          $approval.SensitivityReview = 'PASSED'
+          $approval.SecretsReview = 'PASSED'
+          $approval.ScopeReview = 'PASSED'
+          $approval | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $approvalPath -Encoding UTF8
+          & 'scripts/week1/Invoke-Week1EvidenceBatch.ps1' -RepositoryRoot $fixture -PromoteRelease -ReleaseId $releaseId
+          $release = Join-Path $fixture "evidence/releases/week1/$releaseId"
+          if (-not (Test-Path -LiteralPath (Join-Path $release 'release-manifest.json'))) { throw 'Approved release manifest was not created' }
+          $releaseManifest = Get-Content -LiteralPath (Join-Path $release 'release-manifest.json') -Raw | ConvertFrom-Json
+          if ($releaseManifest.Status -ne 'APPROVED FOR VERSION CONTROL') { throw 'Release manifest status is incorrect' }
+          if (@($releaseManifest.PackageFiles).Count -ne 17) { throw 'Release package file inventory is incomplete' }
+          if (Test-Path -LiteralPath (Join-Path $release 'run.log')) { throw 'Local run.log must not be included in a release' }
+          if (Test-Path -LiteralPath (Join-Path $release 'draft-manifest.json')) { throw 'Draft manifest must not be included in a promoted release' }
+          $repeatBlocked = $false
+          try {
+            & 'scripts/week1/Invoke-Week1EvidenceBatch.ps1' -RepositoryRoot $fixture -PromoteRelease -ReleaseId $releaseId
+          } catch {
+            if ($_.Exception.Message -like '*already exists and is immutable*') { $repeatBlocked = $true } else { throw }
+          }
+          if (-not $repeatBlocked) { throw 'Existing release destination was not protected from overwrite' }
+          Write-Host 'Evidence release regression checks passed: unapproved, tampered and overwrite attempts blocked; synthetic approved release staged in disposable fixture.'

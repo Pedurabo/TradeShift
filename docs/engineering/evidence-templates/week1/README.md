@@ -11,7 +11,7 @@ These eight CSV files are the canonical, version-controlled **header-only templa
 - Use ISO 8601 dates (`YYYY-MM-DD`) where a date is required. Preserve source dates and distinguish estimates from quotations.
 - Use the runner's existing status and gate rules. A blank field, `Unknown`, or missing evidence is not a pass.
 - Do not put secrets, credentials, unrestricted personal data, or unnecessary sensitive commercial information in these CSVs.
-- Keep local execution logs, temporary backups, and mutable generated reports out of this template directory.
+- Keep local execution logs, temporary backups, and mutable generated reports out of this template directory. Evidence release drafts remain in the ignored local workspace until separately reviewed and explicitly promoted.
 - Changes to a schema require a reviewed pull request, runner compatibility checks, and an explicit migration plan. Do not silently rename or reorder columns in existing evidence.
 
 ## Canonical schemas
