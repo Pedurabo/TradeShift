@@ -314,13 +314,16 @@ function Get-OwnerConfirmationIssues($Owner) {
  if((Get-Field $Owner 'Role') -eq 'Founder / sole project authority') {
   if((Get-Field $Owner 'Name') -notmatch '(?i)Founder'){$issues.Add('Name')}
   if([string]::IsNullOrWhiteSpace((Get-Field $Owner 'Authority'))){$issues.Add('Authority')}
-  if((Get-Field $Owner 'Status') -notmatch '^(?i:Confirmed|Active)
+  if((Get-Field $Owner 'Status') -notmatch '^(?i:Confirmed|Active)$'){$issues.Add('AppointmentStatus')}
+  if([string]::IsNullOrWhiteSpace((Get-Field $Owner 'EvidenceRef'))){$issues.Add('EvidenceRef')}
+  return $issues.ToArray()
+ }
  $name=Get-Field $Owner 'Name'
  if([string]::IsNullOrWhiteSpace($name) -or $name -match '(?i)^\s*(TBD|TO BE DETERMINED)(\b|$)'){$issues.Add('Name')}
  $authority=Get-Field $Owner 'Authority'
  if([string]::IsNullOrWhiteSpace($authority) -or $authority -match '(?i)^\s*(TBD|TO BE DETERMINED)(\b|$)'){$issues.Add('Authority')}
  if((Get-Field $Owner 'Availability') -notmatch '^(?i:Confirmed|Available|Committed)$'){$issues.Add('Availability')}
- if((Get-Field $Owner 'ConflictCheck') -notmatch '^(?i:Completed - no conflict|Completed - conflict disclosed and managed|Not applicable - sole project authority; independent professional review remains required){$issues.Add('ConflictCheck')}
+ if((Get-Field $Owner 'ConflictCheck') -notmatch '^(?i:Completed - no conflict|Completed - conflict disclosed and managed)$'){$issues.Add('ConflictCheck')}
  if([string]::IsNullOrWhiteSpace((Get-Field $Owner 'EvidenceRef'))){$issues.Add('EvidenceRef')}
  $dueDate=[datetime]::MinValue
  $dueDateText=Get-Field $Owner 'DueDate'
