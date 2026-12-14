@@ -86,3 +86,20 @@ Repository CI executes the runner in a disposable fixture directory containing c
 8. Submit the evidence package for explicit product-owner accept/defer/rework. Do not advance phases or declare G1 passed merely because the script completed.
 
 No provider account, contract, expenditure, paid provisioning, category opening, supplier approval, customer commitment, production deployment or public launch is authorised by this automation.
+
+
+## Owner confirmation validation correction — 14 December 2026
+
+The runner now distinguishes an appointment from complete confirmation evidence. An owner is fully confirmed only when all of the following are present and valid:
+
+- A real named person (not TBD).
+- A non-placeholder authority boundary.
+- Availability recorded as Confirmed, Available or Committed.
+- A completed conflict-check outcome: `Completed - no conflict` or `Completed - conflict disclosed and managed`.
+- A non-empty evidence reference supporting the appointment/confirmation.
+- A valid due date.
+- Appointment status of Confirmed or Active.
+
+A named person with appointment status Confirmed/Active remains counted as appointed even if one or more confirmation fields are incomplete. The evidence-gap register lists the missing fields and reports that appointment as incomplete rather than treating it as fully confirmed. Existing CSVs are preserved; a missing ConflictCheck column is treated as missing evidence, not as a pass.
+
+The synthetic harness now includes three regression cases: named owner with unconfirmed availability, missing conflict check, and missing evidence reference. Repository CI requires all 11 harness checks and all three owner-validation regressions to pass. These remain automation tests, not product acceptance evidence.
