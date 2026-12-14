@@ -1,6 +1,18 @@
-# Mutable local Week 1 evidence workspace.
-# Contains operational inputs, generated reports, execution logs, manifests,
-# synthetic outputs and temporary backups. Do not commit this workspace wholesale.
-# Canonical schemas live under docs/engineering/evidence-templates/week1/.
-# Approved immutable evidence releases, when authorised, live under /evidence.
-/artifacts/week1-evidence/
+# Java / Maven
+backend/target/
+
+# Browser
+web/node_modules/
+web/build/
+web/.react-router/
+web/.vite/
+
+# Android
+android/.gradle/
+android/local.properties
+android/**/build/
+
+# Local proof environment
+.env
+.env.*
+!.env.example

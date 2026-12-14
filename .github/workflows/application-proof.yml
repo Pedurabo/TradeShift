@@ -1,0 +1,98 @@
+name: Application proof CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: application-proof
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend build and authorisation tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify Java and Maven
+        run: |
+          java -version
+          mvn -version
+      - name: Build and test API
+        run: mvn -B -f backend/pom.xml verify
+
+  browser:
+    name: Browser typecheck, tests and SSR build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify Node and npm
+        run: |
+          node --version
+          npm --version
+      - name: Install browser dependencies
+        working-directory: web
+        run: npm install --no-audit --no-fund
+      - name: Typecheck browser
+        working-directory: web
+        run: npm run typecheck
+      - name: Test protected API forwarding
+        working-directory: web
+        run: npm test
+      - name: Build browser SSR application
+        working-directory: web
+        run: npm run build
+
+  android:
+    name: Android Compose build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify Android SDK and Java
+        run: |
+          java -version
+          test -n "$ANDROID_HOME" || { echo "ANDROID_HOME is not configured on this runner"; exit 1; }
+          find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)"
+          test -n "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
+      - name: Download and verify Gradle 9.1.0
+        run: |
+          set -euo pipefail
+          VERSION=9.1.0
+          curl -fsSL "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip" -o "$RUNNER_TEMP/gradle.zip"
+          curl -fsSL "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip.sha256" -o "$RUNNER_TEMP/gradle.sha256"
+          EXPECTED="$(awk '{print $1}' "$RUNNER_TEMP/gradle.sha256")"
+          echo "$EXPECTED  $RUNNER_TEMP/gradle.zip" | sha256sum --check -
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+      - name: Assemble Android proof
+        run: "$RUNNER_TEMP/gradle-9.1.0/bin/gradle" --no-daemon -p android assembleDebug testDebugUnitTest
