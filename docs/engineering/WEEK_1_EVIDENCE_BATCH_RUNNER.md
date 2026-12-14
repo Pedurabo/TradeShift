@@ -2,7 +2,7 @@
 
 **Entry point:** scripts/week1/Invoke-Week1EvidenceBatch.ps1  
 **Method:** Approved dependency-aware batch workflow; deterministic automation; version-controlled inputs; synthetic regression checks; human approval remains authoritative.  
-**Status:** Automation implementation proposed in PR; not a Week 1 completion claim.
+**Status:** Merged into main through PR #67; exact-head and post-merge Repository CI passed on 14 December 2026. Automation availability is not a Week 1 completion claim.
 
 ## Purpose
 
@@ -72,7 +72,7 @@ The runner defaults to artifacts/week1-evidence/. Generated inputs and reports a
 
 ## CI integration
 
-Repository CI executes the runner in a disposable fixture directory containing copies of the six acceptance specifications. It verifies that scenarios are parsed, all eight synthetic harness checks pass and the generated manifest keeps the gate closed. The fixture run is a regression test of the automation, not product acceptance evidence.
+Repository CI executes the runner in a disposable fixture directory containing copies of the six acceptance specifications. On the merged run it parsed 165 scenarios, passed all eight synthetic harness checks, generated 92 evidence-gap rows from blank fixture inputs and kept the gate closed. The 92 gaps are expected blank-fixture results, not a count of failed real-world activities. The fixture run is a regression test of the automation, not product acceptance evidence.
 
 ## Safe operating sequence
 
