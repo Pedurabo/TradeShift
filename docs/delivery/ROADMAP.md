@@ -198,3 +198,17 @@ If behind schedule, protect security, supplier verification, RFQ privacy, quote 
 - Month end: formal gate review; incomplete criteria remain open.
 
 Each weekly package records planned tasks, owner, status, dependencies, acceptance criteria, evidence links, blockers and decision requests. A week is not complete merely because its dates have elapsed.
+
+
+## 14 December 2026 — adviser identifier reconciliation closed
+
+The adviser identifier reconciliation is closed as a completed **documentary data-quality task only**. The local closure package was generated and reloaded successfully; its closure record, organisational-research classification, report and integrity manifest were verified. The six source/derived input files used for the closure were unchanged.
+
+- KPMG Uganda is mapped to sourcing-register candidate ADV-004. The original official-source record carried ADV-003; correction COR-ADV-001 is documented in the derived consolidated view. The original official-source CSV remains unchanged.
+- PwC Uganda remains ADV-003 and has no official-source finding in this batch.
+- SGS Uganda Limited is mapped to ADV-011.
+- Bureau Veritas Uganda is mapped to ADV-012.
+- The three official-source findings are **organisational research only**. They do not establish individual adviser qualification, vetting, conflict clearance, availability, suitability or appointment.
+- No adviser was contacted or appointed; no procurement, spending, GitHub deployment or production change was authorised by this activity.
+
+This closes only the identifier-reconciliation documentary task. W1-EV-001 remains open because ownership/availability/authority confirmation evidence is outstanding. Week 1 and Month 1 remain in progress; Week 1 is not accepted and G1 is not passed. The existing Week 1 exit criteria and six G1 criteria remain unchanged.
