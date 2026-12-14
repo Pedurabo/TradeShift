@@ -2,7 +2,7 @@
 
 **Entry point:** scripts/week1/Invoke-Week1EvidenceBatch.ps1  
 **Method:** Approved dependency-aware batch workflow; deterministic automation; version-controlled inputs; synthetic regression checks; human approval remains authoritative.  
-**Status:** Merged into main through PR #67; exact-head and post-merge Repository CI passed on 14 December 2026. Automation availability is not a Week 1 completion claim.
+**Status:** Runner 1.3.0 merged into main through PR #73; exact-head and post-merge Repository CI passed on 14 December 2026. Automation availability is not a Week 1 completion claim.
 
 ## Purpose
 
@@ -82,7 +82,7 @@ The manifest records runner version, the source checkout commit SHA, workspace-r
 
 ## CI integration
 
-Repository CI executes the runner in a disposable fixture directory containing copies of the six acceptance specifications. On the merged run it parsed 165 scenarios, passed all eleven synthetic harness checks, generated 92 evidence-gap rows from blank fixture inputs and kept the gate closed. The 92 gaps are expected blank-fixture results, not a count of failed real-world activities. The fixture run is a regression test of the automation, not product acceptance evidence.
+Repository CI executes the runner in a disposable fixture directory containing copies of the six acceptance specifications. On the merged run it parsed 165 scenarios, passed all eleven synthetic harness checks, generated 92 evidence-gap rows from blank fixture inputs and kept the gate closed. The 92 gaps are expected blank-fixture results, not a count of failed real-world activities. The fixture run is a regression test of the automation, not product acceptance evidence. CI also tests the controlled release lifecycle using synthetic-only approval metadata: unapproved promotion is blocked, staged tampering is rejected, a synthetic approved package is promoted, and repeat promotion to an existing release ID is blocked. No real project evidence release is produced by CI.
 
 ## Safe operating sequence
 
@@ -115,7 +115,7 @@ A named person with appointment status Confirmed/Active remains counted as appoi
 The synthetic harness now includes three regression cases: named owner with unconfirmed availability, missing conflict check, and missing evidence reference. Repository CI requires all 11 harness checks and all three owner-validation regressions to pass. These remain automation tests, not product acceptance evidence.
 
 
-## Canonical template and provenance behaviour — runner 1.2.0
+## Canonical template and provenance behaviour — introduced in runner 1.2.0; retained in 1.3.0
 
 - All eight CSV schemas are loaded from the version-controlled canonical template directory; the runner no longer maintains independent fallback header definitions.
 - Seed rows are projected into canonical column order before export. In particular, `owners.csv` now places `ConflictCheck` last, matching the approved schema.
@@ -132,3 +132,8 @@ The opt-in release workflow creates a local draft under `artifacts/week1-evidenc
 Promotion requires a completed `approval.json` with a named reviewer, traceable approval reference, ISO date, explicit `APPROVED FOR VERSION CONTROL` decision, and passed sensitivity, secrets and scope reviews. The promoter verifies the staged file set and SHA-256 hashes, refuses an existing release ID, and writes the package under `evidence/releases/week1/<ReleaseId>/` using a temporary publishing directory. It does not run `git add`, commit, push or create a PR. The promoted folder must still be reviewed and versioned through the normal pull-request workflow.
 
 The release mechanism is a packaging and integrity control, not a declaration that Week 1 or G1 passed. CI tests it only with disposable synthetic fixtures and synthetic approval metadata; CI does not create a real project evidence release.
+
+
+## Current release implementation
+
+Runner version 1.3.0 includes the controlled two-stage release workflow described in [WEEK_1_EVIDENCE_RELEASES.md](WEEK_1_EVIDENCE_RELEASES.md). No real evidence release has been created. The final release folder must be submitted through a separate PR after a real human review; the runner never stages or commits it automatically.

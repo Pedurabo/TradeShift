@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 14 December 2026 — PR #67 merged; consolidated PowerShell Week 1 evidence runner and CI regression test are active. Week 1 decision register reconciled through D-075. Week 1 and Month 1 remain in progress; G1 is not passed. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
+**Last reviewed:** 14 December 2026 — evidence repository hygiene and release-engineering Batch 4/5 completed through PRs #70–#73; runner 1.3.0, canonical templates, narrow workspace ignore policy, portable provenance manifest and controlled evidence-release workflow are merged. Exact-head and post-merge Repository CI passed. Week 1 decision register remains reconciled through D-075; Week 1 and Month 1 remain in progress; G1 is not passed. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
 
 ## Governance rules
 
@@ -29,6 +29,31 @@
 - **Maintain traceability:** Keep drafted, awaiting approval, approved, merged, CI-verified and blocked states distinct. Capture evidence and owners for all remaining prerequisites.
 
 **Existing automation baseline:** .github/workflows/repository-ci.yml runs validator unit tests and validates tracked Markdown links, workflow security and secret hygiene. Extend this only when new automated checks have clear requirements and tests.
+
+## Evidence repository hygiene and release engineering — Batch 4/5
+
+**Status:** Batch 4 inspection and Batch 5 implementation are complete. The local evidence workspace remains preserved; no real evidence release has been created, approved or committed. Week 1 and G1 remain open and not passed.
+
+| Work package | Status | Repository evidence |
+|---|---|---|
+| Batch 4 — classify and preserve 19 existing evidence files | Complete — inspection only | Source/backup SHA-256 comparison: 19 matched, 0 mismatches; no evidence files or Git settings changed. Classification and dispositions recorded in the 14 Dec 2026 engineering handover. |
+| B5-A — canonical CSV templates and schema guidance | Merged; CI passed | [PR #70](https://github.com/Pedurabo/TradeShift/pull/70); merge SHA `e6114097cd74ca7c9892cb6e94c990a052a86493`. Eight header-only templates, schema README and CI schema tests. |
+| B5-B — scoped local-workspace ignore policy | Merged; CI passed | [PR #71](https://github.com/Pedurabo/TradeShift/pull/71); merge SHA `4cf9c67fb45959ffad988a2995f50f9bf382e28f`. Root `.gitignore` ignores only `/artifacts/week1-evidence/`. |
+| B5-C — canonical-template runner integration and portable provenance | Merged; PR and post-merge CI passed | [PR #72](https://github.com/Pedurabo/TradeShift/pull/72); merge SHA `88d6dfb5e2e8c7bd2559de7d74765b41a5c8a126`. Runner 1.2.0 loads canonical schemas, preserves existing inputs, records source commit, relative paths and SHA-256 hashes. |
+| B5-D — controlled evidence-release staging and promotion | Merged; PR and post-merge CI passed | [PR #73](https://github.com/Pedurabo/TradeShift/pull/73); merge SHA `ad589cdb3a6da43e83ae3cedc021f2ec18b42492`. Runner 1.3.0 stages a local unapproved draft, requires human approval/review metadata, validates hashes and refuses overwrite. |
+| B5-E — regression and CI coverage | Complete | Exact-head and post-merge Repository CI verify canonical schemas, portable manifest hashes, unapproved/tampered release rejection, synthetic promotion and no-overwrite behaviour. CI uses disposable synthetic fixtures only. |
+| B5-F — PR, merge and verification | Complete | PRs #70–#73 merged through reviewed PR workflow; merge SHAs recorded above. This tracker update closes the package record. |
+
+**Evidence-handling boundaries**
+
+- The 19 local files remain in the preserved local workspace and backup; no real input or generated evidence was uploaded or committed by these PRs.
+- Do not commit the mutable workspace wholesale. Canonical templates are version-controlled; selected approved evidence releases are a separate, explicit process.
+- Release promotion creates a candidate folder under `evidence/releases/week1/<ReleaseId>/`; it does not stage or commit files. A separate PR and human review remain mandatory.
+- SHA-256 hashes establish integrity fingerprints only. They do not establish evidence truth, completeness, legal validity, approval or product acceptance.
+- Synthetic harness checks and synthetic CI release approvals are not product acceptance evidence or real human approvals.
+- No Week 1 exit criterion or G1 criterion is marked complete by this engineering work.
+
+See [Week 1 evidence batch runner](../engineering/WEEK_1_EVIDENCE_BATCH_RUNNER.md) and [controlled evidence release process](../engineering/WEEK_1_EVIDENCE_RELEASES.md).
 
 ## Current project state
 
@@ -831,3 +856,13 @@ The Week 1 evidence runner's owner-completion predicate was too permissive: it t
 The correction separates appointment from confirmation completeness. It validates name, authority, availability, conflict check, evidence reference, due date and appointment status. A named Product Owner whose appointment is recorded remains **appointed**, but is reported as **confirmation evidence incomplete** until every requirement is met. The owner register is not silently rewritten or downgraded.
 
 Three synthetic regression cases cover unconfirmed availability, missing conflict check and missing evidence reference. CI now requires 11 total harness checks, including all three owner-validation cases. The corrected gap report is authoritative only after the exact-head CI and post-merge CI pass and the local evidence package is regenerated from the user's preserved CSV inputs. Week 1 remains in progress; G1 remains not passed.
+
+
+### 14 December 2026 — Evidence repository hygiene and release engineering completed
+- Batch 4 classified the 19 preserved local evidence files and confirmed 19/19 SHA-256 matches against the separate preservation backup. The activity remained inspection-only.
+- B5-A merged eight canonical header-only Week 1 input templates and schema tests (PR #70).
+- B5-B merged the narrow root ignore rule for the mutable local evidence workspace only (PR #71).
+- B5-C merged runner 1.2.0 canonical-template loading and portable source/path/hash provenance (PR #72).
+- B5-D merged runner 1.3.0 controlled release staging/promotion with explicit approval metadata, hash verification, tamper rejection and no-overwrite controls (PR #73).
+- Exact-head and post-merge Repository CI passed for the implementation PRs. The CI release workflow used disposable synthetic fixtures only.
+- No real evidence release was created; no local evidence files were changed, uploaded or committed. Week 1 and G1 remain open and not passed.
