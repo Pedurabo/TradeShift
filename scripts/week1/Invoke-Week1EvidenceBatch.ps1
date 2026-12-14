@@ -246,7 +246,7 @@ try {
 
     $lines=New-Object System.Collections.Generic.List[string]
     $lines.Add('# Week 1 evidence package');$lines.Add('')
-    $lines.Add(('Generated: {0}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss K'))
+    $lines.Add(('Generated: {0}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss K')))
     $lines.Add('**Week 1: IN PROGRESS — NOT ACCEPTED. Month 1/G1: NOT PASSED.**');$lines.Add('')
     $lines.Add(('- Named owners confirmed: {0}/{1}.' -f @($owners | Where-Object {(Val $_ 'Status') -match '^(Confirmed|Active)$' -and (Val $_ 'Name') -notmatch '^(TBD|)$'}).Count,$owners.Count))
     $lines.Add(('- Risks open: {0}/{1}.' -f @($risks | Where-Object {(Val $_ 'Status') -notmatch '^(Closed|Accepted)$'}).Count,$risks.Count))
