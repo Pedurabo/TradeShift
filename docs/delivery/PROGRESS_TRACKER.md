@@ -84,6 +84,14 @@ Carryovers remain active: 20 NOT COVERED requirements stay P1; 79 PARTIAL remain
 
 Next evidence: detailed action/object/field/attachment permission matrix; complete data inventory and flow map; named functional owners; qualified privacy/legal review; assessed threat register; audit event design; and controlled synthetic negative-test execution. No product test is marked passed by this design draft.
 
+## Active work package — Detailed permissions and data inventory
+
+**Status: Draft artefacts prepared; specialist/product review and field-level completion pending.** The current engineering branch adds:
+- `docs/architecture/ACTION_OBJECT_PERMISSION_MATRIX.md` — role/action/object matrix across all ten roles, with allow/scoped/deny semantics, state/participant conditions and journey test traceability.
+- `docs/architecture/INITIAL_DATA_INVENTORY.md` — 33 initial data categories mapped to the five D-070 classes, owner/subject, access scope and lifecycle dependencies.
+
+These are engineering drafts, not new permission grants, final data inventory, lawful-basis decisions, retention schedules, cross-border approvals or implementation authority. The matrix must be challenged by security and operations. The inventory must be expanded to actual fields, attachments, processors, recipients, locations and lifecycle metadata, then reviewed by qualified privacy/legal advisers.
+
 ## Active workstream — Application foundation
 **Status:** Active. Repository-bootstrap CI is integrated into `main` through PR #1. PR #3 established the weekly roadmap and PR #4 hardened the bounded repository validator. Full application CI/CD remains incomplete; component checks will be added as approved application scaffolds are delivered.
 
