@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "ug.co.tradeshift.androidproof"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "ug.co.tradeshift.androidproof"
@@ -29,7 +29,7 @@ android {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
+    val composeBom = platform("androidx.compose:compose-bom:2026.06.00")
     implementation(composeBom)
     androidTestImplementation(composeBom)
 
