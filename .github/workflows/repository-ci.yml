@@ -212,15 +212,31 @@ jobs:
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)"
           test -n "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses >/dev/null
-          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
+          "$SDKMANAGER" "platforms;android-37" "platforms;android-36" "build-tools;36.0.0" "emulator" "system-images;android-36;google_apis;x86_64"
       - name: Download and verify Gradle 9.1.0
         run: |
           set -euo pipefail
-          VERSION=9.1.0
+          VERSION=9.6.0
           curl -fsSL "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip" -o "$RUNNER_TEMP/gradle.zip"
           curl -fsSL "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip.sha256" -o "$RUNNER_TEMP/gradle.sha256"
           EXPECTED="$(awk '{print $1}' "$RUNNER_TEMP/gradle.sha256")"
           echo "$EXPECTED  $RUNNER_TEMP/gradle.zip" | sha256sum --check -
           unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
-      - name: Assemble Android proof
-        run: $RUNNER_TEMP/gradle-9.1.0/bin/gradle --no-daemon -p android assembleDebug testDebugUnitTest
+      - name: Start Android API 36 emulator
+        run: |
+          set -euo pipefail
+          AVDMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name avdmanager -type f | head -1)"
+          echo "no" | "$AVDMANAGER" create avd -n tradeshift-ci -k "system-images;android-36;google_apis;x86_64" --device pixel_2
+          "$ANDROID_HOME/emulator/emulator" -avd tradeshift-ci -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -wipe-data > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          adb wait-for-device
+          for attempt in $(seq 1 90); do
+            BOOTED="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"
+            if [ "$BOOTED" = "1" ]; then break; fi
+            sleep 5
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+      - name: Assemble and run Android Compose tests
+        run: $RUNNER_TEMP/gradle-9.6.0/bin/gradle --no-daemon -p android assembleDebug testDebugUnitTest connectedDebugAndroidTest
