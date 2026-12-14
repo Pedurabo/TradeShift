@@ -115,3 +115,33 @@ Approved 14 December 2026. Apply a legal-readiness and external-commitment contr
 ## W1-OD-027 approval record — D-075
 
 Approved 14 December 2026. Apply the company, brand, commercial, privacy/security, tax and trade legal-readiness framework described above. Obtain qualified written advice and evidence for the specific jurisdiction, entity, category, corridor and activity. Maintain an auditable legal-risk register and require scoped legal-readiness sign-off before external representation, public launch, customer/supplier commitments or pilot operation. This is not a legal opinion or compliance determination and does not authorise incorporation, appointments, brand permission, final terms, spending, launch, pilot or external commitments.
+
+
+# W1-OD-027 — Company, brand, legal and cross-border trade readiness
+
+**Decision:** D-075 — approved by the product owner, 14 December 2026.  
+**Status:** Readiness assessment and release-control framework only. No legal clearance or external commitment is approved.
+
+## Company and governance
+Obtain qualified Ugandan legal and company-secretarial advice on legal form, ownership, beneficial ownership, director and secretary eligibility, registration and statutory obligations. Verify actual company and governance records. The proposed three-director/one-company-secretary structure is a planning assumption, not evidence of incorporation or appointment.
+
+## Brand and intellectual property
+Obtain written guidance and any required permission from the global Tradeshift brand owner before representing the regional concept as an authorised affiliate, branch or official entity. Review trademark, logo, software, content and other IP ownership and licensing.
+
+## Customer, supplier and service terms
+Obtain qualified review of platform terms, customer/supplier responsibilities, liability boundaries, disclaimers, supplier-review wording, quotation and purchase-order semantics, service terms, dispute/cancellation handling and IP treatment. Ensure product records and public wording do not imply guarantees, payment completion or legal conclusions they cannot establish.
+
+## Privacy and security
+Obtain specialist review of personal-data processing, cross-border transfers, recording and consent, retention/deletion, incident response and provider arrangements. Align the review with D-056–D-058 and D-070. Technical safeguards are not themselves proof of legal compliance.
+
+## Tax and trade
+Obtain qualified tax advice on registration, invoicing, applicable taxes and reporting. Assess import/export obligations, restricted goods, sanctions and export-control exposure for the actual pilot categories and corridors. Legal review must be specific to the relevant activity and jurisdiction.
+
+## Legal-risk register and release gates
+For each open issue record question, jurisdiction, qualified adviser, evidence/source and date, risk, required action, accountable owner, target date, status and activity blocked pending resolution. Unresolved questions are not compliance conclusions. Record scoped sign-off and supporting evidence before releasing corresponding activity. No public representation as an authorised Tradeshift entity before brand permission and entity status are verified. No customer/supplier commitment or pilot operation before relevant company, terms, privacy, tax and category/corridor issues are cleared by qualified advisers. Sign-off applies only to its stated entity, jurisdiction, activity, category, corridor and evidence version; material changes require reassessment.
+
+## Required evidence
+Written legal/company-secretarial advice; actual company and ownership records if incorporated; written global brand permission where required; reviewed customer/supplier/service terms; privacy, data-transfer and security review; tax advice and category/corridor trade review; legal-risk register and scoped readiness sign-off.
+
+## Boundaries
+D-075 approves assessment and release controls only. It does not incorporate a company, appoint directors/secretary, grant brand permission, approve final terms, establish legal compliance, authorise expenditure, public launch, pilot operation or external commercial commitments. Product-owner approval does not replace qualified legal, tax, privacy, security or trade advice.
