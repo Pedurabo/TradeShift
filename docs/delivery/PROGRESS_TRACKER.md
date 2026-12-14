@@ -951,3 +951,14 @@ The three official-source findings establish only organisation-level presence/pr
 - Product Owner approval of the Week 1 exit review: PENDING.
 
 The closure package is a local ignored workspace artefact and is not represented as committed evidence. This repository entry records the verified disposition and local evidence location; it does not promote the local package into a released evidence set. No application implementation, product acceptance test, owner appointment, GitHub deployment or production change resulted from this task.
+
+
+## W1 acceptance — founder authority and accountability correction (14 December 2026)
+
+**W1-EV-001: Complete — project accountability model recorded.** D-077 records the founder as the sole project decision authority and interim accountable owner across project work unless a delegation is explicitly recorded. Eleven separately appointed people are not a prerequisite and no unappointed operational staff or external advisers are represented as appointed. The canonical runner seed now contains one founder authority record; the runner treats this record according to the D-077 evidence reference and does not require fictional availability, conflict-check or due-date fields for the founder's project authority. Existing populated workspaces remain preserved and are not silently migrated.
+
+**Still open:** operational delivery capacity and workload (W1-EV-009); qualified legal, privacy, tax, trade, security and other independent advice where required (W1-EV-007 and related evidence); risk and backlog evidence; six-journey product acceptance execution. The founder's authority does not establish professional qualification, independent assurance or delivery capacity.
+
+**Acceptance boundary:** W1-EV-001 closes only the project-accountability model. It does not close all Week 1 work, execute any of the 165 product scenarios, approve a pilot, or pass G1. The 11 synthetic governance harness checks remain automation checks only.
+
+Implementation is on proof branch `proof/month1-cross-platform-vertical-slice`, tracked by [PR #81](https://github.com/Pedurabo/TradeShift/pull/81). Exact-head CI for the latest founder-authority correction is queued/pending; do not treat it as verified until the workflow completes successfully.
