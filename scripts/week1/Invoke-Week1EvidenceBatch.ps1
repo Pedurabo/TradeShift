@@ -120,7 +120,7 @@ function Initialize-Workspace {
    Availability='Founder authority confirmed; delivery capacity assessed separately under W1-EV-009'
    Status='Confirmed'
    ConflictCheck='Not applicable - sole project authority; independent professional review remains required where applicable'
-   EvidenceRef='D-076'
+   EvidenceRef='D-077'
    DueDate=''
    Notes='One accountable authority, not eleven assumed appointments. Functional work may be founder-led or explicitly delegated later. Specialist advisers are engagement dependencies, not project decision authorities.'
   }
@@ -151,7 +151,7 @@ function Initialize-Workspace {
  Seed-Csv (Join-Path $script:InputDir 'evidence-register.csv') $evidence @('Id','Stream','Description','Required','Source','SourceDate','Confidence','Reviewer','Owner','Status','Decision','DueDate','Notes')
 
  $backlog=@(
-  [pscustomobject]@{Id='W1-EV-001';Priority='P0';Journey='Cross-cutting';Work='Record founder-held project authority and map interim functional accountability; track specialist advice separately';DependsOn='';OwnerRole='Founder / sole project authority';Acceptance='Founder authority and scope recorded; no unappointed functional roles or specialist advisers represented as appointed; capacity and professional assurance tracked separately';Status='Complete';EvidenceRef='D-076'},
+  [pscustomobject]@{Id='W1-EV-001';Priority='P0';Journey='Cross-cutting';Work='Record founder-held project authority and map interim functional accountability; track specialist advice separately';DependsOn='';OwnerRole='Founder / sole project authority';Acceptance='Founder authority and scope recorded; no unappointed functional roles or specialist advisers represented as appointed; capacity and professional assurance tracked separately';Status='Complete';EvidenceRef='D-077'},
   [pscustomobject]@{Id='W1-EV-002';Priority='P0';Journey='All six';Work='Approve six-journey execution backlog and dependency graph';DependsOn='W1-EV-001';OwnerRole='Founder / sole project authority';Acceptance='Prioritised owner-assigned backlog and acceptance criteria';Status='Not started';EvidenceRef=''},
   [pscustomobject]@{Id='W1-EV-003';Priority='P0';Journey='Cross-cutting';Work='Consolidate risks, dependencies and mitigation ownership';DependsOn='W1-EV-001';OwnerRole='Delivery lead';Acceptance='Risk owner, severity, mitigation, due date and evidence';Status='Not started';EvidenceRef=''},
   [pscustomobject]@{Id='W1-EV-004';Priority='P0';Journey='J-01/J-03';Work='Conduct Uganda buyer demand discovery';DependsOn='W1-EV-001';OwnerRole='Market research lead';Acceptance='Dated consented research and demand evidence';Status='Not started';EvidenceRef=''},
