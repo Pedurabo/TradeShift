@@ -68,6 +68,16 @@ class WeekOneEvidenceTemplateTests(unittest.TestCase):
                 self.assertEqual(len(rows[0]), len(set(rows[0])))
                 self.assertTrue(all(column.strip() for column in rows[0]))
 
+    def test_founder_authority_model_is_canonical_and_no_staff_appointments_are_seeded(self):
+        runner = (ROOT / "scripts" / "week1" / "Invoke-Week1EvidenceBatch.ps1").read_text(encoding="utf-8")
+        decisions = (ROOT / "docs" / "DECISIONS.md").read_text(encoding="utf-8")
+        self.assertIn("Founder / sole project authority", runner)
+        self.assertIn("EvidenceRef='D-077'", runner)
+        self.assertIn("Status='Complete';EvidenceRef='D-077'", runner)
+        self.assertIn("D-077 — Founder-held project authority", decisions)
+        self.assertNotIn("Name='TBD';", runner)
+        self.assertNotIn("TBD - qualified", runner)
+
     def test_schema_documentation_exists(self):
         readme = TEMPLATE_DIR / "README.md"
         self.assertTrue(readme.is_file())
