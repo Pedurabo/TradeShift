@@ -822,3 +822,12 @@ The product-owner decision register has been reconciled across W1-OD-001–027 a
 - Run locally using the instructions in [WEEK_1_EVIDENCE_BATCH_RUNNER.md](../engineering/WEEK_1_EVIDENCE_BATCH_RUNNER.md). Generated evidence workspace files are local artefacts; preserve and review them before sharing or committing.
 - The runner does not invent owner names, market results, quotations, provider approvals or legal advice. It does not authorise category opening, provider selection, spending, provisioning, external commitments or deployment.
 - **Week 1 remains in progress; G1 remains not passed.**
+
+
+## 14 December 2026 — owner confirmation validation defect correction
+
+The Week 1 evidence runner's owner-completion predicate was too permissive: it treated a named person with appointment status Confirmed/Active as fully confirmed without checking availability, conflict-check outcome, evidence reference or due date. This could understate the evidence-gap count.
+
+The correction separates appointment from confirmation completeness. It validates name, authority, availability, conflict check, evidence reference, due date and appointment status. A named Product Owner whose appointment is recorded remains **appointed**, but is reported as **confirmation evidence incomplete** until every requirement is met. The owner register is not silently rewritten or downgraded.
+
+Three synthetic regression cases cover unconfirmed availability, missing conflict check and missing evidence reference. CI now requires 11 total harness checks, including all three owner-validation cases. The corrected gap report is authoritative only after the exact-head CI and post-merge CI pass and the local evidence package is regenerated from the user's preserved CSV inputs. Week 1 remains in progress; G1 remains not passed.

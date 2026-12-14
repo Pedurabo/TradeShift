@@ -59,7 +59,8 @@ function Initialize-Workspace {
   [pscustomobject]@{Role='Finance and tax reviewer';Journey='Cross-cutting';Name='TBD - qualified reviewer';Accountability='Cost model, cash flow, tax, FX and commercial assumptions';Authority='Finance/tax review';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='Separate estimates from quotations.'},
   [pscustomobject]@{Role='Market research lead';Journey='J-01 to J-05';Name='TBD';Accountability='Buyer/supplier interviews, demand and category evidence';Authority='Research recommendation';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='Record consent, date, sample and method.'}
  )
- Seed-Csv (Join-Path $script:InputDir 'owners.csv') $owners @('Role','Journey','Name','Accountability','Authority','Availability','Status','EvidenceRef','DueDate','Notes')
+ $owners | ForEach-Object { $_ | Add-Member -NotePropertyName ConflictCheck -NotePropertyValue 'Unconfirmed' }
+ Seed-Csv (Join-Path $script:InputDir 'owners.csv') $owners @('Role','Journey','Name','Accountability','Authority','Availability','Status','ConflictCheck','EvidenceRef','DueDate','Notes')
 
  $evidence=@(
   [pscustomobject]@{Id='EV-MKT-001';Stream='Market';Description='Ugandan buyer discovery';Required='Dated consented interviews, segment, need, frequency, alternatives and confidence';Source='';SourceDate='';Confidence='';Reviewer='';Owner='';Status='Not started';Decision='D-051/D-052/D-072';DueDate='';Notes='No demand inferred from strategy.'},
@@ -191,6 +192,20 @@ function Invoke-SyntheticHarness {
  Add-HarnessResult 'HARNESS-007' 'Unknown provider mandatory gates fail closed' (-not $eligible) 'Unknown gates do not produce an eligible provider.'
  $source='';$verified=-not [string]::IsNullOrWhiteSpace($source)
  Add-HarnessResult 'HARNESS-008' 'Evidence without source cannot be verified' (-not $verified) 'Blank source remains unverified.'
+
+ $validOwner=[pscustomobject]@{Role='Synthetic owner';Name='Synthetic Named Owner';Authority='Synthetic delegated review only';Availability='Confirmed';Status='Confirmed';ConflictCheck='Completed - no conflict';EvidenceRef='SYNTHETIC-OWNER-EVIDENCE-001';DueDate='2026-12-20'}
+ $availabilityCase=$validOwner | Select-Object *
+ $availabilityCase.Availability='Unconfirmed'
+ $availabilityIssues=@(Get-OwnerConfirmationIssues $availabilityCase)
+ Add-HarnessResult 'HARNESS-009' 'Named appointed Product Owner remains appointed with incomplete confirmation evidence' (($availabilityCase.Name -eq 'Synthetic Named Owner') -and ($availabilityCase.Status -eq 'Confirmed') -and ($availabilityIssues -contains 'Availability') -and ((Get-OwnerGapStatus $availabilityCase $availabilityIssues) -eq 'Appointed; confirmation evidence incomplete')) 'Appointment status is preserved while incomplete confirmation evidence remains a gap.'
+ $conflictCase=$validOwner | Select-Object *
+ $conflictCase.ConflictCheck=''
+ $conflictIssues=@(Get-OwnerConfirmationIssues $conflictCase)
+ Add-HarnessResult 'HARNESS-010' 'Named owner with missing conflict check remains incomplete' ($conflictIssues -contains 'ConflictCheck') 'Missing conflict-check outcome is detected.'
+ $evidenceCase=$validOwner | Select-Object *
+ $evidenceCase.EvidenceRef=''
+ $evidenceIssues=@(Get-OwnerConfirmationIssues $evidenceCase)
+ Add-HarnessResult 'HARNESS-011' 'Named owner with missing evidence reference remains incomplete' ($evidenceIssues -contains 'EvidenceRef') 'Missing appointment/confirmation evidence reference is detected.'
  return $results.ToArray()
 }
 
@@ -229,11 +244,38 @@ function Get-DependencyRows($Backlog) {
  return $rows.ToArray()
 }
 
+function Get-OwnerConfirmationIssues($Owner) {
+ $issues=New-Object System.Collections.Generic.List[string]
+ $name=Get-Field $Owner 'Name'
+ if([string]::IsNullOrWhiteSpace($name) -or $name -match '(?i)^\s*(TBD|TO BE DETERMINED)(\b|$)'){$issues.Add('Name')}
+ $authority=Get-Field $Owner 'Authority'
+ if([string]::IsNullOrWhiteSpace($authority) -or $authority -match '(?i)^\s*(TBD|TO BE DETERMINED)(\b|$)'){$issues.Add('Authority')}
+ if((Get-Field $Owner 'Availability') -notmatch '^(?i:Confirmed|Available|Committed)$'){$issues.Add('Availability')}
+ if((Get-Field $Owner 'ConflictCheck') -notmatch '^(?i:Completed - no conflict|Completed - conflict disclosed and managed)$'){$issues.Add('ConflictCheck')}
+ if([string]::IsNullOrWhiteSpace((Get-Field $Owner 'EvidenceRef'))){$issues.Add('EvidenceRef')}
+ $dueDate=[datetime]::MinValue
+ $dueDateText=Get-Field $Owner 'DueDate'
+ if([string]::IsNullOrWhiteSpace($dueDateText) -or -not [datetime]::TryParse($dueDateText,[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::AssumeLocal,[ref]$dueDate)){$issues.Add('DueDate')}
+ if((Get-Field $Owner 'Status') -notmatch '^(?i:Confirmed|Active)$'){$issues.Add('AppointmentStatus')}
+ return $issues.ToArray()
+}
+
+function Get-OwnerGapStatus($Owner,[string[]]$Issues) {
+ $name=Get-Field $Owner 'Name'
+ $named= -not [string]::IsNullOrWhiteSpace($name) -and $name -notmatch '(?i)^\s*(TBD|TO BE DETERMINED)(\b|$)'
+ $appointed=$named -and (Get-Field $Owner 'Status') -match '^(?i:Confirmed|Active)$'
+ if($appointed -and $Issues.Count -gt 0){return 'Appointed; confirmation evidence incomplete'}
+ if($Issues.Count -eq 0){return 'Fully confirmed'}
+ return 'Unconfirmed; appointment/confirmation incomplete'
+}
+
 function Get-EvidenceGaps($Owners,$Evidence,$Providers,$Legal,$Market,$Budget,$Risks) {
  $gaps=New-Object System.Collections.Generic.List[object]
  foreach($o in $Owners) {
-  if((Get-Field $o 'Status') -notmatch '^(Confirmed|Active)$' -or (Get-Field $o 'Name') -match '^(TBD|)$') {
-   $gaps.Add([pscustomobject]@{Type='Owner';Item=(Get-Field $o 'Role');Status='Unconfirmed';Required='Named person, authority, availability, conflict check and due date'})
+  $ownerIssues=@(Get-OwnerConfirmationIssues $o)
+  if($ownerIssues.Count -gt 0) {
+   $ownerStatus=Get-OwnerGapStatus $o $ownerIssues
+   $gaps.Add([pscustomobject]@{Type='Owner';Item=(Get-Field $o 'Role');Status=$ownerStatus;Required=('Complete: '+($ownerIssues -join ', '));MissingFields=($ownerIssues -join ';')})
   }
  }
  foreach($e in $Evidence) {
@@ -294,7 +336,9 @@ try {
  $dependencyPath=Export-ReportCsv 'dependency-register.csv' $dependencies
  $gapPath=Export-ReportCsv 'evidence-gap-register.csv' $gaps
 
- $confirmedOwners=@($owners | Where-Object {(Get-Field $_ 'Status') -match '^(Confirmed|Active)$' -and (Get-Field $_ 'Name') -notmatch '^(TBD|)$'}).Count
+ $appointedOwners=@($owners | Where-Object {(Get-Field $_ 'Status') -match '^(?i:Confirmed|Active)$' -and (Get-Field $_ 'Name') -notmatch '(?i)^\s*(TBD|TO BE DETERMINED)(\b|$)'}).Count
+ $confirmedOwners=@($owners | Where-Object {@(Get-OwnerConfirmationIssues $_).Count -eq 0}).Count
+ $ownerConfirmationGaps=$owners.Count-$confirmedOwners
  $openRisks=@($risks | Where-Object {(Get-Field $_ 'Status') -notmatch '^(Closed|Accepted)$'}).Count
  $harnessPass=@($harness | Where-Object {$_.Result -eq 'PASS'}).Count
  $harnessFail=@($harness | Where-Object {$_.Result -eq 'FAIL'}).Count
@@ -302,7 +346,9 @@ try {
  $lines.Add('# Week 1 evidence package');$lines.Add('')
  $lines.Add(('Generated: {0}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss K')))
  $lines.Add('**Week 1: IN PROGRESS — NOT ACCEPTED. Month 1/G1: NOT PASSED.**');$lines.Add('')
- $lines.Add(('- Named owners confirmed: {0}/{1}.' -f $confirmedOwners,$owners.Count))
+ $lines.Add(('- Owners appointed (named with appointment status): {0}/{1}.' -f $appointedOwners,$owners.Count))
+ $lines.Add(('- Owners fully confirmed (all required evidence complete): {0}/{1}.' -f $confirmedOwners,$owners.Count))
+ $lines.Add(('- Owner confirmation gaps: {0}.' -f $ownerConfirmationGaps))
  $lines.Add(('- Open risks: {0}/{1}.' -f $openRisks,$risks.Count))
  $lines.Add(('- J01-J06 scenarios mapped: {0}.' -f $trace.Count))
  $lines.Add(('- Synthetic governance harness: {0} passed, {1} failed.' -f $harnessPass,$harnessFail))
@@ -317,7 +363,7 @@ try {
  $lines.Add('| Architecture/security design approved | Not demonstrated | Domain design, identity/tenancy/RBAC, data flows and threat model |')
  $lines.Add('| No critical unlawful/unsafe pilot issue | Not demonstrated | Evidence-backed disposition and qualified specialist review |')
  $lines.Add('');$lines.Add('## Manual completion');$lines.Add('')
- $lines.Add('1. Confirm real people, authority, availability and conflicts in input/owners.csv.')
+ $lines.Add('1. Confirm real people, authority, availability, conflict-check outcome, evidence reference and due date in input/owners.csv. Use ConflictCheck values: Completed - no conflict; or Completed - conflict disclosed and managed. Keep supporting detail in Notes and cite the evidence in EvidenceRef.')
  $lines.Add('2. Record actual consented buyer/supplier research in input/market-research.csv.')
  $lines.Add('3. Enter sourced quotations or labelled estimates in input/budget-lines.csv.')
  $lines.Add('4. Complete provider mandatory gates in input/provider-assessments.csv; Unknown/Fail blocks selection.')
@@ -330,14 +376,15 @@ try {
  $lines.Add('- No legal, tax, privacy, security or regulatory compliance determination is made.')
  $lines.Add('- Synthetic fixtures contain no real personal, supplier, buyer or commercial data.')
  $lines.Add('- Existing input CSVs are preserved on reruns. Review generated files before sharing or committing.')
+ $lines.Add('- Owner confirmation is complete only when name, authority, confirmed availability, recorded conflict-check outcome, evidence reference and valid due date are present, and appointment status is Confirmed/Active. Appointment and complete confirmation evidence are reported separately.')
  $lines.Add('');$lines.Add('**Result: Week 1 not accepted; G1 not passed.**')
  $reportPath=Join-Path $script:ReportDir 'WEEK_1_EVIDENCE_PACKAGE.md'
  [System.IO.File]::WriteAllText($reportPath,($lines -join [Environment]::NewLine),[System.Text.Encoding]::UTF8)
  $manifest=[pscustomobject]@{
-  GeneratedAt=(Get-Date).ToString('o');RunnerVersion='1.0.0';OwnerRows=$owners.Count;ConfirmedOwners=$confirmedOwners
+  GeneratedAt=(Get-Date).ToString('o');RunnerVersion='1.1.0';OwnerRows=$owners.Count;AppointedOwners=$appointedOwners;ConfirmedOwners=$confirmedOwners;OwnerConfirmationGaps=$ownerConfirmationGaps
   EvidenceRows=$evidence.Count;BacklogRows=$backlog.Count;RiskRows=$risks.Count;OpenRisks=$openRisks
   MarketRows=$market.Count;BudgetRows=$budget.Count;ProviderRows=$providers.Count;LegalRows=$legal.Count
-  AcceptanceScenarios=$trace.Count;HarnessPass=$harnessPass;HarnessFail=$harnessFail;EvidenceGaps=$gaps.Count
+  AcceptanceScenarios=$trace.Count;HarnessPass=$harnessPass;HarnessFail=$harnessFail;OwnerValidationRegressionPass=@($harness | Where-Object {$_.TestId -in @('HARNESS-009','HARNESS-010','HARNESS-011') -and $_.Result -eq 'PASS'}).Count;EvidenceGaps=$gaps.Count
   GateStatus='NOT PASSED - evidence and product-owner acceptance required'
   Outputs=@($tracePath,$backlogPath,$riskPath,$dependencyPath,$gapPath,$reportPath)
  }
@@ -346,6 +393,7 @@ try {
  Write-Log 'Synthetic harness is not product acceptance evidence. Week 1 remains open; G1 is NOT PASSED.'
  $script:LogLines | Set-Content -LiteralPath (Join-Path $script:Root 'run.log') -Encoding UTF8
  if($harnessFail -gt 0){throw 'One or more synthetic governance harness tests failed.'}
+ if(-not $SkipSyntheticTests -and $harness.Count -ne 11){throw ('Expected 11 synthetic governance checks; found '+$harness.Count)}
 }
 catch {
  Write-Log $_.Exception.Message 'ERROR'
