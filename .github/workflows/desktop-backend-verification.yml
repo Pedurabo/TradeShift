@@ -1,0 +1,55 @@
+name: Desktop and Backend Verification
+
+on:
+  push:
+    branches:
+      - proof/month1-cross-platform-vertical-slice
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-backend-verification-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  desktop-web:
+    name: Desktop web tests, typecheck, and production build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout proof branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run desktop tests
+        run: npm test
+      - name: Typecheck desktop
+        run: npm run typecheck
+      - name: Build desktop production bundle
+        run: npm run build
+
+  backend:
+    name: Kotlin backend tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout proof branch
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run backend test suite
+        working-directory: backend
+        run: mvn --batch-mode --no-transfer-progress test
