@@ -4,9 +4,9 @@ These eight CSV files are the canonical, version-controlled **header-only templa
 
 ## Operating rules
 
-- Copy a template into the local `artifacts/week1-evidence/input/` workspace when initializing a new workspace.
+- The runner reads these schemas directly when initializing a new local `artifacts/week1-evidence/input/` workspace.
 - Never copy a blank template over an existing populated input file.
-- The runner's preservation behaviour is intentional: existing inputs must remain untouched during initialization and reruns.
+- The runner preserves existing inputs byte-for-byte during initialization and reruns; template updates do not migrate existing evidence.
 - Record actual evidence only when it exists and can be traced to its source.
 - Use ISO 8601 dates (`YYYY-MM-DD`) where a date is required. Preserve source dates and distinguish estimates from quotations.
 - Use the runner's existing status and gate rules. A blank field, `Unknown`, or missing evidence is not a pass.
@@ -84,11 +84,9 @@ The following column names and order are authoritative for new templates.
 - `QualifiedAdviser`, `Qualification`, `EngagementScope`: identify the appropriately qualified adviser and scope.
 - `WrittenAdviceRef`, `AdviceDate`, `Applicability`, `OpenIssue`, `RiskRating`, `Owner`, `Status`, `Notes`: preserve the written advice reference, limits, unresolved issues and follow-up.
 
-## Known runner compatibility item
+## Runner schema alignment
 
-The current runner's empty-workspace fallback header for `owners.csv` places `ConflictCheck` before `EvidenceRef`, while its populated owner records and the preserved local input place `ConflictCheck` last. The field set is the same, and the runner reads fields by name, but the ordering is inconsistent.
-
-This canonical template follows the populated record order and preserved local input. The runner's fallback header must be aligned to this canonical order in a later, separately reviewed runner-refactoring batch. Existing owner evidence must not be rewritten to resolve this discrepancy.
+Runner version 1.2.0 reads these canonical templates directly and projects generated seed rows into their declared column order. The `owners.csv` seed now places `ConflictCheck` last, matching this schema. Existing local owner evidence is not rewritten or reordered; any migration of previously populated evidence requires a separate reviewed operation.
 
 ## Scope and evidence status
 
