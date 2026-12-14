@@ -223,4 +223,4 @@ jobs:
           echo "$EXPECTED  $RUNNER_TEMP/gradle.zip" | sha256sum --check -
           unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
       - name: Assemble Android proof
-        run: "$RUNNER_TEMP/gradle-9.1.0/bin/gradle" --no-daemon -p android assembleDebug testDebugUnitTest
+        run: $RUNNER_TEMP/gradle-9.1.0/bin/gradle --no-daemon -p android assembleDebug testDebugUnitTest
