@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 14 December 2026 — original five-batch Week 1 workstream complete; Batch 4/5 repository hygiene and release engineering merged through PRs #70–#73; supplementary Batch 6 preservation/integration verification passed (19/19 SHA-256 matches; clean `main` at `7dc5ffc747e2f6fc4c05b11e8a773ef434b5a09c`). Week 1 and Month 1 remain in progress; G1 is not passed. Batch 7 is withdrawn and is not part of the approved plan. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
+**Last reviewed:** 14 December 2026 — W1-RB-02 founder-accepted with explicit carryovers and recorded in [acceptance record](W1-RB-02-FOUNDER-ACCEPTANCE.md); PR #77 merged to main (merge SHA `63beb04e435003c9c2cec581f8c90dbcc0fdc64c`, exact-head Repository CI passed, run `49292854599`). Original five-batch Week 1 workstream complete; Batch 4/5 repository hygiene and release engineering merged through PRs #70–#73; supplementary Batch 6 preservation/integration verification passed (19/19 SHA-256 matches; clean `main` at `7dc5ffc747e2f6fc4c05b11e8a773ef434b5a09c`). Week 1 and Month 1 remain in progress; G1 is not passed. Batch 7 is withdrawn and is not part of the approved plan. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
 
 ## Governance rules
 
@@ -65,12 +65,24 @@ See [Week 1 evidence batch runner](../engineering/WEEK_1_EVIDENCE_BATCH_RUNNER.m
 ## Current project state
 
 - **Overall:** Application development is active. Repository-bootstrap CI is merged into main through PR #1; full application CI/CD remains incomplete and will expand alongside the Android, browser and backend foundations.
-- **Current stage:** Week 1 governance and product-decision review is in progress; Month 1 foundation work is in progress. G1 remains pending and is not passed.
+- **Current stage:** W1-RB-02 six-journey specification/review milestone is founder-accepted with explicit carryovers (PR #77 merged). Week 1 exit evidence remains in progress; Month 1 foundation work is in progress. G1 remains pending and is not passed.
 - **Development workflow:** Android Studio primary IDE; Kotlin and Jetpack Compose for the Android direction; PowerShell for local scripts and execution.
 - **Architecture decisions still open:** backend framework, persistence/data-access approach and hosting. The six-month release includes Android and the browser-based public, buyer, supplier, staff and admin experiences required by the roadmap (Decision D-029).
 - **Superseded direction:** Do not implement the earlier Next.js/React/TypeScript/Prisma proposal by default.
-- **Milestones completed:** None.
+- **Milestones completed:** W1-RB-02 — six-journey specification and review, accepted by founder with explicit carryovers on 14 Dec 2026; acceptance record merged in PR #77. This does not close Week 1 or pass G1.
 - **Current gate:** G0/G1 not passed. Week 1 policy decisions are recorded, but Week 1 exit evidence and G1 evidence pack remain incomplete.
+
+## W1-RB-02 — founder acceptance
+
+**Status: Accepted with explicit carryovers.** The founder accepted the six-journey specification and review milestone on 14 December 2026. The acceptance record is merged through [PR #77](https://github.com/Pedurabo/TradeShift/pull/77), merge SHA `63beb04e435003c9c2cec581f8c90dbcc0fdc64c`. Exact-head Repository CI passed (run `49292854599`).
+
+Carryovers remain active: 20 NOT COVERED requirements stay P1; 79 PARTIAL remain partial; 64 COVERED entries remain assessments rather than product execution evidence; 59 additional scenarios remain proposals until incorporated and reviewed; all 165 existing acceptance scenarios remain NOT EXECUTED absent actual run evidence. This acceptance closes W1-RB-02 only. It does not complete Week 1, implement the application, or pass G1.
+
+## Active workstream — Security, data and tenancy design
+
+**Status: Draft baseline prepared; review and evidence pending.** `docs/architecture/SECURITY_DATA_TENANCY_BASELINE.md` consolidates the logical identity/membership model, owner/participant/staff access rules, five approved data classes, initial threat register and acceptance-test execution waves. It is technology-neutral and does not select the backend, browser framework, database, hosting or identity provider. It does not establish retention periods, cross-border transfer approval, named owners or implementation authority.
+
+Next evidence: detailed action/object/field/attachment permission matrix; complete data inventory and flow map; named functional owners; qualified privacy/legal review; assessed threat register; audit event design; and controlled synthetic negative-test execution. No product test is marked passed by this design draft.
 
 ## Active workstream — Application foundation
 **Status:** Active. Repository-bootstrap CI is integrated into `main` through PR #1. PR #3 established the weekly roadmap and PR #4 hardened the bounded repository validator. Full application CI/CD remains incomplete; component checks will be added as approved application scaffolds are delivered.
