@@ -86,7 +86,7 @@ The following column names and order are authoritative for new templates.
 
 ## Runner schema alignment
 
-Runner version 1.2.0 reads these canonical templates directly and projects generated seed rows into their declared column order. The `owners.csv` seed now places `ConflictCheck` last, matching this schema. Existing local owner evidence is not rewritten or reordered; any migration of previously populated evidence requires a separate reviewed operation.
+Runner version 1.2.0 reads these canonical templates directly and projects generated seed rows into their declared column order. The `owners.csv` seed now places `ConflictCheck` last, matching this schema. Existing owner evidence must not be rewritten or reordered; any migration of previously populated evidence requires a separate reviewed operation.
 
 ## Scope and evidence status
 
