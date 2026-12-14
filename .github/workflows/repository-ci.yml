@@ -230,15 +230,33 @@ jobs:
           "$ANDROID_HOME/emulator/emulator" -avd tradeshift-ci -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -wipe-data > "$RUNNER_TEMP/emulator.log" 2>&1 &
           ADB="$ANDROID_HOME/platform-tools/adb"
           test -x "$ADB"
-          "$ADB" wait-for-device
+          if ! timeout 180 "$ADB" wait-for-device; then
+            cat "$RUNNER_TEMP/emulator.log"
+            exit 1
+          fi
           for attempt in $(seq 1 90); do
             BOOTED="$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"
             if [ "$BOOTED" = "1" ]; then break; fi
             sleep 5
           done
-          test "$("$ADB" shell getprop sys.boot_completed | tr -d '\r')" = "1"
+          if [ "$("$ADB" shell getprop sys.boot_completed | tr -d '\r')" != "1" ]; then
+            cat "$RUNNER_TEMP/emulator.log"
+            "$ADB" logcat -d -t 300 || true
+            exit 1
+          fi
           "$ADB" shell settings put global window_animation_scale 0
           "$ADB" shell settings put global transition_animation_scale 0
           "$ADB" shell settings put global animator_duration_scale 0
       - name: Assemble and run Android Compose tests
         run: $RUNNER_TEMP/gradle-9.6.0/bin/gradle --no-daemon -p android assembleDebug testDebugUnitTest connectedDebugAndroidTest
+      - name: Upload Android unit and emulator test reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: android-proof-test-results
+          path: |
+            android/app/build/reports/tests/
+            android/app/build/outputs/androidTest-results/
+            android/app/build/outputs/logs/
+          if-no-files-found: warn
+          retention-days: 14
