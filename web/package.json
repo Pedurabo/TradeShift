@@ -1,0 +1,30 @@
+{
+  "name": "tradeshift-browser-proof",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.19.0" },
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "start": "react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc --noEmit",
+    "test": "tsx --test app/lib/api.server.test.ts"
+  },
+  "dependencies": {
+    "@react-router/node": "7.18.0",
+    "@react-router/serve": "7.18.0",
+    "isbot": "5.1.31",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-router": "7.18.0"
+  },
+  "devDependencies": {
+    "@react-router/dev": "7.18.0",
+    "@types/node": "22.19.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.0"
+  }
+}
