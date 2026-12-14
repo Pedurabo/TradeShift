@@ -123,3 +123,104 @@ jobs:
           }
           if (-not $repeatBlocked) { throw 'Existing release destination was not protected from overwrite' }
           Write-Host 'Evidence release regression checks passed: unapproved, tampered and overwrite attempts blocked; synthetic approved release staged in disposable fixture.'
+
+
+  backend-proof:
+    name: Backend build and PostgreSQL authorisation tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:18.7
+        env:
+          POSTGRES_DB: tradeshift_proof
+          POSTGRES_USER: proof
+          POSTGRES_PASSWORD: proof-only-local
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U proof -d tradeshift_proof"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/tradeshift_proof
+      SPRING_DATASOURCE_USERNAME: proof
+      SPRING_DATASOURCE_PASSWORD: proof-only-local
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: https://issuer.invalid/
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://localhost:9999/.well-known/jwks.json
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify Java and Maven
+        run: |
+          java -version
+          mvn -version
+      - name: Build and test API against PostgreSQL 18.7
+        run: mvn -B -f backend/pom.xml verify
+
+  browser-proof:
+    name: Browser typecheck, tests and SSR build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify Node and npm
+        run: |
+          node --version
+          npm --version
+      - name: Install browser dependencies
+        working-directory: web
+        run: npm install --no-audit --no-fund
+      - name: Typecheck browser
+        working-directory: web
+        run: npm run typecheck
+      - name: Test protected API forwarding
+        working-directory: web
+        run: npm test
+      - name: Build browser SSR application
+        working-directory: web
+        run: npm run build
+
+  android-proof:
+    name: Android Compose build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify Android SDK and Java
+        run: |
+          java -version
+          test -n "$ANDROID_HOME" || { echo "ANDROID_HOME is not configured on this runner"; exit 1; }
+          find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)"
+          test -n "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
+      - name: Download and verify Gradle 9.1.0
+        run: |
+          set -euo pipefail
+          VERSION=9.1.0
+          curl -fsSL "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip" -o "$RUNNER_TEMP/gradle.zip"
+          curl -fsSL "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip.sha256" -o "$RUNNER_TEMP/gradle.sha256"
+          EXPECTED="$(awk '{print $1}' "$RUNNER_TEMP/gradle.sha256")"
+          echo "$EXPECTED  $RUNNER_TEMP/gradle.zip" | sha256sum --check -
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+      - name: Assemble Android proof
+        run: "$RUNNER_TEMP/gradle-9.1.0/bin/gradle" --no-daemon -p android assembleDebug testDebugUnitTest
