@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 14 December 2026 — evidence repository hygiene and release-engineering Batch 4/5 completed through PRs #70–#73; runner 1.3.0, canonical templates, narrow workspace ignore policy, portable provenance manifest and controlled evidence-release workflow are merged. Exact-head and post-merge Repository CI passed. Week 1 decision register remains reconciled through D-075; Week 1 and Month 1 remain in progress; G1 is not passed. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
+**Last reviewed:** 14 December 2026 — original five-batch Week 1 workstream complete; Batch 4/5 repository hygiene and release engineering merged through PRs #70–#73; supplementary Batch 6 preservation/integration verification passed (19/19 SHA-256 matches; clean `main` at `7dc5ffc747e2f6fc4c05b11e8a773ef434b5a09c`). Week 1 and Month 1 remain in progress; G1 is not passed. Batch 7 is withdrawn and is not part of the approved plan. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
 
 ## Governance rules
 
@@ -13,6 +13,13 @@
 4. A task is complete only when its acceptance evidence is recorded. A milestone or gate is complete only when every exit criterion is evidenced.
 5. Never mark a milestone complete because work has merely been planned, files created, or code written.
 6. No paid provider provisioning, production deployment, external commitments, or regulated payment custody without explicit approval.
+
+## Original five-batch workstream — closure
+
+**Status: Complete.** The originally planned five batches are closed. Batch 4 inspection and Batch 5 implementation are detailed below with their PR/CI evidence. The local preservation and integration check called Batch 6 was supplementary verification only; it passed with 19/19 SHA-256 matches against the preservation backup, `main` at `7dc5ffc747e2f6fc4c05b11e8a773ef434b5a09c`, and a clean working tree. Its synthetic harness result (11 passed, 0 failed) validates automation only, not product behaviour or acceptance. No real evidence release was created.
+
+The subsequently proposed Batch 7 was not part of the original five-batch plan and is withdrawn. Do not create further numbered batches. Continue only against the existing Week 1 exit criteria and the approved six-month roadmap.
+
 
 
 ## Week 1 delivery acceleration — adopted workflow
@@ -85,14 +92,14 @@ See [Week 1 evidence batch runner](../engineering/WEEK_1_EVIDENCE_BATCH_RUNNER.m
 
 | Work item | Status | Required evidence |
 |---|---|---|
-| Finalise PRD, journeys, role/permission matrix, data classification and threat model | Not started | Reviewed and approved documents |
+| Finalise PRD, journeys, role/permission matrix, data classification and threat model | Partially complete — J-01–J-06 and the ten-role baseline are approved; detailed permission/approver matrix, data classification and threat model remain outstanding | Reviewed/approved PRD and journeys; detailed permission matrix, data classification, threat model and security design |
 | Confirm initial pilot destination market | Complete — D-051 | Uganda approved as sole initial destination market on 14 Dec 2026; China remains priority supplier-recruitment corridor |
 | Validate 2–3 pilot product categories | Blocked on evidence and specialist review | Buyer/supplier discovery, documented selection rationale, category-specific evidence/capacity assessment and qualified review; D-052 priorities are validation candidates only and no category is open |
 | Conduct buyer and supplier discovery; obtain anchor-participant expressions of interest | Not started | Interview notes and documented expressions of interest |
 | Re-cost budget, staffing/capacity and monthly cash flow | Not started | Costed and reviewed financial plan |
 | Assess identity, video, storage, notifications, payments, FX and hosting options | Not started | Provider comparison and due-diligence record; no provider presumed selected |
 | Review brand, marketplace, privacy, cross-border data, restricted goods, sanctions/export, import, payments and live-content legal risks | Not started | Legal risk register and professional-review actions |
-| Establish repository standards, CI, environments, coding conventions, issue templates and release evidence | Not started | Committed configuration and successful CI evidence |
+| Establish repository standards, CI, environments, coding conventions, issue templates and release evidence | Partially complete — engineering standards, repository CI, branch protection, canonical evidence templates and controlled-release tooling are merged/verified; environment/secret controls and component CI remain outstanding | Committed configuration, verified controls, approved environment/secret ownership and component CI evidence as scaffolds are approved |
 | Design organisation tenancy, RBAC, audit and core domain contracts | Not started | Reviewed architecture and security design |
 | Confirm six-month client-surface scope | Complete | Decision D-029 confirms Android plus browser experiences required by the roadmap |
 
@@ -100,13 +107,26 @@ See [Week 1 evidence batch runner](../engineering/WEEK_1_EVIDENCE_BATCH_RUNNER.m
 
 | Week | Dates | Focus | Principal deliverables | Status |
 |---|---|---|---|---|
-| 1 | 14–20 Dec 2026 | Governance, scope and journeys | Reconciled baseline, MVP scope/exclusions, user journeys, role/permission matrix, prioritised backlog | In progress — W1-OD-001–027 decisions reconciled; follow-up evidence, named operational/specialist owners, prioritised backlog and acceptance-test execution remain outstanding |
+| 1 | 14–20 Dec 2026 | Governance, scope and journeys | Reconciled baseline, MVP scope/exclusions, user journeys, role/permission matrix, prioritised backlog | In progress — original five-batch workstream complete; owner confirmations, final backlog/dependency mapping, risk ownership, evidence references, acceptance-test execution and Week 1 exit review remain outstanding |
 | 2 | 21–27 Dec 2026 | Security, data and domain architecture | Tenancy/RBAC design, data classification, threat model, domain boundaries and invariants | Planned |
 | 3 | 28 Dec–3 Jan 2027 | Technology/provider and market validation | Technology/provider comparison, pilot category rationale, buyer/supplier discovery evidence | Planned |
 | 4 | 4–10 Jan 2027 | Engineering, legal and commercial readiness | Engineering/CI update, component test matrix, legal/provider risk register, costed budget and staffing | Planned |
 | G1 close | 11–13 Jan 2027 | Formal acceptance | G1 evidence pack and product-owner gate decision | Not passed |
 
 Weekly status rule: planned work is not complete work. Update each row only when deliverables and acceptance evidence are recorded. Detailed task lists and acceptance criteria are in ROADMAP.md.
+
+### Next planned work — complete Week 1 exit evidence
+
+This is continuation of the approved Week 1 roadmap, not a new batch or a change in sequence.
+
+1. **Confirm accountable people:** resolve the 11 owner-role records with named role holders, availability, authority limits, conflict checks, evidence references and due dates. Do not infer appointments.
+2. **Close backlog and dependencies:** prioritise the 13 existing backlog items against J-01–J-06 and approved decisions; confirm accountable owner roles, acceptance criteria, dependencies and target windows.
+3. **Close risk ownership:** assign accountable owners and dated follow-ups to the 12 open risks; link mitigations and supporting evidence.
+4. **Resolve evidence provenance:** source and review the 19 evidence-register requests. The current profile has source, source date, confidence, reviewer, owner and due date blank; do not populate these fields without actual evidence. Market research, budget lines and legal reviews remain header-only. The seven provider-assessment rows still need candidate/source/reviewer and due-diligence evidence; blank is unknown, not pass.
+5. **Complete acceptance traceability:** map the 165 scenarios to decisions, roles, tenant/object, expected outcomes, controlled test data and environment; execute the applicable scenarios and record actual results, evidence and reviewer. Current status: 165 not executed; execution evidence and reviewer fields blank. Synthetic harness passes are not product acceptance.
+6. **Record Week 1 outcome:** review the exit evidence against [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md), then record the product-owner accept/defer/rework decision.
+
+Only after the Week 1 exit outcome is recorded should the team advance to **Week 2 — Security, data and domain architecture (21–27 December)** in the approved roadmap. G1 remains a separate Month 1 gate on 11–13 January 2027.
 
 ### Gate G1 — Month 1 exit
 **Status:** Not passed.
