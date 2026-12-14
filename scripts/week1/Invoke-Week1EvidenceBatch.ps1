@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 $script:Started = Get-Date
 $script:Log = New-Object System.Collections.Generic.List[string]
 $script:Root = Join-Path $RepositoryRoot $OutputPath
-$script:Input = Join-Path $script:Root 'input'
+$script:InputDir = Join-Path $script:Root 'input'
 $script:Reports = Join-Path $script:Root 'reports'
 $script:Tests = Join-Path $script:Root 'test-results'
 $script:Specs = @('J01_ACCEPTANCE_TEST_SPEC.md','J02_ACCEPTANCE_TEST_SPEC.md','J03_ACCEPTANCE_TEST_SPEC.md','J04_ACCEPTANCE_TEST_SPEC.md','J05_ACCEPTANCE_TEST_SPEC.md','J06_ACCEPTANCE_TEST_SPEC.md')
@@ -26,7 +26,7 @@ function SeedCsv([string]$Path,[object[]]$Rows,[string[]]$Headers) {
     else { ($Headers -join ',') | Set-Content -LiteralPath $Path -Encoding UTF8 }
     Log "Created template: $Path"
 }
-function ReadCsv([string]$Name) { $p=Join-Path $script:Input $Name; if(Test-Path $p){ return @(Import-Csv -LiteralPath $p) }; return @() }
+function ReadCsv([string]$Name) { $p=Join-Path $script:InputDir $Name; if(Test-Path $p){ return @(Import-Csv -LiteralPath $p) }; return @() }
 function Val($Object,[string]$Name,[string]$Default='') {
     if($null -eq $Object){return $Default}
     $prop=$Object.PSObject.Properties[$Name]
@@ -34,7 +34,7 @@ function Val($Object,[string]$Name,[string]$Default='') {
     return [string]$prop.Value
 }
 function InitializeInputs {
-    EnsureDir $script:Root; EnsureDir $script:Input; EnsureDir $script:Reports; EnsureDir $script:Tests
+    EnsureDir $script:Root; EnsureDir $script:InputDir; EnsureDir $script:Reports; EnsureDir $script:Tests
     $owners=@(
         [pscustomobject]@{Role='Product owner';Journey='Cross-cutting';Name='TBD - confirm';Accountability='Product scope, policy decisions and gate acceptance';Authority='Product-owner authority only';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='D-048; no legal/financial/operational authority inferred.'},
         [pscustomobject]@{Role='Buyer journey operations lead';Journey='J-01/J-03';Name='TBD - confirm';Accountability='Buyer discovery, buyer journey and RFQ operations';Authority='Operational recommendation';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='Confirm capacity and delegation.'},
@@ -48,7 +48,7 @@ function InitializeInputs {
         [pscustomobject]@{Role='Finance and tax reviewer';Journey='Cross-cutting';Name='TBD - qualified reviewer';Accountability='Cost model, cash flow, tax, FX and commercial assumptions';Authority='Finance/tax review';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='Separate estimates from quotations.'},
         [pscustomobject]@{Role='Market research lead';Journey='J-01 to J-05';Name='TBD - confirm';Accountability='Buyer/supplier interviews, demand and category evidence';Authority='Research recommendation';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='Record consent, date, sample and method.'}
     )
-    SeedCsv (Join-Path $script:Input 'owners.csv') $owners @('Role','Journey','Name','Accountability','Authority','Availability','Status','EvidenceRef','DueDate','Notes')
+    SeedCsv (Join-Path $script:InputDir 'owners.csv') $owners @('Role','Journey','Name','Accountability','Authority','Availability','Status','EvidenceRef','DueDate','Notes')
 
     $evidence=@(
         [pscustomobject]@{Id='EV-MKT-001';Stream='Market';Description='Ugandan buyer discovery and demand';Required='Dated consented interviews, segment, need, frequency, alternatives and confidence';Source='';SourceDate='';Confidence='';Reviewer='';Owner='';Status='Not started';Decision='D-051/D-052/D-072';DueDate='';Notes='No demand inferred from strategy.'},
@@ -71,7 +71,7 @@ function InitializeInputs {
         [pscustomobject]@{Id='EV-OPS-001';Stream='Operations';Description='Queue, moderation, support and incident coverage';Required='Named staff, rota, SOPs, escalation and exercise records';Source='';SourceDate='';Confidence='';Reviewer='';Owner='';Status='Not started';Decision='D-055/D-056/D-068/D-071';DueDate='';Notes='No SLA inferred.'},
         [pscustomobject]@{Id='EV-QA-001';Stream='Quality';Description='Non-production test environment and acceptance execution';Required='Approved environment, synthetic fixtures, logs, defects and reviewer sign-off';Source='';SourceDate='';Confidence='';Reviewer='';Owner='';Status='Not started';Decision='D-048 to D-071';DueDate='';Notes='Harness is not product acceptance.'}
     )
-    SeedCsv (Join-Path $script:Input 'evidence-register.csv') $evidence @('Id','Stream','Description','Required','Source','SourceDate','Confidence','Reviewer','Owner','Status','Decision','DueDate','Notes')
+    SeedCsv (Join-Path $script:InputDir 'evidence-register.csv') $evidence @('Id','Stream','Description','Required','Source','SourceDate','Confidence','Reviewer','Owner','Status','Decision','DueDate','Notes')
 
     $backlog=@(
         [pscustomobject]@{Id='W1-EV-001';Priority='P0';Journey='Cross-cutting';Work='Confirm named functional and specialist owners';DependsOn='';OwnerRole='Product owner';Acceptance='Name, authority, availability, conflicts and due date recorded';Status='Not started';EvidenceRef=''},
@@ -88,7 +88,7 @@ function InitializeInputs {
         [pscustomobject]@{Id='W1-EV-012';Priority='P0';Journey='All six';Work='Execute approved synthetic product acceptance tests';DependsOn='W1-EV-010;W1-EV-011';OwnerRole='Quality lead';Acceptance='Approved non-production run, logs, defects and reviewer';Status='Not started';EvidenceRef=''},
         [pscustomobject]@{Id='W1-EV-013';Priority='P0';Journey='Cross-cutting';Work='Prepare Week 1 evidence package for product-owner review';DependsOn='W1-EV-002;W1-EV-003;W1-EV-006;W1-EV-007;W1-EV-008;W1-EV-009;W1-EV-012';OwnerRole='Product owner';Acceptance='Evidence linked and explicit accept/defer/rework recorded';Status='Not started';EvidenceRef=''}
     )
-    SeedCsv (Join-Path $script:Input 'prioritized-backlog.csv') $backlog @('Id','Priority','Journey','Work','DependsOn','OwnerRole','Acceptance','Status','EvidenceRef')
+    SeedCsv (Join-Path $script:InputDir 'prioritized-backlog.csv') $backlog @('Id','Priority','Journey','Work','DependsOn','OwnerRole','Acceptance','Status','EvidenceRef')
 
     $risks=@(
         [pscustomobject]@{Id='RSK-W1-001';Category='Governance';Description='Named owners and capacity not confirmed';Likelihood='High';Impact='High';Severity='Critical';Owner='';Mitigation='Confirm accountable people, authority, conflicts and availability';Dependency='W1-EV-001';Status='Open';EvidenceRef=''},
@@ -104,15 +104,15 @@ function InitializeInputs {
         [pscustomobject]@{Id='RSK-W1-011';Category='Brand/IP';Description='Global brand/IP permission not confirmed';Likelihood='Medium';Impact='High';Severity='High';Owner='';Mitigation='Obtain written authorised brand/legal decision';Dependency='W1-EV-007';Status='Open';EvidenceRef=''},
         [pscustomobject]@{Id='RSK-W1-012';Category='Schedule';Description='Six-month scope may exceed available delivery capacity';Likelihood='High';Impact='High';Severity='Critical';Owner='';Mitigation='Reconcile critical path, skills and scenario-based scope options';Dependency='W1-EV-009';Status='Open';EvidenceRef=''}
     )
-    SeedCsv (Join-Path $script:Input 'risk-register.csv') $risks @('Id','Category','Description','Likelihood','Impact','Severity','Owner','Mitigation','Dependency','Status','EvidenceRef')
+    SeedCsv (Join-Path $script:InputDir 'risk-register.csv') $risks @('Id','Category','Description','Likelihood','Impact','Severity','Owner','Mitigation','Dependency','Status','EvidenceRef')
 
     $providerRows=@(foreach($category in @('Identity/authentication','Hosting/infrastructure','Database/data access','File storage/backup/recovery','Managed video/event moderation','Notifications/email','Payments/FX - conditional scope only')) {
         [pscustomobject]@{Category=$category;Candidate='';Source='';SourceDate='';Region='';Security='Unknown';Privacy='Unknown';LegalContract='Unknown';DataOwnership='Unknown';Resilience='Unknown';BackupRecovery='Unknown';PortabilityExit='Unknown';Support='Unknown';TCO='';Reviewer='';Confidence='';Decision='Not evaluated';Notes='D-074: unknown mandatory gates cannot pass. No account, contract, provisioning or data submission.'}
     })
-    SeedCsv (Join-Path $script:Input 'provider-assessments.csv') $providerRows @('Category','Candidate','Source','SourceDate','Region','Security','Privacy','LegalContract','DataOwnership','Resilience','BackupRecovery','PortabilityExit','Support','TCO','Reviewer','Confidence','Decision','Notes')
-    SeedCsv (Join-Path $script:Input 'market-research.csv') @() @('ResearchId','Segment','Country','Category','ParticipantType','Method','Date','ConsentRecorded','NeedObserved','CurrentAlternative','PurchaseFrequency','IndicativeVolume','SourceRef','Confidence','Researcher','Notes')
-    SeedCsv (Join-Path $script:Input 'budget-lines.csv') @() @('LineId','Scenario','Deliverable','Month','CostType','RoleOrProvider','Quantity','Unit','Rate','Currency','TaxFees','Contingency','FXAssumption','CashTiming','SourceType','SourceRef','SourceDate','Confidence','Owner','Notes')
-    SeedCsv (Join-Path $script:Input 'legal-reviews.csv') @() @('ReviewId','Jurisdiction','Topic','Question','QualifiedAdviser','Qualification','EngagementScope','WrittenAdviceRef','AdviceDate','Applicability','OpenIssue','RiskRating','Owner','Status','Notes')
+    SeedCsv (Join-Path $script:InputDir 'provider-assessments.csv') $providerRows @('Category','Candidate','Source','SourceDate','Region','Security','Privacy','LegalContract','DataOwnership','Resilience','BackupRecovery','PortabilityExit','Support','TCO','Reviewer','Confidence','Decision','Notes')
+    SeedCsv (Join-Path $script:InputDir 'market-research.csv') @() @('ResearchId','Segment','Country','Category','ParticipantType','Method','Date','ConsentRecorded','NeedObserved','CurrentAlternative','PurchaseFrequency','IndicativeVolume','SourceRef','Confidence','Researcher','Notes')
+    SeedCsv (Join-Path $script:InputDir 'budget-lines.csv') @() @('LineId','Scenario','Deliverable','Month','CostType','RoleOrProvider','Quantity','Unit','Rate','Currency','TaxFees','Contingency','FXAssumption','CashTiming','SourceType','SourceRef','SourceDate','Confidence','Owner','Notes')
+    SeedCsv (Join-Path $script:InputDir 'legal-reviews.csv') @() @('ReviewId','Jurisdiction','Topic','Question','QualifiedAdviser','Qualification','EngagementScope','WrittenAdviceRef','AdviceDate','Applicability','OpenIssue','RiskRating','Owner','Status','Notes')
     Log 'Templates initialized. Existing user evidence was preserved.'
 }
 
