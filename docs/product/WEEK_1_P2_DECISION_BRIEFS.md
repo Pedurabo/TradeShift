@@ -86,7 +86,7 @@
 |---|---|---|---|---|---|
 | W1-OD-024 | Approved — framework only | Product owner | Research/market lead; trade operations; W1-OD-004 category-risk prerequisites | 14 December 2026 | D-072; PR #60 pending merge |
 | W1-OD-025 | Approved — assessment framework only | Product owner | Finance/tax; delivery capacity; relevant specialists | 14 December 2026 | D-073 |
-| W1-OD-026 | Open | Not recorded | Not recorded | — | — |
+| W1-OD-026 | Approved — evaluation framework only | Product owner | Architecture/engineering; security; privacy/legal; finance | 14 December 2026 | D-074; PR pending |
 | W1-OD-027 | Open | Not recorded | Not recorded | — | — |
 
 **Acceptance boundary:** this document defines evidence and evaluation approaches only. It does not select pilot participants/categories, approve a budget, choose/provision providers, incorporate a company, grant brand permission, establish legal compliance or authorise external commitments.
@@ -100,3 +100,8 @@ Approved 14 December 2026. Adopt a small, deliberately varied controlled-pilot c
 ## W1-OD-025 approval record — D-073
 
 Approved 14 December 2026. Re-cost the full six-month roadmap using three scenarios. Itemise costs, quotes, assumptions, cash timing, FX, contingency and capacity by role/skill/availability; distinguish cash from unpaid labour and shadow cost. Map each cost to deliverables and dependencies. Present options for baseline retention, budget increase, phased scope or additional resources. Any scope change requires separate approval and preserves security, tenant isolation, verification, RFQ integrity and restore controls. No expenditure, budget increase, hiring, contract, provider, paid provisioning or deployment is approved.
+
+
+## W1-OD-026 — Provider evaluation and due diligence (D-074 approved)
+
+Approved 14 December 2026. Use category-specific mandatory pass/fail gates plus evidence-weighted scorecards for identity/authentication, hosting/infrastructure, database/data access, storage/backup/recovery, managed video/moderation, notifications/email and payments/FX only if in scope. Mandatory security, privacy, data-location/transfer, legal/contractual, data ownership/access, incident support, portability/exit and operational controls cannot be offset by a high weighted score. Assess functional/architecture fit, integration, interoperability, reliability, support, observability, maintainability, lock-in/exit cost and total cost including usage/overages. Compare at least two credible candidates per category where feasible; document exceptions. Record evidence sources/dates/confidence, distinguish vendor claims from verified facts, estimates and unknowns, and capture risks/conflicts. Use synthetic/non-personal data unless separately approved. Preserve provider-neutral interfaces where proportionate. Obtain qualified legal/privacy/security/finance/architecture review before any selection or commitment. Required outputs: category requirements, candidate rationale, gate results, scorecards, due-diligence register, architecture/exit analysis, cost estimates, risk register and product-owner decision. Evaluation only: no provider selection, account, terms acceptance, data submission, contract, spending, paid subscription, provisioning, production integration or deployment authorised.
