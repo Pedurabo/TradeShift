@@ -256,6 +256,7 @@ jobs:
           name: android-proof-test-results
           path: |
             android/app/build/reports/tests/
+            android/app/build/test-results/
             android/app/build/outputs/androidTest-results/
             android/app/build/outputs/logs/
           if-no-files-found: warn
