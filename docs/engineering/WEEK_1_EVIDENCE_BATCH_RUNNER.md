@@ -33,6 +33,14 @@ From the repository root:
 
 # Rebuild reports without running the synthetic harness.
 .\scripts\week1\Invoke-Week1EvidenceBatch.ps1 -SkipSyntheticTests
+
+# Create a local, unapproved release draft after a full successful run.
+.\scripts\week1\Invoke-Week1EvidenceBatch.ps1 -CreateReleaseDraft -ReleaseId 'W1-20261214-001'
+
+# After reviewing every staged file, edit approval.json in the release-staging
+# folder with the real reviewer, approval reference/date and completed reviews.
+# Promote only after that approval record is complete.
+.\scripts\week1\Invoke-Week1EvidenceBatch.ps1 -PromoteRelease -ReleaseId 'W1-20261214-001'
 ~~~
 
 The runner defaults to `artifacts/week1-evidence/`. On a new workspace it loads the eight canonical header-only schemas from `docs/engineering/evidence-templates/week1/`, then writes the runner's deterministic seed rows in canonical column order. Existing input files are preserved byte-for-byte and are never overwritten by template updates. Generated inputs and reports are local working artefacts; review and selectively release only evidence that is appropriate for the repository. Do not commit personal data, confidential supplier/buyer data, credentials or unredacted legal advice.
@@ -115,3 +123,12 @@ The synthetic harness now includes three regression cases: named owner with unco
 - Existing local inputs are preserved without rewriting, migration or header reordering. Schema changes require a separate reviewed migration.
 - The manifest records `RunnerVersion`, `SourceCommitSha`, workspace-relative `Inputs`/`Outputs`, and SHA-256 digests in `Inputs` and `OutputHashes`.
 - Logs redact the configured repository and evidence-workspace roots. Hashes establish file integrity only; they do not establish evidence truth or acceptance.
+
+
+## Controlled evidence releases
+
+The opt-in release workflow creates a local draft under `artifacts/week1-evidence/release-staging/<ReleaseId>/`. Drafts begin unapproved and are excluded from Git by the narrow workspace ignore rule. The draft contains the eight input CSVs, six generated reports, two synthetic harness outputs and the run manifest; it excludes `run.log`, temporary backups and unlisted files.
+
+Promotion requires a completed `approval.json` with a named reviewer, traceable approval reference, ISO date, explicit `APPROVED FOR VERSION CONTROL` decision, and passed sensitivity, secrets and scope reviews. The promoter verifies the staged file set and SHA-256 hashes, refuses an existing release ID, and writes the package under `evidence/releases/week1/<ReleaseId>/` using a temporary publishing directory. It does not run `git add`, commit, push or create a PR. The promoted folder must still be reviewed and versioned through the normal pull-request workflow.
+
+The release mechanism is a packaging and integrity control, not a declaration that Week 1 or G1 passed. CI tests it only with disposable synthetic fixtures and synthetic approval metadata; CI does not create a real project evidence release.
