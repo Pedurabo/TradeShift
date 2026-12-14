@@ -49,6 +49,7 @@ jobs:
           if (-not (Test-Path -LiteralPath $manifestPath)) { throw 'Evidence runner did not produce manifest.json' }
           $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
           if ($manifest.AcceptanceScenarios -lt 1) { throw 'No acceptance scenarios were parsed' }
-          if ($manifest.HarnessPass -ne 8) { throw 'Synthetic governance harness did not pass all eight checks' }
+          if ($manifest.HarnessPass -ne 11) { throw 'Synthetic governance harness did not pass all eleven checks' }
+          if ($manifest.OwnerValidationRegressionPass -ne 3) { throw 'Owner confirmation regression cases did not all pass' }
           if ($manifest.GateStatus -notlike 'NOT PASSED*') { throw 'Runner must fail closed and keep G1 not passed' }
-          Write-Host ("Parsed {0} scenarios; {1} harness checks passed; {2} evidence gaps." -f $manifest.AcceptanceScenarios,$manifest.HarnessPass,$manifest.EvidenceGaps)
+          Write-Host ("Parsed {0} scenarios; {1} harness checks passed ({2} owner-validation regressions); {3} evidence gaps." -f $manifest.AcceptanceScenarios,$manifest.HarnessPass,$manifest.OwnerValidationRegressionPass,$manifest.EvidenceGaps)
