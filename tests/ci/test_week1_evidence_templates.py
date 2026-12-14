@@ -84,7 +84,7 @@ class WeekOneEvidenceTemplateTests(unittest.TestCase):
         content = readme.read_text(encoding="utf-8")
         self.assertIn("Canonical schemas", content)
         self.assertIn("Runner schema alignment", content)
-        self.assertIn("Existing owner evidence must not be rewritten", content)
+        self.assertIn("preserves existing owner evidence byte-for-byte", content)
 
 
 if __name__ == "__main__":
