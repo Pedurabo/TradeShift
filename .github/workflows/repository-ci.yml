@@ -53,14 +53,12 @@ jobs:
           if ($manifest.OwnerValidationRegressionPass -ne 3) { throw 'Owner confirmation regression cases did not all pass' }
           if ($manifest.GateStatus -notlike 'NOT PASSED*') { throw 'Runner must fail closed and keep G1 not passed' }
           if ($manifest.RunnerVersion -ne '1.2.0') { throw 'Unexpected evidence runner version' }
-          if ($manifest.SourceCommitSha -notmatch '^[0-9a-f]{40}
-) { throw 'Manifest must record the checked-out source commit SHA' }
+          if ($manifest.SourceCommitSha.Length -ne 40 -or $manifest.SourceCommitSha -notmatch '^[0-9a-f]+') { throw 'Manifest must record the checked-out source commit SHA' }
           if (@($manifest.Inputs).Count -lt 8) { throw 'Manifest must hash all canonical input CSV files' }
           if (@($manifest.OutputHashes).Count -lt 8) { throw 'Manifest must hash generated reports and synthetic outputs' }
           foreach ($record in @($manifest.Inputs) + @($manifest.OutputHashes)) {
             if ([System.IO.Path]::IsPathRooted($record.Path) -or $record.Path -match '(^|/)\.\.(?:/|$)') { throw 'Manifest paths must be workspace-relative' }
-            if ($record.Sha256 -notmatch '^[0-9a-f]{64}
-) { throw 'Manifest contains an invalid SHA-256 digest' }
+            if ($record.Sha256.Length -ne 64 -or $record.Sha256 -notmatch '^[0-9a-f]+') { throw 'Manifest contains an invalid SHA-256 digest' }
           }
           foreach ($output in @($manifest.Outputs)) {
             if ([System.IO.Path]::IsPathRooted($output) -or $output -match '(^|/)\.\.(?:/|$)') { throw 'Manifest output paths must be workspace-relative' }
