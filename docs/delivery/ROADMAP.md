@@ -21,24 +21,22 @@ Deliver one unified platform for SMEs and enterprise customers, with four connec
 
 Week 1 is in progress; this is a delivery snapshot, not a change to the six-month sequence or a claim that Month 1 is complete.
 
-**Completed and recorded product-policy deliverables**
-- D-048: decision accountability and approval ownership.
-- D-049: ten-role responsibility matrix at product-policy level.
-- D-050: object ownership and tenant-isolation policy.
-- D-051: Uganda approved as the sole initial destination market.
-- D-052: non-electrical household/general-use goods and packaging/ordinary business-office supplies prioritised for validation; basic textiles/apparel retained as a reserve candidate; interim enhanced-review/prohibited-category baseline recorded.
-- Repository documentation review packages for these decisions have been merged to `main`; these approvals do not constitute implementation or specialist sign-off.
+**Completed and recorded product-policy decisions**
+- W1-OD-001 through W1-OD-003: D-048–D-050 — decision accountability, ten-role responsibility boundaries, object ownership and tenant-isolation policy.
+- W1-OD-004: D-051/D-052 — Uganda as the sole initial destination market; China as priority supplier-recruitment corridor; priority categories for validation and interim enhanced-review/prohibited-category boundaries. This is not category-opening approval.
+- W1-OD-005 through W1-OD-010: D-053–D-058 — supplier evidence, supplier review/public meaning, human listing moderation, staff role lifecycle, sensitive-content access and audit-event governance.
+- W1-OD-011 through W1-OD-023: D-059–D-071 — RFQ visibility/lifecycle, quotation integrity, Live event and recording policy, PO snapshots, managed services, service commercial authority/change control, staff queues, notifications, data lifecycle and incident/complaint escalation.
+- W1-OD-024 through W1-OD-027: D-072–D-075 — pilot cohort selection framework, six-month re-cost/capacity framework, provider due-diligence framework and legal/company/brand/trade readiness framework.
+- The decision records and associated review papers are documented on `main`; approvals establish policy/framework only and do not demonstrate implementation, operational capacity, specialist clearance or acceptance-test execution.
 
-**Prepared, not approved**
-- W1-OD-005 supplier onboarding evidence framework review merged through PR #34. The proposed risk- and category-based framework remains subject to product-owner review and qualified legal/trade, privacy and operational review.
+**Evidence and operational work still outstanding**
+- W1-OD-004: buyer-demand and supplier-availability research; category-specific evidence matrices; operational-capacity assessment; qualified legal/trade/privacy review; explicit category-opening decision.
+- W1-OD-005–010: category evidence procedures, permission/approver matrices, data/field/attachment access design, audit schema/ownership, specialist review and synthetic negative/transition tests.
+- W1-OD-011–023: buyer/supplier usability and operational research; RFQ/quote disclosure and lifecycle matrices; Live event playbooks and moderation capacity; recording/consent/data-flow review; service catalogue/costing/capacity; delegation and queue ownership; notification event/recipient and retry tests; data inventory/transfer/retention advice; incident severity, coverage and exercise evidence.
+- W1-OD-024–027: actual buyer/supplier discovery and expressions of interest; itemised budget/cash-flow and capacity model; candidate provider evidence, gate results and specialist reviews; qualified company/brand/commercial/privacy/tax/trade advice and scoped readiness sign-offs.
+- Across all workstreams: named operational/specialist follow-up owners, prioritised implementation backlog, threat model/security architecture, detailed permission matrix, mapped acceptance-test cases and recorded execution results remain incomplete or unverified.
 
-**Still open**
-- Buyer-demand and supplier-availability evidence; category-specific evidence requirements and capacity assessment.
-- Specialist review and further product-owner decision before any category may open.
-- Remaining Week 1 decisions, Month 1 architecture/security, legal, provider, budget and discovery evidence.
-
-**Milestone status:** Week 1 and Month 1 are in progress. No monthly milestone or gate is marked complete. G1 is pending/not passed; its full exit criteria and product-owner approval remain required.
-
+**Milestone status:** Week 1 and Month 1 are in progress. No monthly milestone or gate is complete. G1 is not passed; all six G1 exit criteria and product-owner acceptance remain required.
 ## 4. Month 1 — Validation, architecture and delivery control
 **14 December 2026 – 13 January 2027**
 

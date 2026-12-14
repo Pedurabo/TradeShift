@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 14 December 2026 — Week 1 execution; D-051/D-052 merged through PR #32/#33; D-053 recorded through PR #37; W1-OD-006 review paper merged through PR #38; D-054 approval record merged through PR #39.
+**Last reviewed:** 14 December 2026 — PR #64 (D-075) merged; Week 1 decision register reconciled through D-075. Week 1 and Month 1 remain in progress; G1 is not passed. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
 
 ## Governance rules
 
@@ -38,7 +38,7 @@
 - **Architecture decisions still open:** backend framework, persistence/data-access approach and hosting. The six-month release includes Android and the browser-based public, buyer, supplier, staff and admin experiences required by the roadmap (Decision D-029).
 - **Superseded direction:** Do not implement the earlier Next.js/React/TypeScript/Prisma proposal by default.
 - **Milestones completed:** None.
-- **Current gate:** G0/G1 not passed.
+- **Current gate:** G0/G1 not passed. Week 1 policy decisions are recorded, but Week 1 exit evidence and G1 evidence pack remain incomplete.
 
 ## Active workstream — Application foundation
 **Status:** Active. Repository-bootstrap CI is integrated into `main` through PR #1. PR #3 established the weekly roadmap and PR #4 hardened the bounded repository validator. Full application CI/CD remains incomplete; component checks will be added as approved application scaffolds are delivered.
@@ -56,13 +56,13 @@
 
 ## Month 1 — Validate, design and establish foundations
 **Dates:** 14 December 2026 – 13 January 2027  
-**Status:** Not started (formal window begins 14 December).
+**Status:** In progress. The formal Month 1 window has begun; Week 1 decision approvals are not evidence of Month 1 completion or G1 passage.
 
 | Work item | Status | Required evidence |
 |---|---|---|
 | Finalise PRD, journeys, role/permission matrix, data classification and threat model | Not started | Reviewed and approved documents |
 | Confirm initial pilot destination market | Complete — D-051 | Uganda approved as sole initial destination market on 14 Dec 2026; China remains priority supplier-recruitment corridor |
-| Select 2–3 pilot product categories | In review | Buyer/supplier discovery, documented selection rationale and category risk review; no categories approved yet |
+| Validate 2–3 pilot product categories | Blocked on evidence and specialist review | Buyer/supplier discovery, documented selection rationale, category-specific evidence/capacity assessment and qualified review; D-052 priorities are validation candidates only and no category is open |
 | Conduct buyer and supplier discovery; obtain anchor-participant expressions of interest | Not started | Interview notes and documented expressions of interest |
 | Re-cost budget, staffing/capacity and monthly cash flow | Not started | Costed and reviewed financial plan |
 | Assess identity, video, storage, notifications, payments, FX and hosting options | Not started | Provider comparison and due-diligence record; no provider presumed selected |
@@ -75,7 +75,7 @@
 
 | Week | Dates | Focus | Principal deliverables | Status |
 |---|---|---|---|---|
-| 1 | 14–20 Dec 2026 | Governance, scope and journeys | Reconciled baseline, MVP scope/exclusions, user journeys, role/permission matrix, prioritised backlog | Baseline approved 13 Dec; execution starts 14 Dec |
+| 1 | 14–20 Dec 2026 | Governance, scope and journeys | Reconciled baseline, MVP scope/exclusions, user journeys, role/permission matrix, prioritised backlog | In progress — W1-OD-001–027 decisions reconciled; follow-up evidence, named operational/specialist owners, prioritised backlog and acceptance-test execution remain outstanding |
 | 2 | 21–27 Dec 2026 | Security, data and domain architecture | Tenancy/RBAC design, data classification, threat model, domain boundaries and invariants | Planned |
 | 3 | 28 Dec–3 Jan 2027 | Technology/provider and market validation | Technology/provider comparison, pilot category rationale, buyer/supplier discovery evidence | Planned |
 | 4 | 4–10 Jan 2027 | Engineering, legal and commercial readiness | Engineering/CI update, component test matrix, legal/provider risk register, costed budget and staffing | Planned |
@@ -805,3 +805,8 @@ W1-OD-004's partial decisions (D-051 and D-052) do not authorise category openin
 ### W1-OD-027 status update — 14 December 2026
 
 **Approved as D-075 by the product owner.** Apply a legal-readiness and external-commitment control framework. Require qualified Ugandan legal/company-secretarial advice on legal form, ownership, beneficial ownership, governance eligibility, registration and statutory obligations; do not treat the proposed three directors/one secretary as actual appointments or incorporation. Obtain written global Tradeshift brand-owner guidance and required permission before official-entity/affiliate/branch representations. Review customer/supplier/service terms, liability, disclaimers, supplier-review language, quotation/PO semantics, disputes/cancellation and IP. Obtain privacy/security advice on processing, cross-border transfers, recording/consent, retention/deletion, incidents and provider arrangements. Obtain tax advice and category/corridor-specific import/export, restricted-goods, sanctions and export-control review. Maintain a jurisdiction-specific legal-risk register with adviser, evidence, owner, action and deadline; unresolved questions are not compliance conclusions. Require written professional advice and scoped legal-readiness sign-off before relevant external activity. Framework only: no incorporation, appointments, brand permission, final terms, compliance determination, expenditure, public launch, pilot operation or external commercial commitments authorised. Required evidence: professional advice, actual entity records if completed, brand permission, reviewed terms, privacy/security review, tax/trade advice, risk register and sign-off. Week 1/Month 1 remain in progress; G1 has not passed.
+
+
+## Week 1 decision/evidence reconciliation — 14 December 2026
+
+The product-owner decision register has been reconciled across W1-OD-001–027 against the operative roadmap and progress tracker. All 27 items have an outcome recorded: 26 approved policy/framework decisions and W1-OD-004 partially decided (market and category priorities for validation only). This is a decision-status statement, not a claim that their prerequisites or acceptance criteria are complete. The per-item status, remaining evidence, Week 1 exit checklist and G1 gate matrix are maintained in [WEEK_1_DECISION_AND_GATE_RECONCILIATION.md](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md). Week 1 and Month 1 remain in progress; no gate has passed.
