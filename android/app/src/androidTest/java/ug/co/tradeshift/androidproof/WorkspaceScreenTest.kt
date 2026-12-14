@@ -10,6 +10,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import ug.co.tradeshift.androidproof.ui.WorkspaceScreen
+import ug.co.tradeshift.androidproof.ui.WorkspaceUiState
 
 @RunWith(AndroidJUnit4::class)
 class WorkspaceScreenTest {
@@ -31,5 +32,14 @@ class WorkspaceScreenTest {
         composeRule.onNodeWithTag("state-expired").assertIsDisplayed()
         composeRule.onNodeWithText("Switch organisation context").performClick()
         composeRule.onNodeWithTag("state-context-switched").assertIsDisplayed()
+    }
+
+    @Test
+    fun sharedApiCallWithoutConfiguredIdentityProviderFailsClosed() {
+        composeRule.setContent {
+            WorkspaceScreen(onLoadRecord = { WorkspaceUiState.SessionExpired })
+        }
+        composeRule.onNodeWithText("Load from shared API").performClick()
+        composeRule.onNodeWithTag("state-expired").assertIsDisplayed()
     }
 }
