@@ -2,6 +2,5 @@
 # Contains operational inputs, generated reports, execution logs, manifests,
 # synthetic outputs and temporary backups. Do not commit this workspace wholesale.
 # Canonical schemas live under docs/engineering/evidence-templates/week1/.
-# Approved immutable evidence releases, when authorised, live under /evidence/.
-#/artifacts/week1-evidence/ would be ambiguous; anchor the rule at repository root.
+# Approved immutable evidence releases, when authorised, live under /evidence.
 /artifacts/week1-evidence/
