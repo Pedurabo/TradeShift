@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "ug.co.tradeshift.androidproof"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "ug.co.tradeshift.androidproof"
