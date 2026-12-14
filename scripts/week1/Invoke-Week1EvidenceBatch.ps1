@@ -226,7 +226,7 @@ function Get-DependencyRows($Backlog) {
   }
  }
  if($visited -ne $Backlog.Count){throw 'Dependency graph contains a cycle.'}
- return @($rows)
+ return $rows.ToArray()
 }
 
 function Get-EvidenceGaps($Owners,$Evidence,$Providers,$Legal,$Market,$Budget,$Risks) {
