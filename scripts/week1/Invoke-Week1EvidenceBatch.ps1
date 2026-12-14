@@ -275,9 +275,9 @@ try {
  Initialize-Workspace
  if($InitializeOnly){Write-Log 'Initialization complete; no evidence or gate status changed.';return}
 
- $owners=Read-Csv 'owners.csv';$evidence=Read-Csv 'evidence-register.csv';$backlog=Read-Csv 'prioritized-backlog.csv'
- $risks=Read-Csv 'risk-register.csv';$providers=Read-Csv 'provider-assessments.csv';$legal=Read-Csv 'legal-reviews.csv'
- $market=Read-Csv 'market-research.csv';$budget=Read-Csv 'budget-lines.csv'
+ $owners=@(Read-Csv 'owners.csv');$evidence=@(Read-Csv 'evidence-register.csv');$backlog=@(Read-Csv 'prioritized-backlog.csv')
+ $risks=@(Read-Csv 'risk-register.csv');$providers=@(Read-Csv 'provider-assessments.csv');$legal=@(Read-Csv 'legal-reviews.csv')
+ $market=@(Read-Csv 'market-research.csv');$budget=@(Read-Csv 'budget-lines.csv')
  $trace=@(Get-Traceability)
  if($trace.Count -eq 0){throw 'No J01-J06 acceptance scenarios parsed.'}
  $harness=@()
