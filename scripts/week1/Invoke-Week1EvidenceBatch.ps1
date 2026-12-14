@@ -223,7 +223,7 @@ try {
     if(-not(Test-Path -LiteralPath $RepositoryRoot)){throw "Repository root not found: $RepositoryRoot"}
     Log "Repository root: $RepositoryRoot"
     InitializeInputs
-    if($InitializeOnly){Log 'Initialization complete; no evidence or gate status changed.';exit 0}
+    if($InitializeOnly){Log 'Initialization complete; no evidence or gate status changed.';return}
 
     $owners=ReadCsv 'owners.csv';$evidence=ReadCsv 'evidence-register.csv';$backlog=ReadCsv 'prioritized-backlog.csv'
     $risks=ReadCsv 'risk-register.csv';$providers=ReadCsv 'provider-assessments.csv';$legal=ReadCsv 'legal-reviews.csv'
@@ -287,8 +287,7 @@ try {
     $script:Log | Set-Content -LiteralPath (Join-Path $script:Root 'run.log') -Encoding UTF8
     Log ("Mapped {0} acceptance scenarios; identified {1} evidence gaps." -f $trace.Count,$gaps.Count)
     Log 'Synthetic harness is not product acceptance evidence. Week 1 remains open; G1 is NOT PASSED.'
-    if(@($harness | Where-Object {$_.Result -eq 'FAIL'}).Count -gt 0){exit 2}
-    exit 0
+    if(@($harness | Where-Object {$_.Result -eq 'FAIL'}).Count -gt 0){throw 'One or more synthetic governance harness tests failed.'}
 }
 catch { Log $_.Exception.Message 'ERROR'; $script:Log | Set-Content -LiteralPath (Join-Path $script:Root 'run.log') -Encoding UTF8; throw }
 })
