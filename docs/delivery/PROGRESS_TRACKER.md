@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 14 December 2026 — W1-RB-02 founder-accepted with explicit carryovers and recorded in [acceptance record](W1-RB-02-FOUNDER-ACCEPTANCE.md); PR #77 merged to main (merge SHA `63beb04e435003c9c2cec581f8c90dbcc0fdc64c`, exact-head Repository CI passed, run `49292854599`). Original five-batch Week 1 workstream complete; Batch 4/5 repository hygiene and release engineering merged through PRs #70–#73; supplementary Batch 6 preservation/integration verification passed (19/19 SHA-256 matches; clean `main` at `7dc5ffc747e2f6fc4c05b11e8a773ef434b5a09c`). Week 1 and Month 1 remain in progress; G1 is not passed. Batch 7 is withdrawn and is not part of the approved plan. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
+**Last reviewed:** 14 December 2026 — W1-RB-02 founder-accepted with explicit carryovers; PR #77 merged (SHA `63beb04e435003c9c2cec581f8c90dbcc0fdc64c`, CI run `49292854599`). Security/data baseline PR #78 merged (SHA `e6e00df9da247b6b2c28bba7492894cb8fa736ce`, CI passed). Permission matrix and 33-category initial data inventory PR #79 merged (SHA `65ecb060f4229efa25717586d3fb5326f9d8b489`, CI run `49294024762` passed). Original five-batch Week 1 workstream complete; Batch 4/5 repository hygiene and release engineering merged through PRs #70–#73; supplementary Batch 6 preservation/integration verification passed (19/19 SHA-256 matches; clean `main` at `7dc5ffc747e2f6fc4c05b11e8a773ef434b5a09c`). Week 1 and Month 1 remain in progress; G1 is not passed. Batch 7 is withdrawn and is not part of the approved plan. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
 
 ## Governance rules
 
@@ -86,11 +86,15 @@ Next evidence: detailed action/object/field/attachment permission matrix; comple
 
 ## Active work package — Detailed permissions and data inventory
 
-**Status: Draft artefacts prepared; specialist/product review and field-level completion pending.** The current engineering branch adds:
+**Status: Draft artefacts merged; specialist/product review and field-level completion pending.** PR #79 merged to main (merge SHA `65ecb060f4229efa25717586d3fb5326f9d8b489`; exact-head Repository CI run `49294024762` passed).
 - `docs/architecture/ACTION_OBJECT_PERMISSION_MATRIX.md` — role/action/object matrix across all ten roles, with allow/scoped/deny semantics, state/participant conditions and journey test traceability.
 - `docs/architecture/INITIAL_DATA_INVENTORY.md` — 33 initial data categories mapped to the five D-070 classes, owner/subject, access scope and lifecycle dependencies.
 
 These are engineering drafts, not new permission grants, final data inventory, lawful-basis decisions, retention schedules, cross-border approvals or implementation authority. The matrix must be challenged by security and operations. The inventory must be expanded to actual fields, attachments, processors, recipients, locations and lifecycle metadata, then reviewed by qualified privacy/legal advisers.
+
+## Active work package — Technology evaluation
+
+**Status: Recommendation draft prepared; founder decision and proof-of-architecture pending.** `docs/architecture/TECHNOLOGY_EVALUATION.md` evaluates Kotlin/Spring Boot vs Ktor/TypeScript backend candidates, React Router vs Next.js browser candidates, PostgreSQL version strategy, and provider-neutral identity/storage/hosting gates. Current recommendation for a disposable proof: Kotlin/Spring Boot backend, React Router v7 browser, Kotlin/Compose Android, PostgreSQL 18.x. No new stack decision, provider selection, provisioning or implementation authorisation is implied. Complete the bounded proof and record the founder's selection before scaffolding.
 
 ## Active workstream — Application foundation
 **Status:** Active. Repository-bootstrap CI is integrated into `main` through PR #1. PR #3 established the weekly roadmap and PR #4 hardened the bounded repository validator. Full application CI/CD remains incomplete; component checks will be added as approved application scaffolds are delivered.
