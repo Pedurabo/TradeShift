@@ -9,39 +9,54 @@
 Deliver one unified platform for SMEs and enterprise customers, with four connected divisions: Business Hub, Global Trade, Tradeshift Live and Trade Services. Public, buyer, supplier, staff and administrator experiences share one identity, organisation and security foundation.
 
 - Android and browser experiences are both required within the six-month scope; neither may be deferred.
-- Android direction: Android Studio, Kotlin and Jetpack Compose. PowerShell is the preferred local scripting shell.
-- Keep one modular-monolith product and repository. Backend framework, browser framework, database/data-access layer, hosting and identity provider remain open for Month 1 evaluation.
+- Android direction: Android Studio, Kotlin and Jetpack Compose. Use the versioned Windows PowerShell 5.1-compatible milestone workflow for local engineering; CI uses equivalent versioned orchestration.
+- Keep one modular-monolith product and repository. D-076 records a synthetic-proof stack on PR #81; final stack/data-access selection, hosting and identity/provider decisions remain open for Month 1 evidence and approval.
 - Tradeshift's own team initially delivers professional services; an open third-party services marketplace is deferred.
 - Support annual subscriptions and separately purchased services. USD 200/year is the minimum planning entry price, subject to Month 1 commercial validation.
 - MVP exclusions: escrow, wallets/custody, payment guarantees, lending, trade finance, automated customs clearance, carrier-grade logistics, proprietary video, unrestricted supplier onboarding, autonomous AI publishing/purchasing, open provider marketplace and multi-region microservices.
 - No paid provisioning, production deployment or external commercial commitment without separate explicit approval.
 - A task is complete only with evidence. A gate passes only when every exit criterion is demonstrated and accepted.
 
-## 2. Current execution status — 14 December 2026
+## 2. Current execution status — 18 December 2026
 
-Week 1 is in progress; this is a delivery snapshot, not a change to the six-month sequence or a claim that Month 1 is complete.
+**Main baseline:** `b443638351619f1b3e14f8aafc8c3d3f04396e64` (technology evaluation, PR #80; [main Repository CI passed](https://github.com/Pedurabo/TradeShift/actions/runs/49294482075)). **Active implementation:** [PR #81](https://github.com/Pedurabo/TradeShift/pull/81), branch `proof/month1-cross-platform-vertical-slice`, inspected exact head `32eb2f8c003de4ca12ad10f6e59bc22b2c338e15`; open, unmerged and blocked on verification. Week 1 and Month 1 remain in progress. G1 is not passed.
 
-**Completed and recorded product-policy decisions**
-- W1-OD-001 through W1-OD-003: D-048–D-050 — decision accountability, ten-role responsibility boundaries, object ownership and tenant-isolation policy.
-- W1-OD-004: D-051/D-052 — Uganda as the sole initial destination market; China as priority supplier-recruitment corridor; priority categories for validation and interim enhanced-review/prohibited-category boundaries. This is not category-opening approval.
-- W1-OD-005 through W1-OD-010: D-053–D-058 — supplier evidence, supplier review/public meaning, human listing moderation, staff role lifecycle, sensitive-content access and audit-event governance.
-- W1-OD-011 through W1-OD-023: D-059–D-071 — RFQ visibility/lifecycle, quotation integrity, Live event and recording policy, PO snapshots, managed services, service commercial authority/change control, staff queues, notifications, data lifecycle and incident/complaint escalation.
-- W1-OD-024 through W1-OD-027: D-072–D-075 — pilot cohort selection framework, six-month re-cost/capacity framework, provider due-diligence framework and legal/company/brand/trade readiness framework.
-- The decision records and associated review papers are documented on `main`; approvals establish policy/framework only and do not demonstrate implementation, operational capacity, specialist clearance or acceptance-test execution.
+### Preserve completed work — do not restart
 
-**Evidence and operational work still outstanding**
-- W1-OD-004: buyer-demand and supplier-availability research; category-specific evidence matrices; operational-capacity assessment; qualified legal/trade/privacy review; explicit category-opening decision.
-- W1-OD-005–010: category evidence procedures, permission/approver matrices, data/field/attachment access design, audit schema/ownership, specialist review and synthetic negative/transition tests.
-- W1-OD-011–023: buyer/supplier usability and operational research; RFQ/quote disclosure and lifecycle matrices; Live event playbooks and moderation capacity; recording/consent/data-flow review; service catalogue/costing/capacity; delegation and queue ownership; notification event/recipient and retry tests; data inventory/transfer/retention advice; incident severity, coverage and exercise evidence.
-- W1-OD-024–027: actual buyer/supplier discovery and expressions of interest; itemised budget/cash-flow and capacity model; candidate provider evidence, gate results and specialist reviews; qualified company/brand/commercial/privacy/tax/trade advice and scoped readiness sign-offs.
-- Across all workstreams: named operational/specialist follow-up owners, prioritised implementation backlog, threat model/security architecture, detailed permission matrix, mapped acceptance-test cases and recorded execution results remain incomplete or unverified.
+- W1-OD-001–027 have recorded outcomes through D-075: 26 approved policy/framework items and W1-OD-004 partially decided (D-051/D-052). Uganda is the sole initial destination market; China is the first supplier-recruitment corridor, not the exclusive market. Category priorities are for validation, not permission to publish or trade.
+- Original five-batch Week 1 workstream complete. Batches 4/5 evidence hygiene and release engineering merged in PRs #70–#73. Supplementary Batch 6 verified 19/19 preservation hashes and an 11/0 synthetic automation harness; not product acceptance. Batch 7 is withdrawn. No real evidence release is claimed.
+- Adviser identifier reconciliation closed as a documentary task, not individual adviser vetting or appointment. W1-EV-001 remains open.
+- W1-RB-02 six-journey specification/review accepted by the founder (PR #77; [acceptance record](W1-RB-02-FOUNDER-ACCEPTANCE.md)). Carryovers remain: 20 P1 NOT COVERED requirements, 79 PARTIAL, 64 COVERED assessments (not runtime passes), 59 proposed additional scenarios and 165 existing acceptance scenarios recorded as not executed.
+- Security/data/tenancy draft merged in PR #78; ten-role action/object permission matrix and 33-category initial data inventory merged in PR #79. Field/attachment detail, threat/risk ownership, data flow and specialist review still required. Technology recommendation merged in PR #80.
+- The D-076 founder approval **for a bounded synthetic proof only** is recorded on PR #81, not yet integrated into main's Decision Register. The branch implements Kotlin/Spring Boot, React Router v7/TypeScript, Kotlin/Compose Android and disposable PostgreSQL. This is not final production stack or provider selection.
 
-**Original five-batch workstream:** Batches 1–5 are complete. The Batch 4/5 repository-hygiene and release-engineering work is recorded in the Progress Tracker with PR and CI evidence. Batch 6 was a supplementary preservation/integration verification, not part of the original five-batch plan; it passed with 19/19 preservation hashes matching, `main` at `7dc5ffc747e2f6fc4c05b11e8a773ef434b5a09c`, and a clean working tree. Its 11/0 synthetic harness result is automation regression evidence, not product acceptance. The proposed Batch 7 is withdrawn and is not a roadmap workstream.
+### Exact-head proof evidence
 
-**Next planned work — finish Week 1 exit evidence, not a new batch:** confirm named operational/specialist owners and their availability/authority; complete the prioritised, journey-linked backlog and dependency map; assign the open risks and evidence follow-ups; map and execute the acceptance scenarios with controlled synthetic data and recorded reviewers/evidence; then conduct the explicit product-owner Week 1 exit review. The current local profile reports 165 acceptance scenarios as not executed, with execution evidence and reviewer fields blank. The evidence, owner, risk, provider and market/budget/legal registers still contain the gaps recorded in the Progress Tracker.
+| Evidence at `32eb2f8c` | State | Scope / blocker |
+|---|---|---|
+| [Desktop and Backend Verification](https://github.com/Pedurabo/TradeShift/actions/runs/49389386732) | Passed | Browser tests/typecheck/build, Kotlin backend tests, six-journey traceability check; not full journey execution |
+| [Repository CI](https://github.com/Pedurabo/TradeShift/actions/runs/49389399255) — backend and browser | Passed | PostgreSQL-backed authorisation integration job and browser SSR/typecheck/tests/build |
+| [Repository validation](https://github.com/Pedurabo/TradeShift/actions/runs/49389399255/job/152009350993) | Failed | Workflow expects evidence runner 1.3.0, branch declares 1.4.1; review runner changes and version contract before correcting |
+| [Android Compose build](https://github.com/Pedurabo/TradeShift/actions/runs/49389399255/job/152009351438) | Failed | Emulator could not find AVD `tradeshift-ci`; boot wait timed out before Android build/instrumentation evidence |
+| Proof integration / acceptance | Blocked | No verified Android shared-API runtime, full proof exit evidence, merge, or final stack approval |
 
-**Milestone status:** Week 1 and Month 1 are in progress. No monthly milestone or gate is complete. G1 is not passed; all six G1 exit criteria and product-owner acceptance remain required.
-## 4. Month 1 — Validation, architecture and delivery control
+### Immediate dependency-ordered development
+
+Follow the [professional milestone execution contract](../engineering/PROFESSIONAL_MILESTONE_DELIVERY.md). These are scoped work items within existing Week 1/Month 1, **not new numbered Week 1 batches or new product scope**. Exact commands and changes must follow inspection of the latest remote and local source.
+
+| Order / work item | Deliverable and acceptance evidence | Dependency |
+|---|---|---|
+| M1-PROOF-01 — recover and inspect | Read-only checkpoint: compare current local/remote revisions, worktree, CI workflow, runner versions, Android pin/configuration, AVD discovery, test files and retained passing evidence. Record drift and resource/toolchain availability. | Existing PR #81 |
+| M1-PROOF-02 — restore repository CI | Correct the evidence-runner version contract only after inspecting behavioural/schema changes. Preserve fail-closed validation, template/provenance/release tests and owner-confirmation tests; capture actual regression counts and exit codes. | M1-PROOF-01 |
+| M1-PROOF-03 — Android verification | Make AVD creation/discovery/boot deterministic; run affected debug compile, unit and Compose instrumentation tasks, capture test reports. Check UI loading, allowed, denied, expired-session and context-switch states; do not treat an emulator boot or mock UI as API integration. | M1-PROOF-01 |
+| M1-PROOF-04 — reconcile proof evidence | Confirm pinned/reproducible toolchains, shared API and tenant/role outcomes; review actual PostgreSQL constraints/rollback/migration, audit/redaction, stale context/revocation, test JWT/issuer behaviour, Android API integration, and container/portability exit criteria in the [technology evaluation](../architecture/TECHNOLOGY_EVALUATION.md). Add only missing bounded synthetic checks. Explicitly distinguish mock, integration and runtime evidence. | M1-PROOF-02/03 |
+| M1-PROOF-05 — integrate proof | Update branch documentation with actual configuration/results; preserve D-076 scope. Reconcile against latest main, run applicable exact-head checks, review security/mergeability and obtain required approval. Merge and verify SHA/CI only if passed; record **separate** founder decision for final stack acceptance. | M1-PROOF-04 |
+
+**Concurrent governance track:** continue the existing Week 1 exit checklist without repeating W1-RB-02 or the five-batch workstream. Confirm role holders/authority/availability/conflicts; finish journey-linked backlog/dependencies; assign open risks; gather and review outstanding evidence; map/execute applicable acceptance scenarios as the relevant implementation exists; explicitly record the Week 1 exit decision. Do not invent execution results or treat proof checks as the 165 product scenarios. If a criterion cannot yet be evidenced, record its blocker/carryover for the owner's determination; no implicit gate passage. See the [Progress Tracker](PROGRESS_TRACKER.md) and [Week 1 reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
+
+**G1 evidence remains open:** market/category demand and supplier availability, capacity and scoped supplier evidence procedures, accountable people, costed budget and staffing, legal/privacy/brand/trade advice, provider due diligence, reviewed architecture/security and unresolved critical risks. Preparation of Week 2/3 design or an authorised isolated proof does not advance the calendar milestone or authorise broader production implementation. Keep the six-month schedule and all six G1 exit criteria unchanged.
+
+## 3. Month 1 — Validation, architecture and delivery control
 **14 December 2026 – 13 January 2027**
 
 ### Week 1 — Governance, scope and journeys (14–20 December)
@@ -69,13 +84,13 @@ Tasks:
 - Threat-model tenant escape/IDOR, privilege escalation, account/session risks, uploads, abuse, provider callbacks and data exposure.
 - Map bounded domains and allowed dependencies.
 
-Deliverables: security/tenancy architecture, data classification register, initial threat model and risk backlog, domain boundary map and core domain invariants.
+Deliverables: reviewed security/tenancy architecture, field/attachment permission and data-flow/inventory detail, initial threat model and owned risk backlog, domain boundary map and core domain invariants. Extend the merged PR #78/#79 drafts; do not recreate them.
 
 Acceptance: every private entity has an owner, permitted actors and access policy; staff privilege boundaries and evidence restrictions are explicit; critical threats have owners and mitigations.
 
 ### Week 3 — Technology/provider evaluation and market validation (28 December–3 January)
 Tasks:
-- Compare backend and browser framework options against Android, modular-monolith needs, skills, security, maintainability and delivery time.
+- Complete verification of the existing technology comparison and D-076 synthetic proof against Android, modular-monolith needs, skills, security, maintainability and delivery time; resolve missing evidence before final selection.
 - Compare database/persistence and migration approaches.
 - Evaluate identity, hosting, object storage, notifications, managed video, payment collection/reference, FX and observability options.
 - Assess availability, cross-border processing, security, Uganda suitability, pricing, contracts and exit options.
@@ -91,7 +106,7 @@ Acceptance: no framework/provider is treated as selected without a recorded deci
 Tasks:
 - Finalise engineering standards, branch/PR policy and issue conventions.
 - Verify repository-bootstrap CI on merged main; identify missing application CI without inventing commands.
-- Define Android, browser, backend, shared-contract and database build/test requirements.
+- Reconcile Android, browser, backend, shared-contract and database build/test requirements against the existing proof and tested commands. Move repeatable checks into one versioned PowerShell milestone entry point per bounded work package, with CI parity, pinned dependencies and evidence/rollback.
 - Define environment separation, secret ownership, backup/restore, monitoring and incident-response requirements.
 - Define API/domain contract approach after architecture decisions.
 - Prepare legal review checklist covering brand rights, marketplace terms, privacy/cross-border data, restricted goods, sanctions/export, import requirements, payments and live-content rights.
@@ -181,7 +196,7 @@ Run throughout: product validation and pilot recruitment; Business Hub; Global T
 
 **Must-have:** tenancy/RBAC, supplier onboarding/review, listings/search, RFQ, quotations, messaging, moderated managed live demo, trade records, support, audit and backup/restore.
 
-**Should-have if capacity permits:** Business Hub CRM/service-project workflows, saved lists, basic analytics, replay and notification automation.
+**Capacity-sensitive enhancements:** deeper CRM and reporting, saved-list enhancements, replay and notification automation. The approved core Business Hub customer/service/project/approval journeys remain in the roadmap; any reduction of approved scope requires explicit change control. Recording/replay is off by default under D-063 and requires provider, consent, retention and approval prerequisites.
 
 **Could defer:** multilingual UI, deep external integrations, automated freight estimates, advanced ranking, supplier paid ads and multiple payment providers.
 
@@ -189,7 +204,7 @@ Run throughout: product validation and pilot recruitment; Business Hub; Global T
 
 If behind schedule, protect security, supplier verification, RFQ privacy, quote integrity, moderation and restore. Defer advanced analytics, replay, localisation and nonessential integrations. Never compress legal review or tenant-security acceptance to preserve a date.
 
-## 11. Weekly governance and evidence
+## 12. Weekly governance and evidence
 
 - Monday: confirm weekly scope, accountable owners, dependencies and blockers.
 - Midweek: demonstrate progress and review security impact of changed workflows.
@@ -197,7 +212,7 @@ If behind schedule, protect security, supplier verification, RFQ privacy, quote 
 - Every two weeks: review buyer/supplier discovery and pilot feedback.
 - Month end: formal gate review; incomplete criteria remain open.
 
-Each weekly package records planned tasks, owner, status, dependencies, acceptance criteria, evidence links, blockers and decision requests. A week is not complete merely because its dates have elapsed.
+Each weekly package records planned tasks, owner, status, dependencies, acceptance criteria, evidence links, blockers and decision requests. Use the [milestone evidence template](../engineering/templates/MILESTONE_EVIDENCE.md) and resource-aware, rollback-capable execution contract. Separate source-reviewed, build-verified, controlled-test, isolated-runtime, integrated and release-accepted evidence; never count one as another. A week is not complete merely because its dates have elapsed.
 
 
 ## 14 December 2026 — adviser identifier reconciliation closed

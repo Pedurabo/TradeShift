@@ -10,6 +10,8 @@ These standards establish consistent, reviewable and secure engineering practice
 
 Decision D-034 superseded the application feature freeze in D-030. Application development may proceed within approved product scope; add component-specific CI as approved architecture and real application scaffolds are delivered. This document does not approve an unselected framework, database, hosting provider, paid service or production release.
 
+The [Professional Milestone Delivery Contract](PROFESSIONAL_MILESTONE_DELIVERY.md) applies to each bounded change: inspect first, Windows PowerShell 5.1-compatible local orchestration, resource checks, hash-verified backups, targeted validation/rollback and traceable publication. Use the [Milestone Evidence Record](templates/MILESTONE_EVIDENCE.md). The existing AI-assisted delivery playbook and protected PR workflow remain in effect; no architecture or release decision is changed.
+
 ## 2. Repository and source-of-truth rules
 
 - The authoritative repository is `Pedurabo/TradeShift`; `main` is the integration branch and durable project record.
@@ -83,7 +85,7 @@ Use a risk-based test pyramid:
 
 Tests must be deterministic, repeatable, isolated and safe to run in CI. Use synthetic or explicitly approved test data; never use production personal data in routine CI. Do not make tests depend on developer-specific machine state or unapproved external services. Record flaky tests and fix or quarantine them transparently; do not silently ignore failures.
 
-The exact frameworks, coverage thresholds and platform-specific test commands are architecture decisions. Coverage percentages must not replace meaningful assertions or risk-based acceptance.
+The exact frameworks, coverage thresholds and platform-specific test commands are architecture decisions. Preserve verified results when source/inputs/dependencies are unchanged, but re-run applicable exact-head CI for the final PR. Record build, controlled test, real isolated integration and end-to-end results separately. Coverage percentages must not replace meaningful assertions or risk-based acceptance.
 
 ## 8. Security and dependency management
 
