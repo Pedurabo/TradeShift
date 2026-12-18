@@ -1,18 +1,22 @@
 # Application Build and Test Matrix
 
-Status: Design specification; implementation pending approved architecture and application scaffolds.
+Status: Main-branch design specification; the bounded application scaffolds and CI checks exist on unmerged PR #81. See current verification below.
 
 ## Purpose
 
 Define the build, test, security and release evidence required before application CI jobs are introduced. This document does not select undecided frameworks, create application scaffolds, or claim that application CI is operational.
 
-The repository-bootstrap workflow remains the only implemented CI workflow until the relevant projects and their real build commands exist.
+The repository-bootstrap workflow remains the only integrated CI workflow on the inspected main baseline. The branch proof supplies real component checks; these must pass and be reviewed before integration.
 
 ## Product coverage
 
 The six-month product scope includes Android and browser experiences for public users, buyers, suppliers, staff and administrators. These are experiences within one product and one repository, supported by shared domain rules and a modular-monolith approach.
 
 The build matrix must not turn the Android client into a standalone demonstration or defer the browser experience.
+
+## Current branch evidence — 18 December 2026
+
+At exact proof head `32eb2f8c003de4ca12ad10f6e59bc22b2c338e15` on [PR #81](https://github.com/Pedurabo/TradeShift/pull/81), desktop/browser and backend/PostgreSQL jobs passed; repository validation and Android job failed. See [Repository CI run 49389399255](https://github.com/Pedurabo/TradeShift/actions/runs/49389399255) and the [roadmap checkpoint](../delivery/ROADMAP.md). No Android build or instrumented runtime result is recorded from that failed job. The component matrix below describes required coverage; its scaffold statuses describe main, not the unmerged proof.
 
 ## Required CI matrix
 
@@ -28,7 +32,7 @@ The build matrix must not turn the Android client into a standalone demonstratio
 ## Execution rules
 
 1. Only add a build job after its project scaffold, wrapper/toolchain, dependency manifest and reproducible local command are committed.
-2. CI must execute the same documented commands used for local verification.
+2. CI must use the same versioned verification commands as local execution where applicable. Adopt Windows PowerShell 5.1-compatible local orchestration incrementally via the [professional milestone contract](../engineering/PROFESSIONAL_MILESTONE_DELIVERY.md); keep existing jobs and all checks until parity is verified.
 3. Pin CI runtimes and external GitHub Actions to reviewed versions; external Actions must use full commit SHAs.
 4. Use least-privilege workflow permissions. Pull-request validation must not receive deployment credentials.
 5. Do not expose secrets in logs, artifacts, build output or pull-request comments.
