@@ -686,3 +686,57 @@ dd {
     padding:12px 14px;
   }
 }
+
+/* Business Hub organisation selection */
+.hub-context-metric strong {
+  font-size: 1.2rem;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+
+.hub-memberships {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+}
+
+.hub-membership {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.hub-membership.selected {
+  border-color: #87bdb2;
+  background: #f2faf7;
+}
+
+.hub-membership h3 {
+  overflow-wrap: anywhere;
+}
+
+.hub-role {
+  margin-top: 4px;
+  text-transform: capitalize;
+}
+
+.hub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 650px) {
+  .hub-memberships {
+    padding: 14px;
+  }
+
+  .hub-membership {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

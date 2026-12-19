@@ -30,7 +30,16 @@ At the desktop-freeze head `61fb53158424898708c80600a1f09ce428c998d1`, [Reposito
 - Local Node 24 native-TypeScript execution of the API and catalogue test file passed 15/15 (7 retained and 8 new), with import-extension adaptation in a disposable copy, including actual loopback HTTP against a synthetic test fixture. This is not the Spring runtime, a browser rendering test or a production identity proof.
 - No Android, backend source, dependency or production deployment changes in this increment. Full React Router typecheck/build and exact-head CI remain pending at publication.
 
-**Next:** verify this exact head in desktop/backend CI and exercise the rendered desktop pages against the real shared backend; then complete the test identity-provider and authorised/denied browser flows, persistent audit and other outstanding scoped proof criteria. PR #81 remains unmerged; G1 not passed. Android verification is suspended, not passed. The 18 December checkpoint below is historical.
+The desktop workspace increment at `7fb6b76422407ffa832a3909acd20239afd1fa73` subsequently passed [Repository CI 50459384932](https://github.com/Pedurabo/TradeShift/actions/runs/50459384932) and [Desktop and Backend Verification 50459379519](https://github.com/Pedurabo/TradeShift/actions/runs/50459379519). Android remains skipped.
+
+### Business Hub organisation context — M1-PROOF-04
+
+- Added authenticated `GET /api/v1/me/organizations` and `GET /api/v1/organizations/{organizationId}/workspace`. Membership discovery is bound to the JWT subject. Workspace reads use a single active-membership-scoped join; no schema or existing endpoint changes.
+- Implemented a desktop Business Hub route, active membership and role display, explicit organisation selection, scoped record counts and links, and separate unauthenticated, denied, empty and unavailable states. Server-side response validation rejects mismatched tenants, duplicate record references and stale roles. Protected responses use no-store.
+- Ten new targeted TypeScript tests passed with Node 24 native-TypeScript execution in a disposable import-extension-adapted copy. Eight new Kotlin/Spring MockMvc integration tests are included; their execution and the new exact-head frontend build remain pending CI at publication.
+- Read-only synthetic organisation context only. The draft permission matrix is not treated as an approved grant for profile editing, team administration, invitations or commercial actions. No login bypass, new dependencies, Android changes or production deployment.
+
+**Next:** verify exact-head CI and actual rendered browser-to-Spring integration with a controlled test identity; complete the outstanding tenant/role, stale-context, audit and proof-exit criteria before treating wider Business Hub administration as approved. PR #81 remains unmerged; G1 not passed. Android verification is suspended, not passed. The 18 December checkpoint below is historical.
 
 ## Historical checkpoint — 18 December 2026
 

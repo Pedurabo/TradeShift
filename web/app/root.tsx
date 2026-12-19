@@ -34,6 +34,7 @@ export default function App() {
         <nav aria-label="Main navigation" className="navigation">
           <span className="section-label">Workspace</span>
           <NavLink to="/" end>Overview</NavLink>
+          <NavLink to="/business-hub" reloadDocument>Business Hub</NavLink>
           <NavLink to="/suppliers">Supplier discovery</NavLink>
           <NavLink to="/workspace">Protected workspace</NavLink>
         </nav>

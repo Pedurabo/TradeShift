@@ -51,8 +51,8 @@ export default function Home() {
           </tbody></table></div>}
       </section>
       <section className="panel workspace-card">
-        <div><h2>Organisation workspace</h2><p className="muted">Access organisation-owned records only when the shared API authorises the request.</p></div>
-        <Link to="/workspace" className="button secondary">Open protected workspace</Link>
+        <div><h2>Business Hub</h2><p className="muted">Discover your active organisations, switch membership contexts and access authorised records.</p></div>
+        <Link reloadDocument to="/business-hub" className="button secondary">Open Business Hub</Link>
       </section>
     </>
   );
