@@ -27,6 +27,7 @@ class SecurityConfiguration {
                 auth.requestMatchers(HttpMethod.PUT, "/api/v1/organizations/*/rfq-rehearsals/*").authenticated()
                 auth.requestMatchers(HttpMethod.POST, "/api/v1/organizations/*/rfq-rehearsals/*/issue").authenticated()
                 auth.requestMatchers(HttpMethod.POST, "/api/v1/organizations/*/rfq-rehearsals/*/quote").authenticated()
+                auth.requestMatchers(HttpMethod.POST, "/api/v1/organizations/*/rfq-rehearsals/*/messages").authenticated()
                 auth.anyRequest().denyAll()
             }
             .oauth2ResourceServer { oauth2 -> oauth2.jwt(Customizer.withDefaults()) }

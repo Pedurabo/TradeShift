@@ -135,3 +135,23 @@ CREATE TABLE IF NOT EXISTS proof_rfq_event (
     occurred_at VARCHAR(35) NOT NULL,
     FOREIGN KEY (buyer_org, rfq_id) REFERENCES proof_rfq(buyer_org, rfq_id)
 );
+
+
+-- Invitation-scoped append-only synthetic clarification history. The private
+-- actor identity is retained for audit but never projected into responses.
+CREATE TABLE IF NOT EXISTS proof_rfq_message (
+    buyer_org VARCHAR(120) NOT NULL,
+    rfq_id VARCHAR(36) NOT NULL,
+    supplier_org VARCHAR(120) NOT NULL,
+    rfq_version INTEGER NOT NULL CHECK (rfq_version > 0),
+    message_id VARCHAR(36) NOT NULL,
+    sequence_number INTEGER NOT NULL CHECK (sequence_number BETWEEN 1 AND 50),
+    sender_org VARCHAR(120) NOT NULL,
+    actor_id VARCHAR(120) NOT NULL,
+    message_body VARCHAR(1000) NOT NULL,
+    sent_at VARCHAR(35) NOT NULL,
+    PRIMARY KEY (buyer_org, rfq_id, supplier_org, message_id),
+    UNIQUE (buyer_org, rfq_id, supplier_org, sequence_number),
+    FOREIGN KEY (buyer_org, rfq_id, supplier_org, rfq_version) REFERENCES proof_rfq_invitation(buyer_org, rfq_id, supplier_org, rfq_version),
+    CHECK (sender_org = buyer_org OR sender_org = supplier_org)
+);

@@ -835,3 +835,15 @@ dd {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Private invitation-scoped clarifications */
+.messaging-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); gap:20px; align-items:start; }
+.message-history { padding:22px; max-height:520px; overflow-y:auto; }
+.message-list { list-style:none; display:grid; gap:12px; padding:0; margin:0; }
+.message-item { max-width:88%; justify-self:start; padding:14px; border:1px solid var(--line); border-radius:8px; background:#f6f8fa; min-width:0; }
+.message-item.own { justify-self:end; background:#edf8f4; border-color:#b6dacf; }
+.message-item p { white-space:pre-wrap; overflow-wrap:anywhere; margin:9px 0 0; }
+.message-meta { display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:space-between; align-items:center; font-size:.78rem; }
+.message-meta time { color:var(--muted); }
+@media(max-width:900px) { .messaging-grid { grid-template-columns:1fr; } .message-item { max-width:100%; } }

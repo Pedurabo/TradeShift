@@ -23,6 +23,8 @@ Deliver one unified platform for SMEs and enterprise customers, with four connec
 
 At published proof head `3da4ada2ec30bc933ef206827451ab676b03ca00`, [Repository CI run 50457465866](https://github.com/Pedurabo/TradeShift/actions/runs/50457465866) passed repository validation, browser tests/typecheck/build and backend/PostgreSQL authorisation tests. Android compilation failed resolving Kotlin Compose plugin `2.5.0`; its runtime and full cross-platform proof remain unverified.
 
+**Active desktop increment:** invitation-scoped synthetic clarification history extends the existing RFQ/quotation rehearsal. Prior RFQ CI exposed a nullable Kotlin JDBC projection defect; the candidate fixes it and adds targeted isolation/retry tests. Applicable exact-head CI, rendered desktop-to-Spring runtime and gated acceptance remain required. See the [Progress Tracker](PROGRESS_TRACKER.md); no roadmap dates, deployment/provider decisions or mobile scope have changed.
+
 The following 18 December checkpoint is retained as history.
 
 **Main baseline:** `b443638351619f1b3e14f8aafc8c3d3f04396e64` (technology evaluation, PR #80; [main Repository CI passed](https://github.com/Pedurabo/TradeShift/actions/runs/49294482075)). **Active implementation:** [PR #81](https://github.com/Pedurabo/TradeShift/pull/81), branch `proof/month1-cross-platform-vertical-slice`, inspected exact head `32eb2f8c003de4ca12ad10f6e59bc22b2c338e15`; open, unmerged and blocked on verification. Week 1 and Month 1 remain in progress. G1 is not passed.

@@ -23,8 +23,16 @@ data class RfqProofView(val rfq: RfqProofRecord, val invitees: List<String>, val
 data class FixtureSupplier(val organizationId: String, val category: String)
 data class RfqProofContext(val organizationId: String, val role: String, val rfqs: List<RfqProofView>, val fixtureSuppliers: List<FixtureSupplier>)
 
+data class RfqMessage(val id: String, val sequence: Int, val senderOrganizationId: String, val body: String, val sentAt: String)
+data class RfqMessageThread(val organizationId: String, val role: String, val buyerOrganizationId: String, val rfqId: String, val supplierOrganizationId: String, val rfqVersion: Int, val canSend: Boolean, val messages: List<RfqMessage>)
+private data class StoredRfqMessage(val message: RfqMessage, val actorId: String)
+
 @Service
-class RfqProofService(private val jdbc: JdbcTemplate, @Value("\${tradeshift.proof.rfq.enabled:false}") private val enabled: Boolean) {
+class RfqProofService(
+    private val jdbc: JdbcTemplate,
+    @Value("\${tradeshift.proof.rfq.enabled:false}") private val enabled: Boolean,
+    @Value("\${tradeshift.proof.rfq-messaging.enabled:false}") private val messagingEnabled: Boolean = false
+) {
     private val categories = setOf("HOUSEHOLD_GENERAL_USE", "PACKAGING_OFFICE_SUPPLIES")
     private val units = setOf("UNIT", "PACK", "BOX", "CARTON")
     private val orgFormat = Regex("[A-Za-z0-9_-]{1,120}")
@@ -51,7 +59,7 @@ class RfqProofService(private val jdbc: JdbcTemplate, @Value("\${tradeshift.proo
         if (currentRole == "BUYER_OWNER") {
             val rows = jdbc.query("SELECT * FROM proof_rfq WHERE buyer_org = ? ORDER BY rfq_id", rfqMapper, org)
             val views = rows.map { r -> RfqProofView(r,
-                jdbc.queryForList("SELECT supplier_org FROM proof_rfq_invitation WHERE buyer_org = ? AND rfq_id = ? ORDER BY supplier_org", String::class.java, org, r.id),
+                jdbc.queryForList("SELECT supplier_org FROM proof_rfq_invitation WHERE buyer_org = ? AND rfq_id = ? ORDER BY supplier_org", String::class.java, org, r.id).map { requireNotNull(it) },
                 jdbc.query("SELECT * FROM proof_rfq_quote WHERE buyer_org = ? AND rfq_id = ? ORDER BY supplier_org, quote_version", quoteMapper, org, r.id)) }
             val fixtures = jdbc.query("SELECT supplier_org, category FROM proof_rfq_fixture_supplier WHERE active = TRUE AND supplier_org <> ? ORDER BY supplier_org, category", { rs, _ -> FixtureSupplier(rs.getString("supplier_org"), rs.getString("category")) }, org)
             return RfqProofContext(org, currentRole, views, fixtures)
@@ -128,6 +136,72 @@ class RfqProofService(private val jdbc: JdbcTemplate, @Value("\${tradeshift.proo
         return ownQuotes(buyer, id, org).last()
     }
 
+    // A conversation belongs to one exact issued invitation, never to an entire RFQ.
+    // Hold the same membership/RFQ/fixture locks as quote submission; the RFQ lock
+    // serializes sequence allocation and idempotent retries without a second store.
+    private fun conversationAccess(user: String, org: String, buyer: String, id: String, supplier: String, version: Int): Pair<String, RfqProofRecord> {
+        if (!messagingEnabled) reject(HttpStatus.NOT_FOUND, "Synthetic messaging proof disabled")
+        val currentRole = role(user, org)
+        checkId(id)
+        if (!orgFormat.matches(buyer) || !orgFormat.matches(supplier) || buyer == supplier || version !in 1..1000001) invalid("Invalid conversation reference")
+        if ((currentRole == "BUYER_OWNER" && org != buyer) || (currentRole == "SUPPLIER_OWNER" && org != supplier)) reject(HttpStatus.FORBIDDEN, "Conversation unavailable")
+        val r = find(buyer, id, true) ?: reject(HttpStatus.FORBIDDEN, "Conversation unavailable")
+        if (r.status != "ISSUED" || r.version != version || !isInvited(buyer, id, supplier, version) || !fixtureActive(supplier, r.category, true)) reject(HttpStatus.FORBIDDEN, "Conversation unavailable")
+        return currentRole to r
+    }
+
+    private fun threadRows(buyer: String, id: String, supplier: String, version: Int): List<StoredRfqMessage> =
+        jdbc.query("""
+            SELECT message_id, sequence_number, sender_org, actor_id, message_body, sent_at
+            FROM proof_rfq_message
+            WHERE buyer_org = ? AND rfq_id = ? AND supplier_org = ? AND rfq_version = ?
+            ORDER BY sequence_number
+        """.trimIndent(), { rs, _ ->
+            StoredRfqMessage(RfqMessage(rs.getString("message_id"), rs.getInt("sequence_number"), rs.getString("sender_org"), rs.getString("message_body"), rs.getString("sent_at")), rs.getString("actor_id"))
+        }, buyer, id, supplier, version)
+
+    private fun threadView(org: String, role: String, r: RfqProofRecord, supplier: String, rows: List<StoredRfqMessage>) =
+        RfqMessageThread(org, role, r.buyerOrganizationId, r.id, supplier, r.version,
+            Instant.parse(r.deadline).isAfter(Instant.now()) && rows.size < 50, rows.map { it.message })
+
+    @Transactional
+    fun messages(user: String, org: String, buyer: String, id: String, supplier: String, version: Int): RfqMessageThread {
+        val (currentRole, r) = conversationAccess(user, org, buyer, id, supplier, version)
+        return threadView(org, currentRole, r, supplier, threadRows(buyer, id, supplier, version))
+    }
+
+    @Transactional
+    fun sendMessage(user: String, org: String, id: String, body: Map<String, Any?>): RfqMessageThread {
+        if (!messagingEnabled) reject(HttpStatus.NOT_FOUND, "Synthetic messaging proof disabled")
+        keys(body, "buyerOrganizationId", "supplierOrganizationId", "expectedRfqVersion", "messageId", "body")
+        val buyer = text(body["buyerOrganizationId"], 120)
+        val supplier = text(body["supplierOrganizationId"], 120)
+        val version = number(body["expectedRfqVersion"], 1, 1000001)
+        val messageId = text(body["messageId"], 36); checkId(messageId)
+        val message = text(body["body"], 1000)
+        if (!message.startsWith("Synthetic ") || message.length < 11) invalid("Use synthetic clarification text")
+        val (currentRole, r) = conversationAccess(user, org, buyer, id, supplier, version)
+        val existing = threadRows(buyer, id, supplier, version)
+        // The caller's message ID is only an idempotency key, not authority.
+        // A replay is accepted only for the same actor, organisation and text.
+        val prior = existing.firstOrNull { it.message.id == messageId }
+        if (prior != null) {
+            if (prior.actorId != user || prior.message.senderOrganizationId != org || prior.message.body != message) conflict()
+            return threadView(org, currentRole, r, supplier, existing)
+        }
+        val now = Instant.now()
+        if (!Instant.parse(r.deadline).isAfter(now) || existing.size >= 50) reject(HttpStatus.CONFLICT, "Synthetic conversation closed or full")
+        val next = (existing.lastOrNull()?.message?.sequence ?: 0) + 1
+        if (next !in 1..50) reject(HttpStatus.CONFLICT, "Synthetic conversation full")
+        // The immutable message row itself records private audit actor and timestamp.
+        // Do not copy text or actor IDs into public data, events or operational logs.
+        jdbc.update("""
+            INSERT INTO proof_rfq_message (buyer_org, rfq_id, supplier_org, rfq_version, message_id, sequence_number, sender_org, actor_id, message_body, sent_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """.trimIndent(), buyer, id, supplier, version, messageId, next, org, user, message, now.toString())
+        return threadView(org, currentRole, r, supplier, threadRows(buyer, id, supplier, version))
+    }
+
     private fun audit(actor: String, buyer: String, id: String, version: Int, supplier: String?, quoteVersion: Int?, type: String) {
         jdbc.update("INSERT INTO proof_rfq_event (event_id, buyer_org, rfq_id, rfq_version, supplier_org, quote_version, actor_id, event_type, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", UUID.randomUUID().toString(), buyer, id, version, supplier, quoteVersion, actor, type, Instant.now().toString())
     }
@@ -147,6 +221,13 @@ class RfqProofController(private val service: RfqProofService) {
     @PutMapping("/{rfqId}") fun save(@AuthenticationPrincipal jwt: Jwt, @PathVariable organizationId: String, @PathVariable rfqId: String, @RequestBody body: Map<String, Any?>) = privateResponse(service.save(subject(jwt), organizationId, rfqId, body))
     @PostMapping("/{rfqId}/issue") fun issue(@AuthenticationPrincipal jwt: Jwt, @PathVariable organizationId: String, @PathVariable rfqId: String, @RequestBody body: Map<String, Any?>) = privateResponse(service.issue(subject(jwt), organizationId, rfqId, body))
     @PostMapping("/{rfqId}/quote") fun quote(@AuthenticationPrincipal jwt: Jwt, @PathVariable organizationId: String, @PathVariable rfqId: String, @RequestBody body: Map<String, Any?>) = privateResponse(service.quote(subject(jwt), organizationId, rfqId, body))
+    @GetMapping("/{rfqId}/messages")
+    fun messages(@AuthenticationPrincipal jwt: Jwt, @PathVariable organizationId: String, @PathVariable rfqId: String,
+                 @RequestParam buyerOrganizationId: String, @RequestParam supplierOrganizationId: String, @RequestParam expectedRfqVersion: Int) =
+        privateResponse(service.messages(subject(jwt), organizationId, buyerOrganizationId, rfqId, supplierOrganizationId, expectedRfqVersion))
+    @PostMapping("/{rfqId}/messages")
+    fun sendMessage(@AuthenticationPrincipal jwt: Jwt, @PathVariable organizationId: String, @PathVariable rfqId: String, @RequestBody body: Map<String, Any?>) =
+        privateResponse(service.sendMessage(subject(jwt), organizationId, rfqId, body))
     private fun subject(jwt: Jwt): String = jwt.subject ?: throw ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authenticated subject required")
     private fun <T : Any> privateResponse(value: T): ResponseEntity<T> = ResponseEntity.ok().cacheControl(CacheControl.noStore().cachePrivate()).body(value)
 }
