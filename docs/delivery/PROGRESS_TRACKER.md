@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 18 December 2026 — see Latest verified checkpoint below.  
+**Last reviewed:** 19 December 2026 — see Latest verified checkpoint below.  
 **Prior merged baseline:** 14 December 2026 — W1-RB-02 founder-accepted with explicit carryovers; PR #77 merged (SHA `63beb04e435003c9c2cec581f8c90dbcc0fdc64c`, CI run `49292854599`). Security/data baseline PR #78 merged (SHA `e6e00df9da247b6b2c28bba7492894cb8fa736ce`, CI passed). Permission matrix and 33-category initial data inventory PR #79 merged (SHA `65ecb060f4229efa25717586d3fb5326f9d8b489`, CI run `49294024762` passed). Original five-batch Week 1 workstream complete; Batch 4/5 repository hygiene and release engineering merged through PRs #70–#73; supplementary Batch 6 preservation/integration verification passed (19/19 SHA-256 matches; clean `main` at `7dc5ffc747e2f6fc4c05b11e8a773ef434b5a09c`). Week 1 and Month 1 remain in progress; G1 is not passed. Batch 7 is withdrawn and is not part of the approved plan. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
 
 ## Governance rules
@@ -21,7 +21,16 @@
 
 At published proof head `3da4ada2ec30bc933ef206827451ab676b03ca00`, [Repository CI run 50457465866](https://github.com/Pedurabo/TradeShift/actions/runs/50457465866) passed repository validation, browser tests/typecheck/build and backend/PostgreSQL authorisation tests. Android compilation failed resolving Kotlin Compose plugin `2.5.0`; its runtime and full cross-platform proof remain unverified.
 
-**Next:** continue M1-PROOF-04 desktop/backend runtime only. PR #81 remains unmerged; G1 not passed. Android verification is suspended, not passed. The 18 December checkpoint below is historical.
+At the desktop-freeze head `61fb53158424898708c80600a1f09ce428c998d1`, [Repository CI 50458697525](https://github.com/Pedurabo/TradeShift/actions/runs/50458697525) and [Desktop and Backend Verification 50458694250](https://github.com/Pedurabo/TradeShift/actions/runs/50458694250) passed applicable desktop/backend checks. Android was skipped. The 165 traceability checks are not real product acceptance.
+
+### Desktop workspace increment — M1-PROOF-04
+
+- Implemented shared desktop navigation and responsive overview, supplier search and category filtering, API-derived counts and distinct empty/unavailable states.
+- Implemented organisation/record selectors for authorised requests, isolated error states, credential forwarding, response-identity checks and no-store protected requests. The shared backend remains the authority; no login bypass or simulated authenticated session was added.
+- Local Node 24 native-TypeScript execution of the API and catalogue test file passed 15/15 (7 retained and 8 new), with import-extension adaptation in a disposable copy, including actual loopback HTTP against a synthetic test fixture. This is not the Spring runtime, a browser rendering test or a production identity proof.
+- No Android, backend source, dependency or production deployment changes in this increment. Full React Router typecheck/build and exact-head CI remain pending at publication.
+
+**Next:** verify this exact head in desktop/backend CI and exercise the rendered desktop pages against the real shared backend; then complete the test identity-provider and authorised/denied browser flows, persistent audit and other outstanding scoped proof criteria. PR #81 remains unmerged; G1 not passed. Android verification is suspended, not passed. The 18 December checkpoint below is historical.
 
 ## Historical checkpoint — 18 December 2026
 

@@ -83,7 +83,7 @@ Automated escrow, custody of buyer funds, fully automated customs clearance, gua
 
 At published proof head `3da4ada2ec30bc933ef206827451ab676b03ca00`, [Repository CI run 50457465866](https://github.com/Pedurabo/TradeShift/actions/runs/50457465866) passed repository validation, browser tests/typecheck/build and backend/PostgreSQL authorisation tests. Android compilation failed resolving Kotlin Compose plugin `2.5.0`; its runtime and full cross-platform proof remain unverified.
 
-The next engineering task is M1-PROOF-04 scoped to desktop and backend. PR #81 is unmerged; this is not application release, legal/operational approval or real product acceptance.
+M1-PROOF-04 is scoped to desktop and backend. The desktop development preview now includes a shared navigation shell, an API-backed overview, searchable public supplier profiles, and protected workspace access/error states. The latest increment uses the existing APIs with no new dependencies. Real browser-to-Spring runtime and identity-provider verification remain outstanding. See the [progress tracker](docs/delivery/PROGRESS_TRACKER.md) for evidence and exact-head verification status. PR #81 is unmerged; this is not application release, legal/operational approval or real product acceptance.
 
 All prices, budget figures, delivery dates and commercial forecasts are assumptions pending validation. The earlier USD 5,500 budget is not yet demonstrated to fund the expanded marketplace and live-video scope; a revised costed plan and provider quotations are a Month 1 gate.
 
