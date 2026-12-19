@@ -192,6 +192,9 @@ jobs:
         run: npm run build
 
   android-proof:
+    # D-078: Android implementation is frozen until the founder explicitly resumes it.
+    # A skipped mobile job does not establish Android readiness or full proof acceptance.
+    if: ${{ false }}
     name: Android Compose build
     runs-on: ubuntu-latest
     timeout-minutes: 35
