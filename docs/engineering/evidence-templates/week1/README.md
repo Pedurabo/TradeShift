@@ -86,8 +86,8 @@ The following column names and order are authoritative for new templates.
 
 ## Runner schema alignment
 
-Runner version 1.2.0 reads these canonical templates directly and projects generated seed rows into their declared column order. The `owners.csv` seed now places `ConflictCheck` last, matching this schema. Existing owner evidence must not be rewritten or reordered; any migration of previously populated evidence requires a separate reviewed operation.
+Runner version 1.4.0 reads these canonical templates directly and projects generated seed rows into their declared column order. The `owners.csv` seed records one founder-held project authority (D-077), not eleven assumed appointments. Functional work may remain interim founder accountability or be delegated explicitly later. Specialist advisers are tracked as engagement/evidence dependencies, not as project decision authorities. The runner preserves existing owner evidence byte-for-byte; it does not migrate or overwrite populated workspaces.
 
 ## Scope and evidence status
 
-These templates do not appoint owners, validate suppliers or providers, establish legal compliance, approve spending, or satisfy product acceptance. The synthetic governance harness remains separate from application acceptance testing. Week 1 remains open and G1 remains not passed until the required evidence and explicit product-owner decision are recorded.
+These templates do not appoint external advisers, validate suppliers or providers, establish legal compliance, approve spending, or satisfy product acceptance. Founder project authority is recorded by D-077; this is not evidence of delivery capacity or specialist assurance. The synthetic governance harness remains separate from application acceptance testing. Week 1 remains open and G1 remains not passed until the required evidence and explicit product-owner decision are recorded.

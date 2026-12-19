@@ -52,12 +52,12 @@
 | Explicit decision owner for every P0 item | Product-owner authority and functional model recorded; named role-holder assignments not evidenced | Confirm named operational/specialist owners, availability, authority limits and conflicts |
 | Accepted/amended/deferred outcomes | D-048–D-075 recorded; W1-OD-004 intentionally partial | Preserve decision links and track category validation separately |
 | Prioritised backlog linked to six journeys/invariants | Not verified as one accepted, prioritised execution backlog | Owner-assigned backlog with journey, decision, dependency, risk, acceptance case and target window |
-| Named operational and specialist follow-up owners | Not evidenced; roles/adviser types are specified, appointments are not inferred | Record named owner, authority, availability, reviewer and due date |
+| Named operational and specialist follow-up owners | **Reframed by D-077:** founder holds interim project accountability; no operational staff or external advisers are represented as appointed | Assess founder capacity in W1-EV-009; engage qualified advisers and record written advice where required under W1-EV-007 |
 | Updated risks and dependencies | Prerequisites appear across decision papers/tracker; fully reconciled owner/status risk register not evidenced | Consolidate risks, mitigations, owners, due dates and blocked work |
 | Acceptance tests mapped to decisions | Journey/test specifications exist; execution/pass evidence not established | Map cases to decision, role, tenant/object, expected outcome, test data and environment |
 | Product-owner Week 1 exit outcome | Individual approvals exist; consolidated Week 1 exit acceptance is not recorded | Review this reconciliation and evidence; record accept/defer/rework decision |
 
-**Week 1 is not complete.** Decisions and documentation are substantive progress, but owner assignment, evidence collection, backlog reconciliation and acceptance-test execution remain.
+**Week 1 is not complete.** D-077 resolves the single project-accountability question. Evidence collection, capacity assessment, specialist advice, backlog reconciliation and product acceptance-test execution remain. Week 1 is still open.
 
 ## 4. G1 — Month 1 exit gate
 
@@ -87,3 +87,8 @@
 Reconciled against current `main` versions of `docs/DECISIONS.md`, `docs/product/WEEK_1_OPEN_DECISION_WORKLIST.md`, P0/P1/P2 decision briefs, `docs/product/VISION_BOARD.md`, `docs/delivery/ROADMAP.md` and `docs/delivery/PROGRESS_TRACKER.md`.
 
 This is a documentation reconciliation, not a legal opinion, security certification, operational audit, acceptance-test execution or G1 approval.
+
+
+## 7. Founder authority reconciliation — D-077
+
+W1-EV-001 is satisfied as a project-accountability decision: the founder is the sole project authority and interim accountable owner. Eleven separate appointments are not a prerequisite and must not be inferred. The runner and canonical owner seed now represent one founder-held authority. Delivery capacity remains unproven and is assessed under W1-EV-009. Qualified professional advice and independent assurance remain outstanding where required under W1-EV-007 and related evidence records. The 165 product scenarios remain unexecuted; the synthetic governance harness is not product acceptance evidence. Week 1 remains in progress and G1 remains not passed.

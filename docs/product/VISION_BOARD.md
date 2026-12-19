@@ -105,7 +105,11 @@ These are stretch targets, not promises. Supplier and buyer acquisition depends 
 - Use the [professional milestone execution contract](../engineering/PROFESSIONAL_MILESTONE_DELIVERY.md): bounded work, resource preflight, verified backup/rollback, reproducible tests, source-only reviewed PRs and durable evidence. Professional competency and product claims must be demonstrated, not inferred from documentation.
 - No new product, third-party service marketplace, providers or production deployment are authorised by an engineering process change.
 
-## 9. Delivery and evidence board — 18 December 2026
+## 9. Delivery and evidence board — 19 December 2026
+
+**19 December 2026 — founder direction D-078: desktop-first; Android frozen.** Work only on the existing desktop/browser workspace (`web/`) and shared backend (`backend/`). No Android source, dependency, emulator, build, test or deployment work until the founder explicitly resumes it. Preserve the existing Android project and checkpoint. The Android CI job is intentionally disabled rather than marked passed. The six-month product target and full G1 criteria are not declared achieved or silently removed; assess schedule impact when Android is resumed. No final stack/provider or production release is approved.
+
+At published proof head `3da4ada2ec30bc933ef206827451ab676b03ca00`, [Repository CI run 50457465866](https://github.com/Pedurabo/TradeShift/actions/runs/50457465866) passed repository validation, browser tests/typecheck/build and backend/PostgreSQL authorisation tests. Android compilation failed resolving Kotlin Compose plugin `2.5.0`; its runtime and full cross-platform proof remain unverified.
 
 | Track | Actual checkpoint | Next proof / decision |
 |---|---|---|
@@ -113,11 +117,11 @@ These are stretch targets, not promises. Supplier and buyer acquisition depends 
 | User journeys | W1-RB-02 founder-accepted (PR #77) with 20 P1 gaps, 79 partial requirements, 64 assessments, 59 proposed scenarios and 165 unexecuted scenarios carried forward | Complete applicable mapping, implementation and actual test/reviewer evidence |
 | Security and data | PRs #78/#79 merged draft tenancy/security design, ten-role matrix and 33 initial data categories | Field/attachment scope, reviewed threat mitigations, data flows and specialist sign-off |
 | Architecture | PR #80 technology evaluation merged; D-076 synthetic-proof approval is recorded on open PR #81, not final production stack approval | Complete the bounded proof and founder's separate stack decision |
-| Cross-platform engineering | PR #81 backend and browser jobs passed at `32eb2f8c`; repository validation and Android emulator jobs failed | Fix runner-version contract and AVD discovery/boot; prove Android actual runtime, remaining proof criteria and exact-head CI; review before merge |
+| Desktop-first engineering | Repository validation, desktop/browser and backend/PostgreSQL checks passed at `3da4ada2`; Android frozen with compilation failure retained | Continue only desktop/backend proof and actual API runtime. Full cross-platform acceptance remains open. |
 | Market, commercial and operations | Uganda-first and China-first recruitment direction; policies and assessment frameworks recorded | Discovery, category evidence, cost/capacity re-cost, provider/legal due diligence, named reviewers, scoped operational readiness |
 | G1 → G6 | Week 1 and Month 1 in progress; G1 not passed; Months 2–6 not started as delivery milestones | Preserve the approved sequence and gate evidence; no production launch or external commitment |
 
-**Next engineering action:** resume the existing PR #81 rather than recreate scaffolds: M1-PROOF-01 read-only checkpoint, followed by the two failing verification paths and the remaining proof acceptance criteria. See the [operative roadmap](../delivery/ROADMAP.md) and [live tracker](../delivery/PROGRESS_TRACKER.md) for dependencies and run references. Work on Week 1 exit evidence in parallel only where independent; no wider implementation gate is implied.
+**Next engineering action:** continue M1-PROOF-04 on PR #81: the existing desktop/browser workspace and shared backend, actual local API integration and tenant-scoped evidence. Do not restart Android or repeat the completed Week 1 work.
 
 **Commercial and trust boundaries:** No category is open for listings/trading, no supplier or product is approved, no provider is selected, no real supplier/customer data is authorised in the proof, and no incorporation, brand permission, final compliance determination, production release or pilot operation is approved. Preserve the June 2027 controlled-pilot target contingent on G1–G6; report slip or scoped changes honestly.
 

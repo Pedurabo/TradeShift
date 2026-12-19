@@ -1,0 +1,23 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: tradeshift-api-proof
+  datasource:
+    url: jdbc:h2:mem:tradeshift;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://issuer.invalid/
+          jwk-set-uri: http://localhost:9999/.well-known/jwks.json
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

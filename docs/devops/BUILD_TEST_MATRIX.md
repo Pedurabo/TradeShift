@@ -8,6 +8,14 @@ Define the build, test, security and release evidence required before applicatio
 
 The repository-bootstrap workflow remains the only integrated CI workflow on the inspected main baseline. The branch proof supplies real component checks; these must pass and be reviewed before integration.
 
+## Current delivery priority — D-078
+
+**19 December 2026 — founder direction D-078: desktop-first; Android frozen.** Work only on the existing desktop/browser workspace (`web/`) and shared backend (`backend/`). No Android source, dependency, emulator, build, test or deployment work until the founder explicitly resumes it. Preserve the existing Android project and checkpoint. The Android CI job is intentionally disabled rather than marked passed. The six-month product target and full G1 criteria are not declared achieved or silently removed; assess schedule impact when Android is resumed. No final stack/provider or production release is approved.
+
+At published proof head `3da4ada2ec30bc933ef206827451ab676b03ca00`, [Repository CI run 50457465866](https://github.com/Pedurabo/TradeShift/actions/runs/50457465866) passed repository validation, browser tests/typecheck/build and backend/PostgreSQL authorisation tests. Android compilation failed resolving Kotlin Compose plugin `2.5.0`; its runtime and full cross-platform proof remain unverified.
+
+Only repository, desktop/browser and backend jobs are active in automatic Repository CI during the freeze. Android remains in the full product acceptance matrix, with its test source and historical blocked status retained. A skipped mobile job is not passing evidence.
+
 ## Product coverage
 
 The six-month product scope includes Android and browser experiences for public users, buyers, suppliers, staff and administrators. These are experiences within one product and one repository, supported by shared domain rules and a modular-monolith approach.

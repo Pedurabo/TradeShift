@@ -14,7 +14,7 @@ $script:RepositoryRoot = [System.IO.Path]::GetFullPath($RepositoryRoot)
 $RepositoryRoot = $script:RepositoryRoot
 $script:SourceRepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $script:TemplateDir = Join-Path $script:SourceRepositoryRoot 'docs/engineering/evidence-templates/week1'
-$script:RunnerVersion = '1.3.0'
+$script:RunnerVersion = '1.4.1'
 . (Join-Path $PSScriptRoot 'Week1EvidenceRelease.ps1')
 $script:Root = Join-Path $script:RepositoryRoot $OutputPath
 $script:InputDir = Join-Path $script:Root 'input'
@@ -111,19 +111,20 @@ function Initialize-Workspace {
  Ensure-Dir $script:Root;Ensure-Dir $script:InputDir;Ensure-Dir $script:ReportDir;Ensure-Dir $script:TestDir
 
  $owners=@(
-  [pscustomobject]@{Role='Product owner';Journey='Cross-cutting';Name='TBD';Accountability='Product scope, policy decisions and gate acceptance';Authority='Product-owner authority only';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='D-048; no legal, finance or operational authority inferred.'},
-  [pscustomobject]@{Role='Buyer journey operations lead';Journey='J-01/J-03';Name='TBD';Accountability='Buyer discovery and RFQ operations';Authority='Operational recommendation';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='Confirm capacity and delegation.'},
-  [pscustomobject]@{Role='Supplier onboarding and review lead';Journey='J-02';Name='TBD';Accountability='Supplier evidence and review workflow';Authority='Within approved supplier policy';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='Review and moderation are separate.'},
-  [pscustomobject]@{Role='Global Trade and Live operations lead';Journey='J-04';Name='TBD';Accountability='Event coordination and trade records';Authority='Within approved event/trade policy';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='No recording/provider authority.'},
-  [pscustomobject]@{Role='Business Hub services lead';Journey='J-05';Name='TBD';Accountability='Service catalogue, capacity, quotations and delivery';Authority='Within approved commercial delegation';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='No pricing/spending authority inferred.'},
-  [pscustomobject]@{Role='Staff operations and support lead';Journey='J-06';Name='TBD';Accountability='Staff queues, assignments, support and escalation';Authority='Within approved staff policy';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='No broad privileged access.'},
-  [pscustomobject]@{Role='Architecture and security reviewer';Journey='Cross-cutting';Name='TBD - qualified reviewer';Accountability='Architecture, threat model, tenancy and security';Authority='Specialist review/advice';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='Record qualification, scope and conflicts.'},
-  [pscustomobject]@{Role='Privacy/data-protection adviser';Journey='Cross-cutting';Name='TBD - qualified adviser';Accountability='Data roles, transfers, retention and incident review';Authority='Specialist advice';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='Identify applicable jurisdictions.'},
-  [pscustomobject]@{Role='Ugandan legal/company-secretarial adviser';Journey='Cross-cutting';Name='TBD - qualified adviser';Accountability='Entity, authority, terms, IP/brand, trade and regulatory review';Authority='Qualified legal advice';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='No incorporation or legal clearance inferred.'},
-  [pscustomobject]@{Role='Finance and tax reviewer';Journey='Cross-cutting';Name='TBD - qualified reviewer';Accountability='Cost model, cash flow, tax, FX and commercial assumptions';Authority='Finance/tax review';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='Separate estimates from quotations.'},
-  [pscustomobject]@{Role='Market research lead';Journey='J-01 to J-05';Name='TBD';Accountability='Buyer/supplier interviews, demand and category evidence';Authority='Research recommendation';Availability='Unconfirmed';Status='Needs confirmation';EvidenceRef='';DueDate='';Notes='Record consent, date, sample and method.'}
+  [pscustomobject]@{
+   Role='Founder / sole project authority'
+   Journey='Cross-cutting'
+   Name='Founder (sole project authority)'
+   Accountability='Final accountability for product direction, operational decisions, delivery priorities, budget decisions and project acceptance; interim functional accountability remains with the founder until explicitly delegated.'
+   Authority='Sole project decision and approval authority as confirmed by the founder; no authority is delegated by default. This does not substitute for qualified professional advice, statutory appointments or independent assurance.'
+   Availability='Founder authority confirmed; delivery capacity assessed separately under W1-EV-009'
+   Status='Confirmed'
+   ConflictCheck='Not applicable - sole project authority; independent professional review remains required where applicable'
+   EvidenceRef='D-077'
+   DueDate=''
+   Notes='One accountable authority, not eleven assumed appointments. Functional work may be founder-led or explicitly delegated later. Specialist advisers are engagement dependencies, not project decision authorities.'
+  }
  )
- $owners | ForEach-Object { $_ | Add-Member -NotePropertyName ConflictCheck -NotePropertyValue 'Unconfirmed' }
  Seed-Csv (Join-Path $script:InputDir 'owners.csv') $owners @('Role','Journey','Name','Accountability','Authority','Availability','Status','ConflictCheck','EvidenceRef','DueDate','Notes')
 
  $evidence=@(
@@ -150,35 +151,35 @@ function Initialize-Workspace {
  Seed-Csv (Join-Path $script:InputDir 'evidence-register.csv') $evidence @('Id','Stream','Description','Required','Source','SourceDate','Confidence','Reviewer','Owner','Status','Decision','DueDate','Notes')
 
  $backlog=@(
-  [pscustomobject]@{Id='W1-EV-001';Priority='P0';Journey='Cross-cutting';Work='Confirm named functional and specialist owners';DependsOn='';OwnerRole='Product owner';Acceptance='Name, authority, availability, conflicts and due date recorded';Status='Not started';EvidenceRef=''},
-  [pscustomobject]@{Id='W1-EV-002';Priority='P0';Journey='All six';Work='Approve six-journey execution backlog and dependency graph';DependsOn='W1-EV-001';OwnerRole='Product owner';Acceptance='Prioritised owner-assigned backlog and acceptance criteria';Status='Not started';EvidenceRef=''},
-  [pscustomobject]@{Id='W1-EV-003';Priority='P0';Journey='Cross-cutting';Work='Consolidate risks, dependencies and mitigation ownership';DependsOn='W1-EV-001';OwnerRole='Delivery lead';Acceptance='Risk owner, severity, mitigation, due date and evidence';Status='Not started';EvidenceRef=''},
-  [pscustomobject]@{Id='W1-EV-004';Priority='P0';Journey='J-01/J-03';Work='Conduct Uganda buyer demand discovery';DependsOn='W1-EV-001';OwnerRole='Market research lead';Acceptance='Dated consented research and demand evidence';Status='Not started';EvidenceRef=''},
-  [pscustomobject]@{Id='W1-EV-005';Priority='P0';Journey='J-02/J-04';Work='Validate China supplier availability and category fit';DependsOn='W1-EV-004';OwnerRole='Market research lead';Acceptance='Traceable supplier/category evidence and limitations';Status='Not started';EvidenceRef=''},
-  [pscustomobject]@{Id='W1-EV-006';Priority='P0';Journey='J-02';Work='Complete category evidence and moderation controls';DependsOn='W1-EV-005';OwnerRole='Supplier review lead';Acceptance='Category matrix, SOP, capacity and specialist review';Status='Not started';EvidenceRef=''},
-  [pscustomobject]@{Id='W1-EV-007';Priority='P0';Journey='Cross-cutting';Work='Obtain qualified company, brand, privacy, tax and trade advice';DependsOn='W1-EV-001';OwnerRole='Legal/privacy advisers';Acceptance='Scoped written advice, source/date and open issues';Status='Not started';EvidenceRef=''},
-  [pscustomobject]@{Id='W1-EV-008';Priority='P0';Journey='Cross-cutting';Work='Complete provider category due diligence';DependsOn='W1-EV-007';OwnerRole='Architecture/security reviewer';Acceptance='Mandatory gates, candidate comparison and TCO';Status='Not started';EvidenceRef=''},
-  [pscustomobject]@{Id='W1-EV-009';Priority='P0';Journey='Cross-cutting';Work='Complete three-scenario budget and capacity re-cost';DependsOn='W1-EV-001';OwnerRole='Finance/tax reviewer';Acceptance='Sourced costs, cash flow, capacity, FX and tax';Status='Not started';EvidenceRef=''},
-  [pscustomobject]@{Id='W1-EV-010';Priority='P0';Journey='J-01/J-02/J-03/J-06';Work='Approve identity, organisation, tenancy and role architecture';DependsOn='W1-EV-007';OwnerRole='Architecture/security reviewer';Acceptance='Domain model, permissions, threat model and negative-test design';Status='Not started';EvidenceRef=''},
-  [pscustomobject]@{Id='W1-EV-011';Priority='P0';Journey='All six';Work='Map acceptance scenarios to decisions, owners and evidence';DependsOn='W1-EV-001';OwnerRole='Quality lead';Acceptance='All J01-J06 scenarios trace to decisions and test status';Status='Not started';EvidenceRef=''},
-  [pscustomobject]@{Id='W1-EV-012';Priority='P0';Journey='All six';Work='Execute approved synthetic product acceptance tests';DependsOn='W1-EV-010;W1-EV-011';OwnerRole='Quality lead';Acceptance='Approved non-production run, logs, defects and reviewer';Status='Not started';EvidenceRef=''},
+  [pscustomobject]@{Id='W1-EV-001';Priority='P0';Journey='Cross-cutting';Work='Record founder-held project authority and map interim functional accountability; track specialist advice separately';DependsOn='';OwnerRole='Founder / sole project authority';Acceptance='Founder authority and scope recorded; no unappointed functional roles or specialist advisers represented as appointed; capacity and professional assurance tracked separately';Status='Complete';EvidenceRef='D-077'},
+  [pscustomobject]@{Id='W1-EV-002';Priority='P0';Journey='All six';Work='Approve six-journey execution backlog and dependency graph';DependsOn='W1-EV-001';OwnerRole='Founder / sole project authority';Acceptance='Prioritised owner-assigned backlog and acceptance criteria';Status='Not started';EvidenceRef=''},
+  [pscustomobject]@{Id='W1-EV-003';Priority='P0';Journey='Cross-cutting';Work='Consolidate risks, dependencies and mitigation ownership';DependsOn='W1-EV-001';OwnerRole='Founder / sole project authority';Acceptance='Risk owner, severity, mitigation, due date and evidence';Status='Not started';EvidenceRef=''},
+  [pscustomobject]@{Id='W1-EV-004';Priority='P0';Journey='J-01/J-03';Work='Conduct Uganda buyer demand discovery';DependsOn='W1-EV-001';OwnerRole='Founder / sole project authority';Acceptance='Dated consented research and demand evidence';Status='Not started';EvidenceRef=''},
+  [pscustomobject]@{Id='W1-EV-005';Priority='P0';Journey='J-02/J-04';Work='Validate China supplier availability and category fit';DependsOn='W1-EV-004';OwnerRole='Founder / sole project authority';Acceptance='Traceable supplier/category evidence and limitations';Status='Not started';EvidenceRef=''},
+  [pscustomobject]@{Id='W1-EV-006';Priority='P0';Journey='J-02';Work='Complete category evidence and moderation controls';DependsOn='W1-EV-005';OwnerRole='Founder / sole project authority';Acceptance='Category matrix, SOP, capacity and specialist review';Status='Not started';EvidenceRef=''},
+  [pscustomobject]@{Id='W1-EV-007';Priority='P0';Journey='Cross-cutting';Work='Obtain qualified company, brand, privacy, tax and trade advice';DependsOn='W1-EV-001';OwnerRole='Founder / sole project authority';Acceptance='Scoped written advice, source/date and open issues';Status='Not started';EvidenceRef=''},
+  [pscustomobject]@{Id='W1-EV-008';Priority='P0';Journey='Cross-cutting';Work='Complete provider category due diligence';DependsOn='W1-EV-007';OwnerRole='Founder / sole project authority';Acceptance='Mandatory gates, candidate comparison and TCO';Status='Not started';EvidenceRef=''},
+  [pscustomobject]@{Id='W1-EV-009';Priority='P0';Journey='Cross-cutting';Work='Complete three-scenario budget and capacity re-cost';DependsOn='W1-EV-001';OwnerRole='Founder / sole project authority';Acceptance='Sourced costs, cash flow, capacity, FX and tax';Status='Not started';EvidenceRef=''},
+  [pscustomobject]@{Id='W1-EV-010';Priority='P0';Journey='J-01/J-02/J-03/J-06';Work='Approve identity, organisation, tenancy and role architecture';DependsOn='W1-EV-007';OwnerRole='Founder / sole project authority';Acceptance='Domain model, permissions, threat model and negative-test design';Status='Not started';EvidenceRef=''},
+  [pscustomobject]@{Id='W1-EV-011';Priority='P0';Journey='All six';Work='Map acceptance scenarios to decisions, owners and evidence';DependsOn='W1-EV-001';OwnerRole='Founder / sole project authority';Acceptance='All J01-J06 scenarios trace to decisions and test status';Status='Not started';EvidenceRef=''},
+  [pscustomobject]@{Id='W1-EV-012';Priority='P0';Journey='All six';Work='Execute approved synthetic product acceptance tests';DependsOn='W1-EV-010;W1-EV-011';OwnerRole='Founder / sole project authority';Acceptance='Approved non-production run, logs, defects and reviewer';Status='Not started';EvidenceRef=''},
   [pscustomobject]@{Id='W1-EV-013';Priority='P0';Journey='Cross-cutting';Work='Prepare Week 1 package for product-owner review';DependsOn='W1-EV-002;W1-EV-003;W1-EV-006;W1-EV-007;W1-EV-008;W1-EV-009;W1-EV-012';OwnerRole='Product owner';Acceptance='Evidence linked and explicit accept/defer/rework recorded';Status='Not started';EvidenceRef=''}
  )
  Seed-Csv (Join-Path $script:InputDir 'prioritized-backlog.csv') $backlog @('Id','Priority','Journey','Work','DependsOn','OwnerRole','Acceptance','Status','EvidenceRef')
 
  $risks=@(
-  [pscustomobject]@{Id='RSK-W1-001';Category='Governance';Description='Named owners and capacity not confirmed';Likelihood='High';Impact='High';Severity='Critical';Owner='';Mitigation='Confirm accountable people, authority, conflicts and availability';Dependency='W1-EV-001';Status='Open';EvidenceRef=''},
-  [pscustomobject]@{Id='RSK-W1-002';Category='Market';Description='Buyer demand and repeat-purchase assumptions unvalidated';Likelihood='Medium';Impact='High';Severity='High';Owner='';Mitigation='Conduct dated buyer discovery and quantify confidence';Dependency='W1-EV-004';Status='Open';EvidenceRef=''},
-  [pscustomobject]@{Id='RSK-W1-003';Category='Supply';Description='Supplier availability and evidence feasibility unvalidated';Likelihood='Medium';Impact='High';Severity='High';Owner='';Mitigation='Build traceable supplier/category evidence; separate claims from verification';Dependency='W1-EV-005';Status='Open';EvidenceRef=''},
-  [pscustomobject]@{Id='RSK-W1-004';Category='Legal/trade';Description='Entity, category, tax and trade applicability need qualified advice';Likelihood='Medium';Impact='Critical';Severity='Critical';Owner='';Mitigation='Obtain scoped written advice before category/pilot commitment';Dependency='W1-EV-007';Status='Open';EvidenceRef=''},
-  [pscustomobject]@{Id='RSK-W1-005';Category='Privacy';Description='Data roles, cross-border transfers and retention not cleared';Likelihood='Medium';Impact='Critical';Severity='Critical';Owner='';Mitigation='Map flows and obtain qualified privacy review; unknown fails closed';Dependency='W1-EV-007';Status='Open';EvidenceRef=''},
-  [pscustomobject]@{Id='RSK-W1-006';Category='Security';Description='Detailed tenancy/RBAC and threat model not approved';Likelihood='Medium';Impact='Critical';Severity='Critical';Owner='';Mitigation='Approve object-level access design and cross-tenant negative tests';Dependency='W1-EV-010';Status='Open';EvidenceRef=''},
-  [pscustomobject]@{Id='RSK-W1-007';Category='Provider';Description='Provider security/privacy/resilience/exit gates remain unknown';Likelihood='Medium';Impact='High';Severity='High';Owner='';Mitigation='Evaluate candidates with D-074; unknown is not pass';Dependency='W1-EV-008';Status='Open';EvidenceRef=''},
-  [pscustomobject]@{Id='RSK-W1-008';Category='Financial';Description='Historical USD 5,500 estimate may not fund expanded scope';Likelihood='High';Impact='High';Severity='Critical';Owner='';Mitigation='Complete three-scenario bottom-up re-cost and capacity model';Dependency='W1-EV-009';Status='Open';EvidenceRef=''},
-  [pscustomobject]@{Id='RSK-W1-009';Category='Operations';Description='Moderation, support, queue and incident coverage not evidenced';Likelihood='Medium';Impact='High';Severity='High';Owner='';Mitigation='Confirm staffing, SOPs, escalation and exercises';Dependency='W1-EV-001';Status='Open';EvidenceRef=''},
-  [pscustomobject]@{Id='RSK-W1-010';Category='Quality';Description='Acceptance specs exist but product execution evidence is absent';Likelihood='High';Impact='High';Severity='High';Owner='';Mitigation='Approve non-production environment and execute product suite';Dependency='W1-EV-012';Status='Open';EvidenceRef=''},
-  [pscustomobject]@{Id='RSK-W1-011';Category='Brand/IP';Description='Global brand/IP permission not confirmed';Likelihood='Medium';Impact='High';Severity='High';Owner='';Mitigation='Obtain written authorised brand/legal decision';Dependency='W1-EV-007';Status='Open';EvidenceRef=''},
-  [pscustomobject]@{Id='RSK-W1-012';Category='Schedule';Description='Six-month scope may exceed available delivery capacity';Likelihood='High';Impact='High';Severity='Critical';Owner='';Mitigation='Reconcile critical path, skills and scenario-based scope options';Dependency='W1-EV-009';Status='Open';EvidenceRef=''}
+  [pscustomobject]@{Id='RSK-W1-001';Category='Governance';Description='Operational capacity and independent specialist assurance not yet evidenced';Likelihood='High';Impact='High';Severity='Critical';Owner='Founder / sole project authority';Mitigation='Founder holds project accountability; assess actual delivery capacity and engage qualified independent specialists where required';Dependency='W1-EV-001';Status='Open';EvidenceRef=''},
+  [pscustomobject]@{Id='RSK-W1-002';Category='Market';Description='Buyer demand and repeat-purchase assumptions unvalidated';Likelihood='Medium';Impact='High';Severity='High';Owner='Founder / sole project authority';Mitigation='Conduct dated buyer discovery and quantify confidence';Dependency='W1-EV-004';Status='Open';EvidenceRef=''},
+  [pscustomobject]@{Id='RSK-W1-003';Category='Supply';Description='Supplier availability and evidence feasibility unvalidated';Likelihood='Medium';Impact='High';Severity='High';Owner='Founder / sole project authority';Mitigation='Build traceable supplier/category evidence; separate claims from verification';Dependency='W1-EV-005';Status='Open';EvidenceRef=''},
+  [pscustomobject]@{Id='RSK-W1-004';Category='Legal/trade';Description='Entity, category, tax and trade applicability need qualified advice';Likelihood='Medium';Impact='Critical';Severity='Critical';Owner='Founder / sole project authority';Mitigation='Obtain scoped written advice before category/pilot commitment';Dependency='W1-EV-007';Status='Open';EvidenceRef=''},
+  [pscustomobject]@{Id='RSK-W1-005';Category='Privacy';Description='Data roles, cross-border transfers and retention not cleared';Likelihood='Medium';Impact='Critical';Severity='Critical';Owner='Founder / sole project authority';Mitigation='Map flows and obtain qualified privacy review; unknown fails closed';Dependency='W1-EV-007';Status='Open';EvidenceRef=''},
+  [pscustomobject]@{Id='RSK-W1-006';Category='Security';Description='Detailed tenancy/RBAC and threat model not approved';Likelihood='Medium';Impact='Critical';Severity='Critical';Owner='Founder / sole project authority';Mitigation='Approve object-level access design and cross-tenant negative tests';Dependency='W1-EV-010';Status='Open';EvidenceRef=''},
+  [pscustomobject]@{Id='RSK-W1-007';Category='Provider';Description='Provider security/privacy/resilience/exit gates remain unknown';Likelihood='Medium';Impact='High';Severity='High';Owner='Founder / sole project authority';Mitigation='Evaluate candidates with D-074; unknown is not pass';Dependency='W1-EV-008';Status='Open';EvidenceRef=''},
+  [pscustomobject]@{Id='RSK-W1-008';Category='Financial';Description='Historical USD 5,500 estimate may not fund expanded scope';Likelihood='High';Impact='High';Severity='Critical';Owner='Founder / sole project authority';Mitigation='Complete three-scenario bottom-up re-cost and capacity model';Dependency='W1-EV-009';Status='Open';EvidenceRef=''},
+  [pscustomobject]@{Id='RSK-W1-009';Category='Operations';Description='Moderation, support, queue and incident coverage not evidenced';Likelihood='Medium';Impact='High';Severity='High';Owner='Founder / sole project authority';Mitigation='Confirm staffing, SOPs, escalation and exercises';Dependency='W1-EV-001';Status='Open';EvidenceRef=''},
+  [pscustomobject]@{Id='RSK-W1-010';Category='Quality';Description='Acceptance specs exist but product execution evidence is absent';Likelihood='High';Impact='High';Severity='High';Owner='Founder / sole project authority';Mitigation='Approve non-production environment and execute product suite';Dependency='W1-EV-012';Status='Open';EvidenceRef=''},
+  [pscustomobject]@{Id='RSK-W1-011';Category='Brand/IP';Description='Global brand/IP permission not confirmed';Likelihood='Medium';Impact='High';Severity='High';Owner='Founder / sole project authority';Mitigation='Obtain written authorised brand/legal decision';Dependency='W1-EV-007';Status='Open';EvidenceRef=''},
+  [pscustomobject]@{Id='RSK-W1-012';Category='Schedule';Description='Six-month scope may exceed available delivery capacity';Likelihood='High';Impact='High';Severity='Critical';Owner='Founder / sole project authority';Mitigation='Reconcile critical path, skills and scenario-based scope options';Dependency='W1-EV-009';Status='Open';EvidenceRef=''}
  )
  Seed-Csv (Join-Path $script:InputDir 'risk-register.csv') $risks @('Id','Category','Description','Likelihood','Impact','Severity','Owner','Mitigation','Dependency','Status','EvidenceRef')
 
@@ -310,6 +311,13 @@ function Get-DependencyRows($Backlog) {
 
 function Get-OwnerConfirmationIssues($Owner) {
  $issues=New-Object System.Collections.Generic.List[string]
+ if((Get-Field $Owner 'Role') -eq 'Founder / sole project authority') {
+  if((Get-Field $Owner 'Name') -notmatch '(?i)Founder'){$issues.Add('Name')}
+  if([string]::IsNullOrWhiteSpace((Get-Field $Owner 'Authority'))){$issues.Add('Authority')}
+  if((Get-Field $Owner 'Status') -notmatch '^(?i:Confirmed|Active)$'){$issues.Add('AppointmentStatus')}
+  if([string]::IsNullOrWhiteSpace((Get-Field $Owner 'EvidenceRef'))){$issues.Add('EvidenceRef')}
+  return $issues.ToArray()
+ }
  $name=Get-Field $Owner 'Name'
  if([string]::IsNullOrWhiteSpace($name) -or $name -match '(?i)^\s*(TBD|TO BE DETERMINED)(\b|$)'){$issues.Add('Name')}
  $authority=Get-Field $Owner 'Authority'
