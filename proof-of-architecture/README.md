@@ -38,7 +38,7 @@ The public route is available without a token. The workspace route returns an au
 
 ## Run Android
 
-Open android/ in Android Studio with Android SDK 36 installed. Use the Gradle 9.1.0 distribution specified by the project. Build the debug variant and run the instrumented Compose UI test on an emulator.
+Open android/ in Android Studio with Android SDK 36 installed. The reviewed CI uses Gradle 9.6.0 and AGP 9.5.0. These are proof pins, not final production selections. Build the debug variant and run the instrumented Compose UI test on an emulator.
 
 ## API proof contract
 
@@ -49,7 +49,7 @@ GET /api/v1/organizations/{organizationId}/records/{recordId} requires a valid O
 - Backend tests: member allowed, non-member denied, cross-tenant object lookup returns not found, unauthenticated request denied.
 - Browser tests: no bearer token rejected before fetch; API denial preserved; successful API response returned.
 - Android: native Compose state presentation and instrumentation test source included; emulator execution must be evidenced separately.
-- PostgreSQL: local disposable service uses PostgreSQL 18.7; CI initially validates API behaviour against H2 in PostgreSQL compatibility mode. A PostgreSQL-backed integration run remains a separate proof item.
+- PostgreSQL: local disposable service uses PostgreSQL 18.7; Repository CI run 49389399255 passed PostgreSQL integration at the previous exact proof head. The recovery candidate requires independent verification.
 - No provider is selected; no production deployment, production database, personal data, customer/supplier account, paid service or external commitment is used.
 
 The proof is complete only after exact-head CI passes and the PostgreSQL-backed and Android emulator checks have been executed and recorded.

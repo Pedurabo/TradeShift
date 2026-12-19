@@ -60,6 +60,30 @@ class RecordAuthorizationIntegrationTest @Autowired constructor(
     }
 
     @Test
+    fun inactiveMembershipCannotReadOrganisationRecord() {
+        jdbc.update(
+            "UPDATE organization_membership SET active = FALSE WHERE user_id = ? AND organization_id = ?",
+            "alice", "org-a"
+        )
+        mvc.perform(get("/api/v1/organizations/org-a/records/record-a")
+            .with(jwt().jwt { it.subject("alice") }))
+            .andExpect(status().isForbidden)
+    }
+
+    @Test
+    fun sameRecordIdRemainsScopedToSelectedOrganisation() {
+        jdbc.update(
+            "INSERT INTO organization_record (id, organization_id, title, classification) VALUES (?, ?, ?, ?)",
+            "record-a", "org-b", "Synthetic supplier record", "ORGANISATION_CONFIDENTIAL"
+        )
+        mvc.perform(get("/api/v1/organizations/org-b/records/record-a")
+            .with(jwt().jwt { it.subject("alice") }))
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$.organizationId").value("org-b"))
+            .andExpect(jsonPath("$.title").value("Synthetic supplier record"))
+    }
+
+    @Test
     fun anonymousRequestIsRejected() {
         mvc.perform(get("/api/v1/organizations/org-a/records/record-a"))
             .andExpect(status().isUnauthorized)

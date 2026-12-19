@@ -35,6 +35,36 @@ class WorkspaceScreenTest {
     }
 
     @Test
+    fun suppliedWorkspaceCallbackDisplaysAuthorisedRecord() {
+        composeRule.setContent {
+            WorkspaceScreen(
+                onLoadRecord = {
+                    WorkspaceUiState.Loaded(
+                        "Synthetic Buyer Org",
+                        "Synthetic API response"
+                    )
+                }
+            )
+        }
+        composeRule.onNodeWithText("Load from shared API").performClick()
+        composeRule.onNodeWithTag("state-loaded").assertIsDisplayed()
+        composeRule.onNodeWithText("Synthetic API response").assertIsDisplayed()
+    }
+
+    @Test
+    fun suppliedWorkspaceCallbackDisplaysServerDenial() {
+        composeRule.setContent {
+            WorkspaceScreen(
+                onLoadRecord = {
+                    WorkspaceUiState.AccessDenied
+                }
+            )
+        }
+        composeRule.onNodeWithText("Load from shared API").performClick()
+        composeRule.onNodeWithTag("state-denied").assertIsDisplayed()
+    }
+
+    @Test
     fun sharedApiCallWithoutConfiguredIdentityProviderFailsClosed() {
         composeRule.setContent {
             WorkspaceScreen(onLoadRecord = { WorkspaceUiState.SessionExpired })

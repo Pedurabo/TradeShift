@@ -1,11 +1,14 @@
 # Tradeshift — Six-Month Vision Board
 
 **Planning window:** 14 December 2026 – 13 June 2027  
+**Reviewed:** 18 December 2026; targets are conditional on evidence and gates.  
 **North Star:** Make Tradeshift a trusted Africa-focused business and trade platform connecting African buyers with global suppliers while helping businesses manage growth and service delivery.
 
 ## 1. Vision
 
 African businesses should be able to discover trustworthy global suppliers, understand products through live demonstrations, compare structured quotations, coordinate trade and manage their own business growth in one connected digital workspace.
+
+Launch sequence: Uganda is the sole initial destination market; China is the first supplier-recruitment corridor. Expansion to other African markets and global supplier corridors follows evidence and explicit approval. No category is open for trade yet.
 
 Tradeshift is:
 - Africa-focused for buyer experience, support, localisation and market access.
@@ -19,7 +22,7 @@ Tradeshift is:
 |---|---|---|
 | Business Hub | SMEs and enterprises manage customers, services, projects and growth | Pilot organisations complete core workflows |
 | Global Trade | African buyers discover international suppliers and products | Supplier directory, catalogue, RFQs and quotations operate end-to-end |
-| Tradeshift Live | Buyers see product demonstrations and interact with suppliers | Scheduled managed-provider live event with product links, moderated chat and replay |
+| Tradeshift Live | Buyers see product demonstrations and interact with suppliers | Scheduled managed-provider live event with product links and moderated chat; replay only if D-063 consent, retention, provider and approval conditions are met |
 | Trade Services | Buyers receive practical sourcing and trade coordination support | Staff can manage support cases, checklists and shipment milestones |
 | Trust & Governance | Users understand who they are dealing with and what checks were performed | Evidence-based supplier status, audit trail, reporting and complaint intake |
 
@@ -36,7 +39,7 @@ Operations, supplier onboarding, moderation, customer success, trade support and
 
 ## 4. Product experience principles
 
-1. Mobile-first and usable on constrained connections.
+1. Mobile-first on constrained connections, with both native Android and browser experiences within the six-month scope (D-029). Shared API and server-side authorisation remain authoritative.
 2. English-first launch; design for later French, Arabic and Portuguese localisation.
 3. Show original quote currency; conversions are indicative and timestamped.
 4. Disclose sponsored placements and commercial relationships.
@@ -72,7 +75,7 @@ These are stretch targets, not promises. Supplier and buyer acquisition depends 
 
 | Month | Theme | Demonstrable result |
 |---|---|---|
-| 1 | Validate and secure foundations | PRD, costed scope, legal/provider gates, tenancy and identity design |
+| 1 | Validate and secure foundations | PRD, costed scope, legal/provider gates, tenancy and identity design, evidenced synthetic cross-platform proof |
 | 2 | Build core workspaces | Customer, supplier, staff and admin workflows |
 | 3 | Launch discovery and catalogue internally | Supplier profiles, verification queue, categories and searchable listings |
 | 4 | Connect buyers and suppliers | RFQs, quotation versions, messaging and buyer shortlists |
@@ -99,17 +102,24 @@ These are stretch targets, not promises. Supplier and buyer acquisition depends 
 - Do not start production deployment or provision paid external services without explicit authorisation.
 - Do not claim incorporation, brand affiliation, supplier verification, payment integration or launch until evidence exists.
 - Record changes to scope, budget, schedule and decisions in the repository.
+- Use the [professional milestone execution contract](../engineering/PROFESSIONAL_MILESTONE_DELIVERY.md): bounded work, resource preflight, verified backup/rollback, reproducible tests, source-only reviewed PRs and durable evidence. Professional competency and product claims must be demonstrated, not inferred from documentation.
+- No new product, third-party service marketplace, providers or production deployment are authorised by an engineering process change.
 
-## 9. Current delivery position — 14 December 2026
+## 9. Delivery and evidence board — 18 December 2026
 
-Week 1 and Month 1 are in progress. The original five-batch Week 1 workstream is complete. Batch 6 was a supplementary preservation/integration verification, not an additional planned roadmap batch; it passed the 19/19 preservation-hash check and confirmed a clean `main` working tree at `7dc5ffc747e2f6fc4c05b11e8a773ef434b5a09c`. No application milestone or gate is thereby complete. The proposed Batch 7 has been withdrawn and is not part of the roadmap.
+| Track | Actual checkpoint | Next proof / decision |
+|---|---|---|
+| Scope and governance | D-048–D-075 recorded; 26 policy/framework items approved, W1-OD-004 partial; original five-batch workstream complete | Named owner/evidence and explicit Week 1 exit review; no new numbered batch |
+| User journeys | W1-RB-02 founder-accepted (PR #77) with 20 P1 gaps, 79 partial requirements, 64 assessments, 59 proposed scenarios and 165 unexecuted scenarios carried forward | Complete applicable mapping, implementation and actual test/reviewer evidence |
+| Security and data | PRs #78/#79 merged draft tenancy/security design, ten-role matrix and 33 initial data categories | Field/attachment scope, reviewed threat mitigations, data flows and specialist sign-off |
+| Architecture | PR #80 technology evaluation merged; D-076 synthetic-proof approval is recorded on open PR #81, not final production stack approval | Complete the bounded proof and founder's separate stack decision |
+| Cross-platform engineering | PR #81 backend and browser jobs passed at `32eb2f8c`; repository validation and Android emulator jobs failed | Fix runner-version contract and AVD discovery/boot; prove Android actual runtime, remaining proof criteria and exact-head CI; review before merge |
+| Market, commercial and operations | Uganda-first and China-first recruitment direction; policies and assessment frameworks recorded | Discovery, category evidence, cost/capacity re-cost, provider/legal due diligence, named reviewers, scoped operational readiness |
+| G1 → G6 | Week 1 and Month 1 in progress; G1 not passed; Months 2–6 not started as delivery milestones | Preserve the approved sequence and gate evidence; no production launch or external commitment |
 
-The Week 1 decision register has been reconciled through D-075: W1-OD-001–003 are approved as D-048–D-050; W1-OD-004 is partially decided as D-051/D-052 (Uganda and priority categories are recorded for validation; no category is open); W1-OD-005–023 are approved as D-053–D-071; and W1-OD-024–027 are approved as D-072–D-075. These are policy and assessment-framework decisions, not evidence that implementation, operational procedures, specialist clearances or acceptance tests are complete.
+**Next engineering action:** resume the existing PR #81 rather than recreate scaffolds: M1-PROOF-01 read-only checkpoint, followed by the two failing verification paths and the remaining proof acceptance criteria. See the [operative roadmap](../delivery/ROADMAP.md) and [live tracker](../delivery/PROGRESS_TRACKER.md) for dependencies and run references. Work on Week 1 exit evidence in parallel only where independent; no wider implementation gate is implied.
 
-The next planned work is to finish the existing Week 1 exit criteria: confirm named operational/specialist owners and authority; complete the prioritised journey-linked backlog and dependency map; assign open risks and evidence follow-ups; map and execute acceptance scenarios using controlled synthetic data with recorded evidence/reviewers; and record the explicit product-owner Week 1 exit outcome. The current profile shows 165 acceptance scenarios not executed. Outstanding evidence also includes buyer/supplier demand and capacity research; category-specific supplier evidence and trade/legal review; permission/approver, data and audit architecture; operational staffing/queue/playbook evidence; itemised budget and capacity re-cost; provider candidate due diligence; and qualified company, brand, commercial, privacy, tax and trade advice with scoped readiness sign-offs.
-
-No pilot category is open for public listings or trading. No supplier or product is approved. No provider is selected or provisioned. No incorporation, global brand permission, legal compliance determination, public launch or pilot operation is approved. Week 1, Month 1 and G1 are not complete; G1 remains not passed until all six roadmap exit criteria are evidenced and product-owner acceptance is recorded.
-
+**Commercial and trust boundaries:** No category is open for listings/trading, no supplier or product is approved, no provider is selected, no real supplier/customer data is authorised in the proof, and no incorporation, brand permission, final compliance determination, production release or pilot operation is approved. Preserve the June 2027 controlled-pilot target contingent on G1–G6; report slip or scoped changes honestly.
 
 ### 14 December 2026 — adviser identifier reconciliation
 

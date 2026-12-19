@@ -3,7 +3,8 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 14 December 2026 — Founder approved the Month 1 proof-of-architecture stack under D-076. W1-RB-02 founder-accepted with explicit carryovers; PR #77 merged (SHA `63beb04e435003c9c2cec581f8c90dbcc0fdc64c`, CI run `49292854599`). Security/data baseline PR #78 merged (SHA `e6e00df9da247b6b2c28bba7492894cb8fa736ce`, CI passed). Permission matrix and 33-category initial data inventory PR #79 merged (SHA `65ecb060f4229efa25717586d3fb5326f9d8b489`, CI run `49294024762` passed). Technology evaluation PR #80 merged (SHA `b443638351619f1b3e14f8aafc8c3d3f04396e64`). Original five-batch Week 1 workstream complete; Batch 4/5 repository hygiene and release engineering merged through PRs #70–#73; supplementary Batch 6 preservation/integration verification passed (19/19 SHA-256 matches; clean `main` at `7dc5ffc747e2f6fc4c05b11e8a773ef434b5a09c`). Week 1 and Month 1 remain in progress; G1 is not passed. Batch 7 is withdrawn and is not part of the approved plan. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
+**Last reviewed:** 18 December 2026 — see Latest verified checkpoint below.  
+**Prior merged baseline:** 14 December 2026 — W1-RB-02 founder-accepted with explicit carryovers; PR #77 merged (SHA `63beb04e435003c9c2cec581f8c90dbcc0fdc64c`, CI run `49292854599`). Security/data baseline PR #78 merged (SHA `e6e00df9da247b6b2c28bba7492894cb8fa736ce`, CI passed). Permission matrix and 33-category initial data inventory PR #79 merged (SHA `65ecb060f4229efa25717586d3fb5326f9d8b489`, CI run `49294024762` passed). Original five-batch Week 1 workstream complete; Batch 4/5 repository hygiene and release engineering merged through PRs #70–#73; supplementary Batch 6 preservation/integration verification passed (19/19 SHA-256 matches; clean `main` at `7dc5ffc747e2f6fc4c05b11e8a773ef434b5a09c`). Week 1 and Month 1 remain in progress; G1 is not passed. Batch 7 is withdrawn and is not part of the approved plan. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
 
 ## Governance rules
 
@@ -13,6 +14,21 @@
 4. A task is complete only when its acceptance evidence is recorded. A milestone or gate is complete only when every exit criterion is evidenced.
 5. Never mark a milestone complete because work has merely been planned, files created, or code written.
 6. No paid provider provisioning, production deployment, external commitments, or regulated payment custody without explicit approval.
+
+## Latest verified checkpoint — 18 December 2026
+
+This checkpoint supersedes earlier *current-status* language below, while preserving session history. Review the [Roadmap](ROADMAP.md) and [Vision Board](../product/VISION_BOARD.md) first.
+
+- Main inspected at `b443638351619f1b3e14f8aafc8c3d3f04396e64`; PR #80 technology evaluation merged; [post-merge Repository CI](https://github.com/Pedurabo/TradeShift/actions/runs/49294482075) passed. Main contains design/evidence tooling rather than the app scaffolds.
+- [PR #81](https://github.com/Pedurabo/TradeShift/pull/81), `proof/month1-cross-platform-vertical-slice`, inspected head `32eb2f8c003de4ca12ad10f6e59bc22b2c338e15`: unmerged implementation of the founder-approved D-076 bounded synthetic proof. Kotlin/Spring Boot backend, React Router browser, Compose Android, PostgreSQL disposable service, public supplier discovery and tenant-scoped record endpoints. D-076 is on that branch, not yet merged; no final production stack/provider selection.
+- [Desktop and Backend Verification run 49389386732](https://github.com/Pedurabo/TradeShift/actions/runs/49389386732) passed (desktop/browser, backend, journey traceability). [Repository CI 49389399255](https://github.com/Pedurabo/TradeShift/actions/runs/49389399255) failed overall despite successful backend/PostgreSQL and browser jobs.
+- Repository validation failed with `Unexpected evidence runner version`: workflow expects 1.3.0 while branch script declares 1.4.1. Android verification failed before build/instrumentation when `tradeshift-ci` AVD was not found. The Android code/test source is present; the placeholder API/identity wiring is not an independently verified client-to-API runtime.
+- No local machine inspection, new test execution, Android build/instrumentation pass, real product acceptance run, or application merge is claimed by this repository review. Existing CI results apply to the inspected exact head only. The 165 acceptance scenarios remain not executed as recorded in the existing evidence profile; traceability checks are not scenario execution.
+- PR #36 and #61 remain open despite later main records covering their historic decision/reconciliation work. Review their actual diffs before disposition; do not merge stale documentation blindly or close them without review.
+
+**Next:** follow M1-PROOF-01 through M1-PROOF-05 in the Roadmap. First inspect and preserve the local/remote checkpoint, then correct the version mismatch and Android AVD setup, capture actual verification and reconcile the remaining technology-evaluation exit criteria. Reuse verified unchanged evidence when possible for local work, but run applicable CI on the final head. Keep PR #81 blocked until the required proof checks pass, independent review is recorded as applicable and acceptance/merge are verified. Complete capacity, specialist review, backlog, risk and evidence tasks where independent. Preserve D-077 founder accountability without implying specialist appointments or independent assurance. W1-RB-02 is accepted, **Week 1 remains unaccepted**, Month 1 in progress and G1 not passed.
+
+**Engineering method:** [professional milestone execution contract](../engineering/PROFESSIONAL_MILESTONE_DELIVERY.md) and [milestone evidence template](../engineering/templates/MILESTONE_EVIDENCE.md). One consolidated PowerShell 5.1-compatible local milestone batch, targeted build/test, verified rollback, resource bounds, redacted proof and source-only PR publication. Runner/CI parity and automated enforcement are planned engineering increments, not claimed implemented by this record.
 
 ## Original five-batch workstream — closure
 
@@ -94,13 +110,7 @@ These are engineering drafts, not new permission grants, final data inventory, l
 
 ## Active work package — Technology evaluation
 
-**Status: Founder-approved for proof of architecture under D-076; implementation and CI verification in progress.** `docs/architecture/TECHNOLOGY_EVALUATION.md` remains the detailed comparison and provider-neutral evaluation record. The founder approved Kotlin/Spring Boot, React Router v7, Kotlin/Compose Android and PostgreSQL 18.x for the bounded proof. Proof version pins: Spring Boot 4.2.0, Kotlin 2.5.0, React Router 7.18.0, PostgreSQL 18.7, AGP 9.0.0, Gradle 9.1.0 and Compose BOM 2026.12.00. Identity, hosting, region, storage and all paid providers remain open. D-076 approves the proof only, not production selection or release.
-
-## Active work package — Cross-platform proof of architecture
-
-**Status: Implementation prepared on an isolated branch; automated build/test evidence pending.** Deliver one synthetic-data vertical slice across backend (Kotlin/Spring Boot API, OIDC JWT resource-server boundary, server-side organisation-membership check, tenant-scoped record lookup and PostgreSQL-compatible schema), web (React Router v7 SSR public route and authenticated workspace loader forwarding the caller's bearer token to the shared API), Android (native Kotlin/Compose workspace state proof for loading, success, denied, expired-session and organisation-context-switch states), disposable PostgreSQL 18.7 service, and independent backend/browser/Android CI jobs.
-
-All proof records and credentials are synthetic. No identity provider, hosting, storage, email, video or payment provider is selected. No production data or environment is connected. Do not report the proof complete until exact-head CI passes and remaining PostgreSQL-backed and Android instrumentation checks are clearly recorded.
+**Status: Recommendation draft prepared; founder decision and proof-of-architecture pending.** `docs/architecture/TECHNOLOGY_EVALUATION.md` evaluates Kotlin/Spring Boot vs Ktor/TypeScript backend candidates, React Router vs Next.js browser candidates, PostgreSQL version strategy, and provider-neutral identity/storage/hosting gates. Current recommendation for a disposable proof: Kotlin/Spring Boot backend, React Router v7 browser, Kotlin/Compose Android, PostgreSQL 18.x. No new stack decision, provider selection, provisioning or implementation authorisation is implied. Complete the bounded proof and record the founder's selection before scaffolding.
 
 ## Active workstream — Application foundation
 **Status:** Active. Repository-bootstrap CI is integrated into `main` through PR #1. PR #3 established the weekly roadmap and PR #4 hardened the bounded repository validator. Full application CI/CD remains incomplete; component checks will be added as approved application scaffolds are delivered.
@@ -952,7 +962,6 @@ The three official-source findings establish only organisation-level presence/pr
 
 The closure package is a local ignored workspace artefact and is not represented as committed evidence. This repository entry records the verified disposition and local evidence location; it does not promote the local package into a released evidence set. No application implementation, product acceptance test, owner appointment, GitHub deployment or production change resulted from this task.
 
-
 ## W1 acceptance — founder authority and accountability correction (14 December 2026)
 
 **W1-EV-001: Complete — project accountability model recorded.** D-077 records the founder as the sole project decision authority and interim accountable owner across project work unless a delegation is explicitly recorded. Eleven separately appointed people are not a prerequisite and no unappointed operational staff or external advisers are represented as appointed. The canonical runner seed now contains one founder authority record; the runner treats this record according to the D-077 evidence reference and does not require fictional availability, conflict-check or due-date fields for the founder's project authority. Existing populated workspaces remain preserved and are not silently migrated.
@@ -962,3 +971,26 @@ The closure package is a local ignored workspace artefact and is not represented
 **Acceptance boundary:** W1-EV-001 closes only the project-accountability model. It does not close all Week 1 work, execute any of the 165 product scenarios, approve a pilot, or pass G1. The 11 synthetic governance harness checks remain automation checks only.
 
 Implementation is on proof branch `proof/month1-cross-platform-vertical-slice`, tracked by [PR #81](https://github.com/Pedurabo/TradeShift/pull/81). Exact-head CI for the latest founder-authority correction is queued/pending; do not treat it as verified until the workflow completes successfully.
+
+## M1 proof recovery candidate
+
+The previous proof implementation and historical passing backend/browser
+evidence are preserved. Main reconciliation retains D-077 founder
+accountability and the existing roadmap.
+
+Repository CI now matches evidence runner 1.4.1. Android CI explicitly
+creates and discovers a dedicated AVD before attempting emulator execution.
+Additional inactive-membership, composite tenant-key and Compose state
+regressions have been implemented.
+
+Candidate compilation and integration must be independently verified.
+Compose callback tests do not establish real Android-to-API execution.
+
+The test issuer, token lifecycle, Android-to-API runtime, persistent
+audit/redaction, database migration and rollback proof, assigned staff
+and stale-context scenarios, portability and final proof exit review
+remain outstanding.
+
+No production stack or provider is selected. No real customer records
+are authorised. Week 1 and G1 remain open. Integration requires
+exact-head CI evidence and explicit review.

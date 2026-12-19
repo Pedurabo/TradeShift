@@ -52,7 +52,7 @@ jobs:
           if ($manifest.HarnessPass -ne 11) { throw 'Synthetic governance harness did not pass all eleven checks' }
           if ($manifest.OwnerValidationRegressionPass -ne 3) { throw 'Owner confirmation regression cases did not all pass' }
           if ($manifest.GateStatus -notlike 'NOT PASSED*') { throw 'Runner must fail closed and keep G1 not passed' }
-          if ($manifest.RunnerVersion -ne '1.3.0') { throw 'Unexpected evidence runner version' }
+          if ($manifest.RunnerVersion -ne '1.4.1') { throw 'Unexpected evidence runner version' }
           if ($manifest.SourceCommitSha.Length -ne 40 -or $manifest.SourceCommitSha -notmatch '^[0-9a-f]+') { throw 'Manifest must record the checked-out source commit SHA' }
           if (@($manifest.Inputs).Count -lt 8) { throw 'Manifest must hash all canonical input CSV files' }
           if (@($manifest.OutputHashes).Count -lt 8) { throw 'Manifest must hash generated reports and synthetic outputs' }
@@ -222,33 +222,57 @@ jobs:
           EXPECTED="$(awk '{print $1}' "$RUNNER_TEMP/gradle.sha256")"
           echo "$EXPECTED  $RUNNER_TEMP/gradle.zip" | sha256sum --check -
           unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
-      - name: Start Android API 36 emulator
+      - name: Compile Android debug and run available unit tests
+        run: $RUNNER_TEMP/gradle-9.6.0/bin/gradle --no-daemon --max-workers=2 -p android assembleDebug testDebugUnitTest
+      - name: Create, verify and boot dedicated Android API 36 AVD
+        shell: bash
         run: |
           set -euo pipefail
-          AVDMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name avdmanager -type f | head -1)"
-          echo "no" | "$AVDMANAGER" create avd -n tradeshift-ci -k "system-images;android-36;google_apis;x86_64" --device pixel_2
-          "$ANDROID_HOME/emulator/emulator" -avd tradeshift-ci -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -wipe-data > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          export ANDROID_USER_HOME="$RUNNER_TEMP/tradeshift-android-user"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          unset ANDROID_SDK_HOME
+          mkdir -p "$ANDROID_AVD_HOME"
+          AVDMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name avdmanager -type f -print -quit)"
+          EMULATOR="$ANDROID_HOME/emulator/emulator"
           ADB="$ANDROID_HOME/platform-tools/adb"
+          test -x "$AVDMANAGER"
+          test -x "$EMULATOR"
           test -x "$ADB"
-          if ! timeout 180 "$ADB" wait-for-device; then
-            cat "$RUNNER_TEMP/emulator.log"
-            exit 1
-          fi
+          printf 'no\n' | "$AVDMANAGER" create avd --force --name tradeshift-ci --package "system-images;android-36;google_apis;x86_64" --device pixel_2 --path "$ANDROID_AVD_HOME/tradeshift-ci.avd"
+          test -s "$ANDROID_AVD_HOME/tradeshift-ci.ini"
+          test -s "$ANDROID_AVD_HOME/tradeshift-ci.avd/config.ini"
+          "$EMULATOR" -list-avds | tee "$RUNNER_TEMP/tradeshift-avds.txt"
+          grep -Fxq tradeshift-ci "$RUNNER_TEMP/tradeshift-avds.txt"
+          "$EMULATOR" -avd tradeshift-ci -port 5554 -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          emulator_pid=$!
+          trap 'cat "$RUNNER_TEMP/emulator.log" || true; kill "$emulator_pid" 2>/dev/null || true' ERR
+          timeout 180 "$ADB" -s emulator-5554 wait-for-device
+          booted=0
           for attempt in $(seq 1 90); do
-            BOOTED="$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"
-            if [ "$BOOTED" = "1" ]; then break; fi
+            kill -0 "$emulator_pid"
+            state="$(timeout 10 "$ADB" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+            if [ "$state" = "1" ]; then booted=1; break; fi
             sleep 5
           done
-          if [ "$("$ADB" shell getprop sys.boot_completed | tr -d '\r')" != "1" ]; then
-            cat "$RUNNER_TEMP/emulator.log"
-            "$ADB" logcat -d -t 300 || true
-            exit 1
+          test "$booted" = 1
+          "$ADB" -s emulator-5554 shell settings put global window_animation_scale 0
+          "$ADB" -s emulator-5554 shell settings put global transition_animation_scale 0
+          "$ADB" -s emulator-5554 shell settings put global animator_duration_scale 0
+          echo "ANDROID_SERIAL=emulator-5554" >> "$GITHUB_ENV"
+          echo "$emulator_pid" > "$RUNNER_TEMP/tradeshift-emulator.pid"
+          trap - ERR
+      - name: Run Android Compose instrumentation
+        run: $RUNNER_TEMP/gradle-9.6.0/bin/gradle --no-daemon --max-workers=2 -p android connectedDebugAndroidTest
+      - name: Stop dedicated CI emulator
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/tradeshift-emulator.pid" ]; then
+            pid="$(cat "$RUNNER_TEMP/tradeshift-emulator.pid")"
+            if [[ "$pid" =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null; then
+              "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 emu kill || true
+            fi
           fi
-          "$ADB" shell settings put global window_animation_scale 0
-          "$ADB" shell settings put global transition_animation_scale 0
-          "$ADB" shell settings put global animator_duration_scale 0
-      - name: Assemble and run Android Compose tests
-        run: $RUNNER_TEMP/gradle-9.6.0/bin/gradle --no-daemon -p android assembleDebug testDebugUnitTest connectedDebugAndroidTest
       - name: Upload Android unit and emulator test reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -259,5 +283,6 @@ jobs:
             android/app/build/test-results/
             android/app/build/outputs/androidTest-results/
             android/app/build/outputs/logs/
+            ${{ runner.temp }}/emulator.log
           if-no-files-found: warn
           retention-days: 14
