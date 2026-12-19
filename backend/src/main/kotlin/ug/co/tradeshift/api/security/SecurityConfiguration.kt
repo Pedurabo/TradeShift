@@ -22,6 +22,8 @@ class SecurityConfiguration {
                 // Narrow synthetic-proof write routes; membership, flag and version are enforced in the service.
                 auth.requestMatchers(HttpMethod.PUT, "/api/v1/organizations/*/supplier-application/draft").authenticated()
                 auth.requestMatchers(HttpMethod.POST, "/api/v1/organizations/*/supplier-application/submit").authenticated()
+                auth.requestMatchers(HttpMethod.PUT, "/api/v1/organizations/*/product-drafts/*").authenticated()
+                auth.requestMatchers(HttpMethod.POST, "/api/v1/organizations/*/product-drafts/*/archive").authenticated()
                 auth.anyRequest().denyAll()
             }
             .oauth2ResourceServer { oauth2 -> oauth2.jwt(Customizer.withDefaults()) }
