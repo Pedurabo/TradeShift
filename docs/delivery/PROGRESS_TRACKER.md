@@ -39,7 +39,17 @@ The desktop workspace increment at `7fb6b76422407ffa832a3909acd20239afd1fa73` su
 - Ten new targeted TypeScript tests passed with Node 24 native-TypeScript execution in a disposable import-extension-adapted copy. Eight new Kotlin/Spring MockMvc integration tests are included; their execution and the new exact-head frontend build remain pending CI at publication.
 - Read-only synthetic organisation context only. The draft permission matrix is not treated as an approved grant for profile editing, team administration, invitations or commercial actions. No login bypass, new dependencies, Android changes or production deployment.
 
-**Next:** verify exact-head CI and actual rendered browser-to-Spring integration with a controlled test identity; complete the outstanding tenant/role, stale-context, audit and proof-exit criteria before treating wider Business Hub administration as approved. PR #81 remains unmerged; G1 not passed. Android verification is suspended, not passed. The 18 December checkpoint below is historical.
+The Business Hub increment at `85031e42fe75ec16ae33c08696f4723e2436812e` passed [Repository CI 50459763687](https://github.com/Pedurabo/TradeShift/actions/runs/50459763687) and [Desktop and Backend Verification 50459760700](https://github.com/Pedurabo/TradeShift/actions/runs/50459760700); Android was skipped.
+
+### Supplier onboarding synthetic workflow — M1-PROOF-04
+
+- Added a private, feature-gated synthetic application with versioned draft creation/editing and one-way submission to `SUBMITTED_PENDING`. Dedicated proof tables keep applications and events separate from existing public supplier profiles. The database constrains the application states, supplier types, proposed validation categories and event types.
+- Narrow authenticated write endpoints require a current `SUPPLIER_OWNER` membership, the expected version and a synthetic name. Membership row locking, optimistic version checks, unique keys and a transactional append-only application event insert protect against stale/repeated commands and partial writes. Browser actions require same-origin form requests and a bearer credential; no automatic retries or status inference on ambiguous outcomes.
+- Added desktop organisation selection, draft fields, saved-version submission, private status and explicit evidence limitations. Actual review, sensitive evidence collection, approvals, publication and operational permissions remain disabled. The two proposed categories are validation candidates only; this is not category-opening approval.
+- Eleven new TypeScript tests passed in a disposable Node 24 native-TypeScript copy; ten Kotlin/Spring tests were authored, including transaction audit rollback, denial and non-publication. New exact-head typecheck/build, H2/PostgreSQL and backend tests remain pending CI at publication.
+- The service defaults to disabled (`tradeshift.proof.supplier-onboarding.enabled=false`); explicitly enable only in a disposable synthetic test environment with valid test JWTs and seeded supplier-owner memberships. No identity-provider bypass, dependency additions, Android changes, production deployment, legal determination or supplier approval.
+
+**Next:** verify applicable exact-head CI and exercise the controlled browser-to-real-Spring runtime with test identity and data; continue the scoped catalogue proof without treating pending supplier submissions as permission to publish. PR #81 remains unmerged; G1 not passed. Android verification is suspended, not passed. The 18 December checkpoint below is historical.
 
 ## Historical checkpoint — 18 December 2026
 

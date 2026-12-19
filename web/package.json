@@ -8,7 +8,7 @@
     "build": "react-router build",
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc --noEmit",
-    "test": "tsx --test app/lib/api.server.test.ts app/lib/business-hub.server.test.ts"
+    "test": "tsx --test app/lib/api.server.test.ts app/lib/business-hub.server.test.ts app/lib/supplier-onboarding.server.test.ts"
   },
   "dependencies": {
     "@react-router/node": "7.18.0",

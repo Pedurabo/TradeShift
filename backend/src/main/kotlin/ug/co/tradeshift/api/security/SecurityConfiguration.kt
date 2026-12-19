@@ -19,6 +19,9 @@ class SecurityConfiguration {
                 auth.requestMatchers("/actuator/health").permitAll()
                 auth.requestMatchers(HttpMethod.GET, "/api/v1/public/**").permitAll()
                 auth.requestMatchers(HttpMethod.GET, "/api/v1/**").authenticated()
+                // Narrow synthetic-proof write routes; membership, flag and version are enforced in the service.
+                auth.requestMatchers(HttpMethod.PUT, "/api/v1/organizations/*/supplier-application/draft").authenticated()
+                auth.requestMatchers(HttpMethod.POST, "/api/v1/organizations/*/supplier-application/submit").authenticated()
                 auth.anyRequest().denyAll()
             }
             .oauth2ResourceServer { oauth2 -> oauth2.jwt(Customizer.withDefaults()) }
