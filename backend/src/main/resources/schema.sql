@@ -69,3 +69,69 @@ CREATE TABLE IF NOT EXISTS proof_product_draft_event (
     PRIMARY KEY (organization_id, draft_id, draft_version),
     FOREIGN KEY (organization_id, draft_id) REFERENCES proof_product_draft(organization_id, draft_id)
 );
+
+-- Explicit synthetic RFQ fixture allowlist. No API grants fixture eligibility.
+-- This is not supplier approval or a public supplier listing.
+CREATE TABLE IF NOT EXISTS proof_rfq_fixture_supplier (
+    supplier_org VARCHAR(120) NOT NULL,
+    category VARCHAR(40) NOT NULL CHECK (category IN ('HOUSEHOLD_GENERAL_USE', 'PACKAGING_OFFICE_SUPPLIES')),
+    active BOOLEAN NOT NULL DEFAULT FALSE,
+    PRIMARY KEY (supplier_org, category)
+);
+
+CREATE TABLE IF NOT EXISTS proof_rfq (
+    buyer_org VARCHAR(120) NOT NULL,
+    rfq_id VARCHAR(36) NOT NULL,
+    title VARCHAR(120) NOT NULL,
+    category VARCHAR(40) NOT NULL CHECK (category IN ('HOUSEHOLD_GENERAL_USE', 'PACKAGING_OFFICE_SUPPLIES')),
+    specification VARCHAR(1000) NOT NULL,
+    quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 1000000),
+    unit VARCHAR(10) NOT NULL CHECK (unit IN ('UNIT', 'PACK', 'BOX', 'CARTON')),
+    deadline VARCHAR(35) NOT NULL,
+    status VARCHAR(12) NOT NULL CHECK (status IN ('DRAFT', 'ISSUED')),
+    version INTEGER NOT NULL CHECK (version > 0),
+    PRIMARY KEY (buyer_org, rfq_id),
+    UNIQUE (buyer_org, rfq_id, version)
+);
+
+CREATE TABLE IF NOT EXISTS proof_rfq_invitation (
+    buyer_org VARCHAR(120) NOT NULL,
+    rfq_id VARCHAR(36) NOT NULL,
+    supplier_org VARCHAR(120) NOT NULL,
+    rfq_version INTEGER NOT NULL CHECK (rfq_version > 0),
+    PRIMARY KEY (buyer_org, rfq_id, supplier_org),
+    UNIQUE (buyer_org, rfq_id, supplier_org, rfq_version),
+    FOREIGN KEY (buyer_org, rfq_id, rfq_version) REFERENCES proof_rfq(buyer_org, rfq_id, version),
+    CHECK (buyer_org <> supplier_org)
+);
+
+CREATE TABLE IF NOT EXISTS proof_rfq_quote (
+    buyer_org VARCHAR(120) NOT NULL,
+    rfq_id VARCHAR(36) NOT NULL,
+    supplier_org VARCHAR(120) NOT NULL,
+    rfq_version INTEGER NOT NULL CHECK (rfq_version > 0),
+    quote_version INTEGER NOT NULL CHECK (quote_version BETWEEN 1 AND 20),
+    currency VARCHAR(3) NOT NULL CHECK (currency IN ('USD', 'CNY', 'UGX')),
+    unit_price VARCHAR(12) NOT NULL,
+    quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 1000000),
+    unit VARCHAR(10) NOT NULL CHECK (unit IN ('UNIT', 'PACK', 'BOX', 'CARTON')),
+    lead_time_days INTEGER NOT NULL CHECK (lead_time_days BETWEEN 0 AND 365),
+    validity_until VARCHAR(35) NOT NULL,
+    terms VARCHAR(1000) NOT NULL,
+    submitted_at VARCHAR(35) NOT NULL,
+    PRIMARY KEY (buyer_org, rfq_id, supplier_org, quote_version),
+    FOREIGN KEY (buyer_org, rfq_id, supplier_org, rfq_version) REFERENCES proof_rfq_invitation(buyer_org, rfq_id, supplier_org, rfq_version)
+);
+
+CREATE TABLE IF NOT EXISTS proof_rfq_event (
+    event_id VARCHAR(36) PRIMARY KEY,
+    buyer_org VARCHAR(120) NOT NULL,
+    rfq_id VARCHAR(36) NOT NULL,
+    rfq_version INTEGER NOT NULL CHECK (rfq_version > 0),
+    supplier_org VARCHAR(120),
+    quote_version INTEGER,
+    actor_id VARCHAR(120) NOT NULL,
+    event_type VARCHAR(40) NOT NULL CHECK (event_type IN ('DRAFT_SAVED', 'SYNTHETIC_ISSUED', 'SYNTHETIC_QUOTED')),
+    occurred_at VARCHAR(35) NOT NULL,
+    FOREIGN KEY (buyer_org, rfq_id) REFERENCES proof_rfq(buyer_org, rfq_id)
+);

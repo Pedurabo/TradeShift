@@ -38,6 +38,7 @@ export default function App() {
           <NavLink to="/suppliers">Supplier discovery</NavLink>
           <NavLink reloadDocument to="/supplier-onboarding">Supplier onboarding</NavLink>
           <NavLink reloadDocument to="/product-catalogue">Product catalogue</NavLink>
+          <NavLink reloadDocument to="/rfq-workspace">RFQs &amp; quotations</NavLink>
           <NavLink to="/workspace">Protected workspace</NavLink>
         </nav>
         <div className="sidebar-info">

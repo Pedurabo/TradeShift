@@ -7,5 +7,6 @@ export default [
   route("suppliers", "routes/suppliers.tsx"),
   route("supplier-onboarding", "routes/supplier-onboarding.tsx"),
   route("product-catalogue", "routes/product-catalogue.tsx"),
+  route("rfq-workspace", "routes/rfq-workspace.tsx"),
   route("resources/public-suppliers", "routes/resources.public-suppliers.ts"),
 ] satisfies RouteConfig;

@@ -149,5 +149,5 @@ class ProductCatalogueProofController(private val service: ProductCatalogueProof
     @PostMapping("/{draftId}/archive")
     fun archive(@AuthenticationPrincipal jwt: Jwt, @PathVariable organizationId: String, @PathVariable draftId: String, @RequestBody body: Map<String, Any?>) = privateResponse(service.archive(subject(jwt), organizationId, draftId, body))
     private fun subject(jwt: Jwt): String = jwt.subject ?: throw ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authenticated subject required")
-    private fun <T> privateResponse(value: T): ResponseEntity<T> = ResponseEntity.ok().cacheControl(CacheControl.noStore().cachePrivate()).body(value)
+    private fun <T : Any> privateResponse(value: T): ResponseEntity<T> = ResponseEntity.ok().cacheControl(CacheControl.noStore().cachePrivate()).body(value)
 }
