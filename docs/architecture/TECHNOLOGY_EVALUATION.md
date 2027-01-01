@@ -199,4 +199,23 @@ Run a bounded, disposable proof with synthetic data only. Do not connect product
 - [Android Developers — Compose testing](https://developer.android.com/develop/ui/compose/testing)
 - [PostgreSQL — Release notes](https://www.postgresql.org/docs/current/release.html)
 
-**Current status: RECOMMENDATION PREPARED — FOUNDER DECISION AND PROOF-OF-ARCHITECTURE REQUIRED BEFORE SCAFFOLDING.**
+**Current status: FOUNDER APPROVED UNDER D-076 — PROOF-OF-ARCHITECTURE IMPLEMENTATION AND CI VERIFICATION IN PROGRESS.**
+
+
+## 11. Founder approval and proof baseline — 14 December 2026
+
+The founder approved this recommended stack for the proof of architecture (Decision D-076):
+- Backend: Kotlin + Spring Boot 4.2.0, Kotlin 2.5.0, Java 17 baseline.
+- Browser: React Router v7 Framework Mode 7.18.0 + TypeScript. Keep the approved v7 line; do not silently upgrade to a different major version.
+- Android: Kotlin + Jetpack Compose, Compose BOM 2026.06.00, Android Gradle Plugin 9.5.0, Gradle 9.6.0 and Android API 36 (CI-compatibility amendment recorded under D-076).
+- Database engine: PostgreSQL 18.7 for the disposable proof. PostgreSQL 19 is available, but PostgreSQL 18 remains the approved proof baseline; reassess major-version choice with driver, hosting and operational compatibility evidence before production.
+
+Version references:
+- [Spring Boot 4.2.0 release and Kotlin compatibility](https://springboot.org/guides/spring-boot-system-requirements-and-compatibility)
+- [Kotlin release history](https://kotlinlang.org/docs/releases.html)
+- [React Router release history](https://reactrouter.com/changelog)
+- [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/)
+- [Android Gradle Plugin / Gradle compatibility](https://developer.android.com/build/releases/about-agp)
+- [Compose BOM mapping](https://developer.android.com/develop/ui/compose/bom)
+
+This approval is limited to a synthetic-data proof. Identity, hosting, region, database hosting, object storage, notifications, video, payments and FX providers remain unselected. No paid provisioning, production data, external commitments or production deployment is authorised.

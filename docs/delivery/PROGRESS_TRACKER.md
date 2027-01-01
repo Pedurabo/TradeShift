@@ -3,7 +3,7 @@
 **Governing documents:** [Vision Board](../product/VISION_BOARD.md), [Development Roadmap](ROADMAP.md), [Product Requirements](../product/PRODUCT_REQUIREMENTS.md), [Decision Register](../DECISIONS.md).  
 **Planning window:** 14 December 2026 – 13 June 2027.  
 **Target:** controlled pilot readiness by 13 June 2027.  
-**Last reviewed:** 18 December 2026 — see Latest verified checkpoint below.  
+**Last reviewed:** 19 December 2026 — see Latest verified checkpoint below.  
 **Prior merged baseline:** 14 December 2026 — W1-RB-02 founder-accepted with explicit carryovers; PR #77 merged (SHA `63beb04e435003c9c2cec581f8c90dbcc0fdc64c`, CI run `49292854599`). Security/data baseline PR #78 merged (SHA `e6e00df9da247b6b2c28bba7492894cb8fa736ce`, CI passed). Permission matrix and 33-category initial data inventory PR #79 merged (SHA `65ecb060f4229efa25717586d3fb5326f9d8b489`, CI run `49294024762` passed). Original five-batch Week 1 workstream complete; Batch 4/5 repository hygiene and release engineering merged through PRs #70–#73; supplementary Batch 6 preservation/integration verification passed (19/19 SHA-256 matches; clean `main` at `7dc5ffc747e2f6fc4c05b11e8a773ef434b5a09c`). Week 1 and Month 1 remain in progress; G1 is not passed. Batch 7 is withdrawn and is not part of the approved plan. See [Week 1 decision and gate reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
 
 ## Governance rules
@@ -15,7 +15,72 @@
 5. Never mark a milestone complete because work has merely been planned, files created, or code written.
 6. No paid provider provisioning, production deployment, external commitments, or regulated payment custody without explicit approval.
 
-## Latest verified checkpoint — 18 December 2026
+## Latest verified checkpoint — 19 December 2026
+
+**19 December 2026 — founder direction D-078: desktop-first; Android frozen.** Work only on the existing desktop/browser workspace (`web/`) and shared backend (`backend/`). No Android source, dependency, emulator, build, test or deployment work until the founder explicitly resumes it. Preserve the existing Android project and checkpoint. The Android CI job is intentionally disabled rather than marked passed. The six-month product target and full G1 criteria are not declared achieved or silently removed; assess schedule impact when Android is resumed. No final stack/provider or production release is approved.
+
+At published proof head `3da4ada2ec30bc933ef206827451ab676b03ca00`, [Repository CI run 50457465866](https://github.com/Pedurabo/TradeShift/actions/runs/50457465866) passed repository validation, browser tests/typecheck/build and backend/PostgreSQL authorisation tests. Android compilation failed resolving Kotlin Compose plugin `2.5.0`; its runtime and full cross-platform proof remain unverified.
+
+At the desktop-freeze head `61fb53158424898708c80600a1f09ce428c998d1`, [Repository CI 50458697525](https://github.com/Pedurabo/TradeShift/actions/runs/50458697525) and [Desktop and Backend Verification 50458694250](https://github.com/Pedurabo/TradeShift/actions/runs/50458694250) passed applicable desktop/backend checks. Android was skipped. The 165 traceability checks are not real product acceptance.
+
+### Desktop workspace increment — M1-PROOF-04
+
+- Implemented shared desktop navigation and responsive overview, supplier search and category filtering, API-derived counts and distinct empty/unavailable states.
+- Implemented organisation/record selectors for authorised requests, isolated error states, credential forwarding, response-identity checks and no-store protected requests. The shared backend remains the authority; no login bypass or simulated authenticated session was added.
+- Local Node 24 native-TypeScript execution of the API and catalogue test file passed 15/15 (7 retained and 8 new), with import-extension adaptation in a disposable copy, including actual loopback HTTP against a synthetic test fixture. This is not the Spring runtime, a browser rendering test or a production identity proof.
+- No Android, backend source, dependency or production deployment changes in this increment. Full React Router typecheck/build and exact-head CI remain pending at publication.
+
+The desktop workspace increment at `7fb6b76422407ffa832a3909acd20239afd1fa73` subsequently passed [Repository CI 50459384932](https://github.com/Pedurabo/TradeShift/actions/runs/50459384932) and [Desktop and Backend Verification 50459379519](https://github.com/Pedurabo/TradeShift/actions/runs/50459379519). Android remains skipped.
+
+### Business Hub organisation context — M1-PROOF-04
+
+- Added authenticated `GET /api/v1/me/organizations` and `GET /api/v1/organizations/{organizationId}/workspace`. Membership discovery is bound to the JWT subject. Workspace reads use a single active-membership-scoped join; no schema or existing endpoint changes.
+- Implemented a desktop Business Hub route, active membership and role display, explicit organisation selection, scoped record counts and links, and separate unauthenticated, denied, empty and unavailable states. Server-side response validation rejects mismatched tenants, duplicate record references and stale roles. Protected responses use no-store.
+- Ten new targeted TypeScript tests passed with Node 24 native-TypeScript execution in a disposable import-extension-adapted copy. Eight new Kotlin/Spring MockMvc integration tests are included; their execution and the new exact-head frontend build remain pending CI at publication.
+- Read-only synthetic organisation context only. The draft permission matrix is not treated as an approved grant for profile editing, team administration, invitations or commercial actions. No login bypass, new dependencies, Android changes or production deployment.
+
+The Business Hub increment at `85031e42fe75ec16ae33c08696f4723e2436812e` passed [Repository CI 50459763687](https://github.com/Pedurabo/TradeShift/actions/runs/50459763687) and [Desktop and Backend Verification 50459760700](https://github.com/Pedurabo/TradeShift/actions/runs/50459760700); Android was skipped.
+
+### Supplier onboarding synthetic workflow — M1-PROOF-04
+
+- Added a private, feature-gated synthetic application with versioned draft creation/editing and one-way submission to `SUBMITTED_PENDING`. Dedicated proof tables keep applications and events separate from existing public supplier profiles. The database constrains the application states, supplier types, proposed validation categories and event types.
+- Narrow authenticated write endpoints require a current `SUPPLIER_OWNER` membership, the expected version and a synthetic name. Membership row locking, optimistic version checks, unique keys and a transactional append-only application event insert protect against stale/repeated commands and partial writes. Browser actions require same-origin form requests and a bearer credential; no automatic retries or status inference on ambiguous outcomes.
+- Added desktop organisation selection, draft fields, saved-version submission, private status and explicit evidence limitations. Actual review, sensitive evidence collection, approvals, publication and operational permissions remain disabled. The two proposed categories are validation candidates only; this is not category-opening approval.
+- Eleven new TypeScript tests passed in a disposable Node 24 native-TypeScript copy; ten Kotlin/Spring tests were authored, including transaction audit rollback, denial and non-publication. New exact-head typecheck/build, H2/PostgreSQL and backend tests remain pending CI at publication.
+- The service defaults to disabled (`tradeshift.proof.supplier-onboarding.enabled=false`); explicitly enable only in a disposable synthetic test environment with valid test JWTs and seeded supplier-owner memberships. No identity-provider bypass, dependency additions, Android changes, production deployment, legal determination or supplier approval.
+
+At onboarding head `3f306d95359dfaf95d3f15cb95df27b6203d6557`, [Desktop and Backend Verification 50460667908](https://github.com/Pedurabo/TradeShift/actions/runs/50460667908) passed. [Repository CI 50460670564](https://github.com/Pedurabo/TradeShift/actions/runs/50460670564) passed repository validation and browser typecheck/tests/build, skipped Android, but the PostgreSQL job stopped before compilation because Maven Central returned HTTP 429 for the existing Spring Boot parent POM. PostgreSQL verification for that head was not completed; dependency versions remain unchanged.
+
+### Private product catalogue preparation — M1-PROOF-04
+
+- Added a feature-gated private synthetic product preparation workspace with organisation selection, searchable draft list, product name/description and specifications, declared origin, MOQ/order unit, lead time, optional exact decimal indicative unit price/currency, versioned save/edit and irreversible archive within the proof.
+- Access requires active supplier-owner membership and a submitted synthetic application. The preparation category is derived from the application and is not an approved trading category. This is a rehearsal record, not an eligible listing under FR-020, and no submission for real moderation or publication is available.
+- Dedicated product and event tables use tenant-composite keys, state/value constraints, stable UUID draft references, optimistic version checks, scoped membership/application locking and transactional event inserts. Browser commands enforce same-origin form submission and response identity/state/visibility checks; ambiguous outcomes are not automatically retried.
+- Ten new TypeScript tests passed in a disposable Node 24 native-TypeScript copy. Nine new Kotlin/Spring integration tests cover scope, edit/archive lifecycle, duplicate/stale commands, non-publication and audit rollback; execution remains pending exact-head CI. Product media, operational product approval, moderation and public product discovery are not implemented by this increment.
+- The product preparation service is disabled by default (`tradeshift.proof.catalogue.enabled=false`); enable only in a disposable synthetic test environment with valid test supplier-owner JWTs and submitted synthetic applications. No dependency additions, Android changes or production deployment.
+
+At catalogue head `0e6c7d5136f18ca5439ff5764a7e70becc0d9d25` [Repository CI 50461241144](https://github.com/Pedurabo/TradeShift/actions/runs/50461241144) and [Desktop and Backend Verification 50461244290](https://github.com/Pedurabo/TradeShift/actions/runs/50461244290) passed the desktop browser tests/typecheck/build and applicable repository/traceability jobs. Both backend jobs failed in Kotlin compilation because Spring's `ResponseEntity<T : Any>` requires a non-null generic bound. This increment corrects the helper to `<T : Any>`; confirmation remains pending new CI.
+
+### Invite-only synthetic RFQ and quotation rehearsal — M1-PROOF-04
+
+- Implemented private owner-scoped buyer RFQ drafts with structured quantity/unit, proposed validation category, specifications, destination Uganda and explicit UTC deadline; version-checked issue creates an immutable issued snapshot and distinct fixture invitations atomically.
+- Only explicitly seeded active synthetic fixtures in the matching category may be invited. Pending onboarding or private product drafts do not grant eligibility. Supplier projection contains only its issued invitations and own quote versions; buyer projection contains its own RFQ, invitee identifiers and received versions. Membership and fixture status are rechecked, and quote submissions are denied after the deadline.
+- Supplier quote submissions are append-only versions tied to the issued RFQ, quantity/unit, exact indicative unit price/currency, lead time, validity and synthetic terms. The buyer can inspect received versions side by side. No automated ranking, FX conversion, award, legal commitment, actual notification, attachments or commercial transaction is implemented.
+- Added scoped keys and foreign keys, exact version checks, transactional audit events and same-origin server-side command validation. Nine new TypeScript tests passed in a disposable Node 24 native-TypeScript copy; eight new Kotlin/Spring tests authored. Full new backend and browser execution remain pending exact-head CI.
+- Default-disabled feature `tradeshift.proof.rfq.enabled=false`; enable only in disposable synthetic testing with valid JWTs, owner memberships and explicitly seeded `proof_rfq_fixture_supplier` rows. No real supplier/category approval, dependency change, Android change or production deployment.
+
+At RFQ head `cc1092e02b25aaeece260c86a61d952d1bba375d`, [Repository CI 50461875028](https://github.com/Pedurabo/TradeShift/actions/runs/50461875028) passed repository validation and browser typecheck/tests/SSR build; Android skipped. Kotlin compilation failed because Spring JDBC's `queryForList` produced nullable invitation strings. The messaging increment repairs the buyer projection with explicit non-null enforcement; confirmation requires new backend CI.
+
+### Invitation-scoped synthetic clarifications — M1-PROOF-04
+
+- Added one private, append-only clarification history for each exact issued RFQ invitation, with active owner membership, distinct buyer/supplier roles, invitation-version and fixture checks. The transaction serializes sequence allocation through the RFQ lock; composite foreign keys and unique constraints bind messages to the invitation. The actor is recorded privately and never returned in the projection.
+- The default-disabled messaging flag additionally requires the RFQ proof flag. Synthetic-only, bounded text (1,000 characters) and maximum 50 messages per thread; new sends close at the RFQ deadline. Exact same actor/organisation/content/message-ID retry is idempotent; conflicting replay is rejected. Revoked fixture or owner membership denies access while retaining stored history. These are proof constraints, not approved live moderation or retention policy.
+- Added desktop clarification workspace with role-scoped counterparty selection, message history, same-origin send, no-store credential forwarding, response binding and explicit failure states. No competing supplier IDs or messages are returned to the supplier; no external notification, attachment, provider, real supplier approval or commercial action.
+- Ten new targeted TypeScript assertions passed with Node 24 native TypeScript and a temporary extension resolver (local mocked HTTP tests, not a Spring/browser runtime). Seven new Kotlin/Spring MockMvc tests authored to exercise feature gates, isolation, actor projection, idempotency, deadline, revocation, validation and cap. Their execution and full browser typecheck/SSR build are pending exact-head CI at publication. No dependency or Android changes.
+
+**Next:** verify exact-head backend/PostgreSQL and browser checks, then establish rendered desktop-to-Spring runtime using controlled test identities; continue to the scoped buyer decision/quotation comparison rehearsal only after the current access and integrity checks are confirmed. PR #81 remains unmerged; G1 not passed. Android verification is suspended, not passed. The 18 December checkpoint below is historical.
+
+## Historical checkpoint — 18 December 2026
 
 This checkpoint supersedes earlier *current-status* language below, while preserving session history. Review the [Roadmap](ROADMAP.md) and [Vision Board](../product/VISION_BOARD.md) first.
 
@@ -26,7 +91,7 @@ This checkpoint supersedes earlier *current-status* language below, while preser
 - No local machine inspection, new test execution, Android build/instrumentation pass, real product acceptance run, or application merge is claimed by this repository review. Existing CI results apply to the inspected exact head only. The 165 acceptance scenarios remain not executed as recorded in the existing evidence profile; traceability checks are not scenario execution.
 - PR #36 and #61 remain open despite later main records covering their historic decision/reconciliation work. Review their actual diffs before disposition; do not merge stale documentation blindly or close them without review.
 
-**Next:** follow M1-PROOF-01 through M1-PROOF-05 in the Roadmap. First inspect and preserve the local/remote checkpoint, then correct the version mismatch and Android AVD setup, capture actual verification and reconcile the remaining technology-evaluation exit criteria. Reuse verified unchanged evidence when possible for local work, but run applicable CI on the final head. Keep PR #81 blocked until the required proof checks pass, independent review is recorded as applicable and acceptance/merge are verified. Complete existing Week 1 owner/backlog/risk/evidence tasks concurrently where independent. W1-RB-02 is accepted, **Week 1 remains unaccepted**, Month 1 in progress and G1 not passed.
+**Next:** follow M1-PROOF-01 through M1-PROOF-05 in the Roadmap. First inspect and preserve the local/remote checkpoint, then correct the version mismatch and Android AVD setup, capture actual verification and reconcile the remaining technology-evaluation exit criteria. Reuse verified unchanged evidence when possible for local work, but run applicable CI on the final head. Keep PR #81 blocked until the required proof checks pass, independent review is recorded as applicable and acceptance/merge are verified. Complete capacity, specialist review, backlog, risk and evidence tasks where independent. Preserve D-077 founder accountability without implying specialist appointments or independent assurance. W1-RB-02 is accepted, **Week 1 remains unaccepted**, Month 1 in progress and G1 not passed.
 
 **Engineering method:** [professional milestone execution contract](../engineering/PROFESSIONAL_MILESTONE_DELIVERY.md) and [milestone evidence template](../engineering/templates/MILESTONE_EVIDENCE.md). One consolidated PowerShell 5.1-compatible local milestone batch, targeted build/test, verified rollback, resource bounds, redacted proof and source-only PR publication. Runner/CI parity and automated enforcement are planned engineering increments, not claimed implemented by this record.
 
@@ -961,3 +1026,36 @@ The three official-source findings establish only organisation-level presence/pr
 - Product Owner approval of the Week 1 exit review: PENDING.
 
 The closure package is a local ignored workspace artefact and is not represented as committed evidence. This repository entry records the verified disposition and local evidence location; it does not promote the local package into a released evidence set. No application implementation, product acceptance test, owner appointment, GitHub deployment or production change resulted from this task.
+
+## W1 acceptance — founder authority and accountability correction (14 December 2026)
+
+**W1-EV-001: Complete — project accountability model recorded.** D-077 records the founder as the sole project decision authority and interim accountable owner across project work unless a delegation is explicitly recorded. Eleven separately appointed people are not a prerequisite and no unappointed operational staff or external advisers are represented as appointed. The canonical runner seed now contains one founder authority record; the runner treats this record according to the D-077 evidence reference and does not require fictional availability, conflict-check or due-date fields for the founder's project authority. Existing populated workspaces remain preserved and are not silently migrated.
+
+**Still open:** operational delivery capacity and workload (W1-EV-009); qualified legal, privacy, tax, trade, security and other independent advice where required (W1-EV-007 and related evidence); risk and backlog evidence; six-journey product acceptance execution. The founder's authority does not establish professional qualification, independent assurance or delivery capacity.
+
+**Acceptance boundary:** W1-EV-001 closes only the project-accountability model. It does not close all Week 1 work, execute any of the 165 product scenarios, approve a pilot, or pass G1. The 11 synthetic governance harness checks remain automation checks only.
+
+Implementation is on proof branch `proof/month1-cross-platform-vertical-slice`, tracked by [PR #81](https://github.com/Pedurabo/TradeShift/pull/81). Exact-head CI for the latest founder-authority correction is queued/pending; do not treat it as verified until the workflow completes successfully.
+
+## M1 proof recovery candidate
+
+The previous proof implementation and historical passing backend/browser
+evidence are preserved. Main reconciliation retains D-077 founder
+accountability and the existing roadmap.
+
+Repository CI now matches evidence runner 1.4.1. Android CI explicitly
+creates and discovers a dedicated AVD before attempting emulator execution.
+Additional inactive-membership, composite tenant-key and Compose state
+regressions have been implemented.
+
+Candidate compilation and integration must be independently verified.
+Compose callback tests do not establish real Android-to-API execution.
+
+The test issuer, token lifecycle, Android-to-API runtime, persistent
+audit/redaction, database migration and rollback proof, assigned staff
+and stale-context scenarios, portability and final proof exit review
+remain outstanding.
+
+No production stack or provider is selected. No real customer records
+are authorised. Week 1 and G1 remain open. Integration requires
+exact-head CI evidence and explicit review.

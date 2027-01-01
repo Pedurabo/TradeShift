@@ -8,7 +8,7 @@
 
 Deliver one unified platform for SMEs and enterprise customers, with four connected divisions: Business Hub, Global Trade, Tradeshift Live and Trade Services. Public, buyer, supplier, staff and administrator experiences share one identity, organisation and security foundation.
 
-- Android and browser experiences are both required within the six-month scope; neither may be deferred.
+- **D-078 (19 December 2026): desktop/browser and backend are the active implementation track; Android is frozen until explicit founder resumption.** D-029 remains the longer-term client-surface target; reassess its schedule when mobile work resumes. No mobile job may count as passed while frozen.
 - Android direction: Android Studio, Kotlin and Jetpack Compose. Use the versioned Windows PowerShell 5.1-compatible milestone workflow for local engineering; CI uses equivalent versioned orchestration.
 - Keep one modular-monolith product and repository. D-076 records a synthetic-proof stack on PR #81; final stack/data-access selection, hosting and identity/provider decisions remain open for Month 1 evidence and approval.
 - Tradeshift's own team initially delivers professional services; an open third-party services marketplace is deferred.
@@ -17,7 +17,15 @@ Deliver one unified platform for SMEs and enterprise customers, with four connec
 - No paid provisioning, production deployment or external commercial commitment without separate explicit approval.
 - A task is complete only with evidence. A gate passes only when every exit criterion is demonstrated and accepted.
 
-## 2. Current execution status — 18 December 2026
+## 2. Current execution status — 19 December 2026
+
+**19 December 2026 — founder direction D-078: desktop-first; Android frozen.** Work only on the existing desktop/browser workspace (`web/`) and shared backend (`backend/`). No Android source, dependency, emulator, build, test or deployment work until the founder explicitly resumes it. Preserve the existing Android project and checkpoint. The Android CI job is intentionally disabled rather than marked passed. The six-month product target and full G1 criteria are not declared achieved or silently removed; assess schedule impact when Android is resumed. No final stack/provider or production release is approved.
+
+At published proof head `3da4ada2ec30bc933ef206827451ab676b03ca00`, [Repository CI run 50457465866](https://github.com/Pedurabo/TradeShift/actions/runs/50457465866) passed repository validation, browser tests/typecheck/build and backend/PostgreSQL authorisation tests. Android compilation failed resolving Kotlin Compose plugin `2.5.0`; its runtime and full cross-platform proof remain unverified.
+
+**Active desktop increment:** invitation-scoped synthetic clarification history extends the existing RFQ/quotation rehearsal. Prior RFQ CI exposed a nullable Kotlin JDBC projection defect; the candidate fixes it and adds targeted isolation/retry tests. Applicable exact-head CI, rendered desktop-to-Spring runtime and gated acceptance remain required. See the [Progress Tracker](PROGRESS_TRACKER.md); no roadmap dates, deployment/provider decisions or mobile scope have changed.
+
+The following 18 December checkpoint is retained as history.
 
 **Main baseline:** `b443638351619f1b3e14f8aafc8c3d3f04396e64` (technology evaluation, PR #80; [main Repository CI passed](https://github.com/Pedurabo/TradeShift/actions/runs/49294482075)). **Active implementation:** [PR #81](https://github.com/Pedurabo/TradeShift/pull/81), branch `proof/month1-cross-platform-vertical-slice`, inspected exact head `32eb2f8c003de4ca12ad10f6e59bc22b2c338e15`; open, unmerged and blocked on verification. Week 1 and Month 1 remain in progress. G1 is not passed.
 
@@ -25,7 +33,7 @@ Deliver one unified platform for SMEs and enterprise customers, with four connec
 
 - W1-OD-001–027 have recorded outcomes through D-075: 26 approved policy/framework items and W1-OD-004 partially decided (D-051/D-052). Uganda is the sole initial destination market; China is the first supplier-recruitment corridor, not the exclusive market. Category priorities are for validation, not permission to publish or trade.
 - Original five-batch Week 1 workstream complete. Batches 4/5 evidence hygiene and release engineering merged in PRs #70–#73. Supplementary Batch 6 verified 19/19 preservation hashes and an 11/0 synthetic automation harness; not product acceptance. Batch 7 is withdrawn. No real evidence release is claimed.
-- Adviser identifier reconciliation closed as a documentary task, not individual adviser vetting or appointment. W1-EV-001 remains open.
+- Adviser identifier reconciliation closed as a documentary task, not individual adviser vetting or appointment. Main previously recorded W1-EV-001 as open. D-077 on the proof candidate records founder-held project authority only. Capacity, specialist advice and independent assurance remain open.
 - W1-RB-02 six-journey specification/review accepted by the founder (PR #77; [acceptance record](W1-RB-02-FOUNDER-ACCEPTANCE.md)). Carryovers remain: 20 P1 NOT COVERED requirements, 79 PARTIAL, 64 COVERED assessments (not runtime passes), 59 proposed additional scenarios and 165 existing acceptance scenarios recorded as not executed.
 - Security/data/tenancy draft merged in PR #78; ten-role action/object permission matrix and 33-category initial data inventory merged in PR #79. Field/attachment detail, threat/risk ownership, data flow and specialist review still required. Technology recommendation merged in PR #80.
 - The D-076 founder approval **for a bounded synthetic proof only** is recorded on PR #81, not yet integrated into main's Decision Register. The branch implements Kotlin/Spring Boot, React Router v7/TypeScript, Kotlin/Compose Android and disposable PostgreSQL. This is not final production stack or provider selection.
@@ -46,11 +54,11 @@ Follow the [professional milestone execution contract](../engineering/PROFESSION
 
 | Order / work item | Deliverable and acceptance evidence | Dependency |
 |---|---|---|
-| M1-PROOF-01 — recover and inspect | Read-only checkpoint: compare current local/remote revisions, worktree, CI workflow, runner versions, Android pin/configuration, AVD discovery, test files and retained passing evidence. Record drift and resource/toolchain availability. | Existing PR #81 |
-| M1-PROOF-02 — restore repository CI | Correct the evidence-runner version contract only after inspecting behavioural/schema changes. Preserve fail-closed validation, template/provenance/release tests and owner-confirmation tests; capture actual regression counts and exit codes. | M1-PROOF-01 |
-| M1-PROOF-03 — Android verification | Make AVD creation/discovery/boot deterministic; run affected debug compile, unit and Compose instrumentation tasks, capture test reports. Check UI loading, allowed, denied, expired-session and context-switch states; do not treat an emulator boot or mock UI as API integration. | M1-PROOF-01 |
-| M1-PROOF-04 — reconcile proof evidence | Confirm pinned/reproducible toolchains, shared API and tenant/role outcomes; review actual PostgreSQL constraints/rollback/migration, audit/redaction, stale context/revocation, test JWT/issuer behaviour, Android API integration, and container/portability exit criteria in the [technology evaluation](../architecture/TECHNOLOGY_EVALUATION.md). Add only missing bounded synthetic checks. Explicitly distinguish mock, integration and runtime evidence. | M1-PROOF-02/03 |
-| M1-PROOF-05 — integrate proof | Update branch documentation with actual configuration/results; preserve D-076 scope. Reconcile against latest main, run applicable exact-head checks, review security/mergeability and obtain required approval. Merge and verify SHA/CI only if passed; record **separate** founder decision for final stack acceptance. | M1-PROOF-04 |
+| M1-PROOF-01 — recover and inspect | Completed for the published desktop/backend candidate; remote/local baseline and backups verified. Preserve the recorded evidence. | Existing PR #81 |
+| M1-PROOF-02 — restore repository CI | Passed at `3da4ada2`: repository validation and evidence runner contract. Retain evidence; rerun only where required by changed inputs or exact-head checks. | M1-PROOF-01 |
+| M1-PROOF-03 — Android verification | FROZEN — preserve source and failed plugin resolution evidence. No Android implementation, build, or emulator work until explicitly resumed. | Founder resumption (D-078) |
+| M1-PROOF-04 — desktop/backend proof | Active: use the existing desktop browser workspace and shared API; establish actual desktop-to-API runtime, tenant/role and stale-context checks, PostgreSQL constraints/rollback/migration, audit/redaction, and portability. Record synthetic-only evidence and distinguish mocked tests from live local integration. | M1-PROOF-02 |
+| M1-PROOF-05 — proof review | Candidate published; desktop/backend scoped review may proceed. Full integration and final stack approval remain separate and must not be inferred from desktop-only results or skipped Android CI. | M1-PROOF-04; full cross-platform acceptance deferred |
 
 **Concurrent governance track:** continue the existing Week 1 exit checklist without repeating W1-RB-02 or the five-batch workstream. Confirm role holders/authority/availability/conflicts; finish journey-linked backlog/dependencies; assign open risks; gather and review outstanding evidence; map/execute applicable acceptance scenarios as the relevant implementation exists; explicitly record the Week 1 exit decision. Do not invent execution results or treat proof checks as the 165 product scenarios. If a criterion cannot yet be evidenced, record its blocker/carryover for the owner's determination; no implicit gate passage. See the [Progress Tracker](PROGRESS_TRACKER.md) and [Week 1 reconciliation](../product/WEEK_1_DECISION_AND_GATE_RECONCILIATION.md).
 
@@ -227,3 +235,7 @@ The adviser identifier reconciliation is closed as a completed **documentary dat
 - No adviser was contacted or appointed; no procurement, spending, GitHub deployment or production change was authorised by this activity.
 
 This closes only the identifier-reconciliation documentary task. W1-EV-001 remains open because ownership/availability/authority confirmation evidence is outstanding. Week 1 and Month 1 remain in progress; Week 1 is not accepted and G1 is not passed. The existing Week 1 exit criteria and six G1 criteria remain unchanged.
+
+## Recovery candidate
+
+See [M1 proof recovery](../../proof-of-architecture/RECOVERY.md). Existing milestone and G1 requirements remain unchanged.
